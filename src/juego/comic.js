@@ -84,7 +84,7 @@ export const PAGINAS = [
   [['parrilla', 'K', 'grito'], ['parrilla', 'E', 'calma'], ['parrilla', 'D', 'rabia'], ['oficina', 'B', 'calma'], ['cocina', 'L', 'calma']],
   [['playa', 'K', 'risa'], ['salon', 'T', 'calma'], ['negro', 'E', 'calma'], ['playa', 'D', 'risa'], ['parrilla', 'E', 'risa']],
 ];
-export const FINALES = { e: [['parrilla', 'E', 'grito'], ['choque', '', ''], ['playa', 'D', 'risa'], ['salon', 'E', 'risa'], ['negro', 'E', 'calma']], d: [['parrilla', 'D', 'grito'], ['playa', 'E', 'risa'], ['cocina', 'L', 'risa'], ['salon', 'D', 'calma'], ['negro', 'D', 'risa']] };
+export const FINALES = { e: [['parrilla', 'K', 'grito'], ['choque', '', ''], ['playa', 'D', 'risa'], ['salon', 'E', 'risa'], ['negro', 'E', 'calma']], d: [['parrilla', 'K', 'grito'], ['playa', 'E', 'risa'], ['cocina', 'L', 'risa'], ['salon', 'D', 'calma'], ['negro', 'D', 'risa']] };
 /* pinta una página y la va descubriendo; al terminar llama a `fin` */
 export function pagina(tit, vi, textos, nombres, suena, fin, botones) {
   const caja = el('div.pagina'), cu = el('div.cuadros'); let n = -1; const L = vi.map(([esc, quien, gesto], i) => { const t = textos[i] || '', b = quien ? el('div.globo', {}, el('b', {}, nombres[quien] || ''), el('p', {}, t)) : el('div.cartel', {}, t); return el('div.cuadro.c' + i, { estilo: `--col:${(GENTE[quien] || GENTE.E).col}` }, el('div.arte', { svg: `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${(ESCENAS[esc] || ESCENAS.negro)()}${quien ? `<g transform="translate(${i % 2 ? 12 : 206} ${70}) scale(1.02)">${cara(quien, gesto)}</g>` : ''}</svg>` }), b); }); cu.append(...L);
