@@ -1,0 +1,8 @@
+{
+  "name": "formula-x",
+  "productName": "Fórmula X",
+  "private": true,
+  "version": "1.0.0",
+  "main": "main.cjs",
+  "devDependencies": { "@electron/packager": "20.0.0", "electron": "45.8.2" }
+}

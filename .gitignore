@@ -5,3 +5,6 @@ dist/
 *.p12
 *.jks
 .env
+escritorio/juego/
+escritorio/armado/
+escritorio/icono-512.png

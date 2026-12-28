@@ -1,0 +1,17 @@
+name: Fórmula X · revisar
+on:
+  push:
+    branches-ignore: [main, gh-pages]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: npm run -s revisar
