@@ -9,7 +9,8 @@ export class Tablero {
     const b = (k, t, l) => el('button.hud-boton.' + k, { type: 'button', 'aria-label': l, tabindex: -1, al: () => al(k) }, t); this.d = {}; const c = (k, sel = 'div', ...h) => this.d[k] = el(sel + '.' + k, {}, ...h);
     this.caja = el('div.tablero', {}, el('div.arriba', {}, el('div.izqda', {}, c('grande'), c('chico')), el('div.centro', {}, c('cuentax'), c('aviso')), el('div.dcha', {}, b('pausa', 'II', tr('pausa')), b('vista', '◉', tr('vista')))), this.mapa = el('canvas.mapa', { width: 220, height: 220, 'aria-hidden': 'true' }), c('letrero'), el('div.abajo', {}, c('vel', 'div', c('num', 'b'), c('uni', 'small')), el('div.tizas', {}, c('tiza', 'i')), c('barra', 'div', c('barrai', 'i'))), c('flecha', 'div', '➤')); this.d.aviso.setAttribute('role', 'status'); caja.append(this.caja); this.v = {}; this.x = this.mapa.getContext('2d'); this.k = 0; this.dicho = 0; this.medir();
   }
-  medir() { this.caja.style.setProperty('--tz', css(COSA[P.puesto.tiza]?.dato ?? 0xfffdf2)); this.caja.style.setProperty('--tab', COSA[P.puesto.tablero]?.dato || '#fffdf2'); }
+  /* los avisos de la pista también los dice el lector de pantalla */
+  medir() { for (const k of ['aviso', 'letrero']) this.d[k].setAttribute('role', 'status'); this.caja.style.setProperty('--tz', css(COSA[P.puesto.tiza]?.dato ?? 0xfffdf2)); this.caja.style.setProperty('--tab', COSA[P.puesto.tablero]?.dato || '#fffdf2'); }
   p(k, t) { t = t == null ? '' : String(t); if (this.v[k] !== t) { this.v[k] = t; this.d[k].textContent = t; this.d[k].hidden = t === ''; } }
   di(t, cl = '', s = 1.3) { const a = this.d.aviso; a.textContent = t; a.className = 'aviso salta ' + cl; void a.offsetWidth; a.classList.add('ya'); clearTimeout(this.ta); this.ta = setTimeout(() => a.classList.remove('ya'), s * 1000); }
   grita(t) { const a = this.d.letrero; a.textContent = t; a.classList.remove('ya'); void a.offsetWidth; a.classList.add('ya'); }

@@ -15,7 +15,7 @@ Por escalones. Cada uno se abre solo cuando el anterior se cumple.
 - **Lunes:** el tráiler, de 30 segundos. Empieza con una curva, no con un logo.
 - **Martes:** sale. Un solo enlace: la página oficial, que recomienda la tienda de cada equipo.
 - **Miércoles a viernes:** contestar todo. Una corrección diaria si hace falta.
-- **Sábado:** el «encargo de la semana», un número de Sin fin para que todos corran lo mismo.
+- **Sábado:** el «encargo de la semana», que ya sale en Sin fin; cada quien copia su marca y la comparte.
 
 ## Antes de Google Play
 1. Compilar el AAB con las compras y los anuncios integrados (`LLAVES.md`).

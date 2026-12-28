@@ -8,7 +8,7 @@ import { lim, mez, amort, dif, hex, suave } from '../nucleo/util.js';
 export const VISTAS = ['tercera', 'cenital', 'panoramica', 'cabina'];
 export function pielPropia(v, q = 'e') { const p = P.puesto, d = k => p[k] && COSA[p[k]]?.dato; return { c1: q === 'd' && !p.color ? v.color : d('color') ?? v.color, c2: d('segundo'), c3: 0xf4c534, pinta: p.pinta ? p.pinta.slice(6) : v.pinta || 'lisa', aro: p.aro?.slice(4), ropa: q === 'd' ? 0xe98a3c : d('ropa'), equis: true }; }
 export const vehiculoDe = q => DE[q.vh] || DE[P.puesto.clase[q.c]] || DE[PRIMERO[q.c] || 'coqui'];
-export const fichaDe = v => ficha(v, P.mejoras[v.id]);
+export const fichaDe = (v, q) => ficha(v, q?.semana ? {} : P.mejoras[v.id]); /* en el encargo de la semana todos corren sin mejoras */
 export const colorTiza = () => COSA[P.puesto.tiza]?.dato ?? 0xfffdf2;
 
 export class Efectos {

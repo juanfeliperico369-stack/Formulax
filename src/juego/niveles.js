@@ -38,6 +38,8 @@ export const nivel = n => vestir(TABLA[n - 1], n);
 export const TOTAL = TABLA.length;
 /* dificultad de los rivales: sube con el nivel y con el ajuste (0 paseo, 1 normal, 2 fiera) */
 export const destreza = (n, dif) => lim(0.74 + 0.0021 * Math.min(n, 100) + (n > 100 ? 0.02 : 0) + [-0.1, 0, 0.055][dif], 0.55, 1.03);
+/* el encargo de la semana: cambia el lunes, con el calendario de cada quien, y no necesita servidor */
+export function semana(d = new Date()) { const dia = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5) + 3, n = Math.floor(dia / 7); return { s: 1 + (n * 7919) % 999983, quedan: 7 - dia % 7 }; }
 /* lo que sigue para siempre: con la misma semilla sale el mismo encargo */
 export function sinfin(s) {
   const r = azar('sinfin' + s), clases = ['calle', 'calle', 'moto', 'clasico', 'lujo', 'stock', 'formula'], t = r.de(['carrera', 'carrera', 'duelo', 'reloj', 'derrape', 'elimina', 'leccion', 'entrega', 'fuga', 'caza', 'vuelo']), amb = r.de(['sanjuan', 'sanjuan_noche', 'nuevayork', 'medellin', 'barcelona', 'costa', 'bosque', 'neon', 'lluvia', 'ovalo']), ciu = r.de(['sanjuan', 'nuevayork', 'medellin', 'barcelona']); let c = r.de(clases);

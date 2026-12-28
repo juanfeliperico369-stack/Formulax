@@ -14,7 +14,7 @@ const MODELO = ['coqui', 'salitre', 'arriero', 'marejada'];
 export class Calle {
   constructor(vista, q, avisa = () => {}) {
     this.q = q; this.vista = vista; this.avisa = avisa; const g = this.escena = new T.Scene(), amb = vista.ambiente(q.a), libre = this.libre = q.t === 'libre'; this.r = azar(q.semilla * 5 + 1); const C = this.ciu = new Ciudad(q.m, amb, { semilla: 7, gente: q.t === 'fuga' ? 24 : 46, trafico: q.t === 'fuga' ? 14 : libre ? 30 : 22 }); g.add(C.grupo);
-    this.v = vehiculoDe(q); this.f = fichaDe(this.v); const m = Math.floor(C.n / 2), a = C.cruce(m, m); this.c = crearCuerpo(this.f, a.x - C.d.calle * 0.24, a.z - 20, 0); this.propio = new Propio(g, this.v, q.q); this.ef = new Efectos(g); this.cam = new Camara(vista); this.cam.cerca = 1.05; vista.escena = g; this.previo = { x: this.c.x, z: this.c.z, h: 0 };
+    this.v = vehiculoDe(q); this.f = fichaDe(this.v, q); const m = Math.floor(C.n / 2), a = C.cruce(m, m); this.c = crearCuerpo(this.f, a.x - C.d.calle * 0.24, a.z - 20, 0); this.propio = new Propio(g, this.v, q.q); this.ef = new Efectos(g); this.cam = new Camara(vista); this.cam.cerca = 1.05; vista.escena = g; this.previo = { x: this.c.x, z: this.c.z, h: 0 };
     this.t = 0; this.cuenta = libre ? 0 : 3.2; this.tiza = 0.5; this.pizarra = 0; this.fin = null; this.choques = 0; this.pol = []; this.calor = 0; this.agarrado = 0; this.regados = 0; this.pie = null; this.aturde = 0; this.puntos = 0; this.meta = null; this.limite = Infinity; this.marca = aro(colorTiza()); this.marca.visible = false; g.add(this.marca);
     if (q.t === 'fuga') { this.limite = q.s; for (let i = 0; i < Math.min(2, q.pol); i++) this.patrulla(60 + i * 30); this.prox = 9; }
     if (q.t === 'entrega') { this.van = 0; this.salud = 1; this.sigue(); }

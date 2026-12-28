@@ -18,7 +18,7 @@ const paradaX = () => { const F = new Forma(), t = (s, g, z, col) => { const d =
 export class Carrera {
   constructor(vista, q, avisa = () => {}) {
     this.q = q; this.avisa = avisa; this.vista = vista; const g = this.escena = new T.Scene(), amb = vista.ambiente(q.a), p = this.p = trazar(q); this.amb = amb; this.mundo = levantar(p, amb, q); g.add(this.mundo.grupo); this.r = azar(q.semilla * 7 + 3);
-    const v = this.v = vehiculoDe(q), f = this.f = fichaDe(v), cl = v.clase; this.c = crearCuerpo(f); this.piso = q.piso ?? 1; this.libre = q.t === 'leccion' || q.t === 'reloj' || q.t === 'derrape';
+    const v = this.v = vehiculoDe(q), f = this.f = fichaDe(v, q), cl = v.clase; this.c = crearCuerpo(f); this.piso = q.piso ?? 1; this.libre = q.t === 'leccion' || q.t === 'reloj' || q.t === 'derrape';
     /* el rival de referencia: mitad el primer carro de la clase y mitad el propio, para que mejorar siempre ayude y nunca sobre */
     const b = ficha(DE[PRIMERO[cl]] || DE.coqui), kn = 1 + 0.0012 * Math.min(100, q.n), rf = this.rf = {}; for (const k in f) rf[k] = mez(b[k] * kn, f[k], 0.55); this.des = q.facil ? 0.7 : destreza(q.n, P.aj.dif); this.perfil = this.crearPerfil(rf); const vuelta = this.perfil.reduce((t, x) => t + p.paso / x, 0);
     this.vueltas = p.cerrada ? q.v || 1 : 1; this.meta = p.cerrada ? this.vueltas * p.largo : p.largo - 40 - 60; this.par = vuelta * this.vueltas; this.vuelta1 = vuelta;

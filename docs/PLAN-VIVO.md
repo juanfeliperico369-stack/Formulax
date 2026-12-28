@@ -10,6 +10,8 @@
 | Historia del corredor retirado y su alumno | Diez temporadas de cómic | Completado |
 | San Juan, Nueva York, Medellín, Barcelona | Las cuatro, más seis ambientes | Completado |
 | Contenido sin fin con sentido | Encargos numerados con quién, por qué y consecuencia | Completado |
+| Encargo de la semana: el mismo reto para todos, sin servidor | En Sin fin. Mismo carro sin mejoras, cambia el lunes y se copia la marca | Completado |
+| Celular acostado | Todos los menús, reorganizados | Completado |
 | Valor educativo | Diez lecciones con la física del juego | Completado |
 | Cosméticos atados a la historia, ganables | 89, todos se ganan | Completado |
 | Desbloquear todo por unos US$ 5 | La pantalla y el puente están | En proceso: falta la compra real de cada tienda |

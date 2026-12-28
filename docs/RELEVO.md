@@ -32,11 +32,11 @@ Versión 1.0.0 completa en la rama `claude/cool-fermi-6681fn`. Sin publicar. El 
 | Decidir el nombre | Del autor |
 | Unir a `main` para que salgan la página y las descargas | Del autor |
 | Abrir el APK en un celular real y medir la velocidad | No completado |
-| Menús en horizontal | No completado |
 | Compra y anuncios reales en Android (`LLAVES.md`) | No completado |
 | Traducciones revisadas por nativos | No completado |
 
 ## Lo que cuesta descubrir
+- El encargo de la semana sale de `semana()` en `niveles.js`. Si cambias `sinfin()`, cambia el reto de todos: publícalo un lunes.
 - La X se calcula en vivo: si cambias la física en `fisica.js`, cambian los 100 niveles. Corre `node herramientas/simular.mjs`.
 - `P.aj.unDedo` cambia la guía: busca carril libre, derrapa al frenar y echa para atrás si se pega a una pared.
 - El juego en la web queda en `publicar/jugar/`; la raíz de `publicar/` es la página.
