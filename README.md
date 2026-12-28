@@ -1,1 +1,22 @@
-# Formulax
+# Fórmula X
+Un profesor de matemáticas que dejó de correr. El alumno que robó un carro. Cien niveles alrededor del mundo y una sola pregunta: **¿dónde frenas tú?**
+
+- **Carreras en 3D dibujadas como un cómic:** calle, motos, clásicos, óvalo, monoplazas, aviones y cuatro ciudades para recorrer a pie o manejando.
+- **La X:** la marca que dice dónde frenar se calcula en vivo con la física de verdad.
+- **Sin internet, sin cuentas y sin recoger datos.** En nueve idiomas.
+
+## Jugar
+La página y las descargas salen cuando la rama se una a `main`. Mientras tanto: `npm ci && npm run construir` y abre `publicar/jugar/index.html` desde un servidor local.
+
+## Leer
+| Quiero… | Abro |
+|---|---|
+| Leer la historia | `docs/HISTORIA.md` · guion: `docs/GUION.md` |
+| Entender el juego | `docs/BIBLIA.md` · `docs/DATOS.md` · `docs/ARTE.md` · `docs/ACCESIBILIDAD.md` |
+| Saber cómo va | `docs/ACTUALIDAD.md` · `docs/PLAN-FASES.md` · `docs/PLAN-VIVO.md` · `docs/BITACORA.md` |
+| Decidir | `docs/PREGUNTAS-PENDIENTES.md` · `docs/PROPUESTAS.md` |
+| El negocio | `docs/NEGOCIO.md` · `docs/SIMULACION.md` · `docs/LANZAMIENTO.md` · `docs/COMUNIDAD.md` · `docs/MERCADO.md` |
+| Protegerlo | `docs/PROPIEDAD.md` · `docs/LLAVES.md` · `docs/ARCHIVO-PRIVADO.md` · `SECURITY.md` |
+| Continuarlo o auditarlo | `docs/RELEVO.md` · `docs/PROMPT-AUDITORIA.md` · `docs/SKILLS.md` |
+
+© 2026 One Zero · Infinite Tree. Todos los derechos reservados: `AVISO-LEGAL.md`.

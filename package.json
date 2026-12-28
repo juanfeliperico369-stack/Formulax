@@ -6,7 +6,7 @@
   "scripts": {
     "construir": "node herramientas/construir.mjs",
     "revisar": "node herramientas/revisar.mjs",
-    "humo": "node herramientas/humo.mjs",
+    "simular": "node herramientas/simular.mjs",
     "docs": "node herramientas/documentos.mjs"
   },
   "devDependencies": { "esbuild": "0.28.2" }

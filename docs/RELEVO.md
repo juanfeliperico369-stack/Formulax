@@ -1,0 +1,44 @@
+# Fórmula X · relevo
+## Prompt maestro
+Cópialo completo en la IA que siga.
+
+---
+Continúas **Fórmula X**, un juego de carreras con historia. Repositorio `juanfeliperico369-stack/Formulax`. El autor es One Zero · Infinite Tree. Háblale en español de Colombia, corto.
+
+**Lee, en orden:** `CLAUDE.md` → este archivo → `docs/PLAN-VIVO.md` → `docs/BIBLIA.md` → la skill `formula-x-desarrollo`. Lo demás, solo cuando haga falta.
+
+**Cómo quiere el autor que trabajes**
+- Cada versión sale profesional y entera. Nunca una demo.
+- Diseño original: las referencias inspiran, ningún material ajeno entra.
+- Divertido, atractivo, intuitivo y profundo. Ni lento ni acelerado.
+- Preciso y quirúrgico. Verifica por sintaxis y conexiones con `npm run revisar`. **Las pruebas largas, solo cuando él las pida** o en la auditoría final.
+- Poco chat y sin capturas, salvo que hagan falta.
+- No audites a otras IA: suma. Él dice qué falla y se corrige en el acto.
+- Si algo falta o pide más esfuerzo, dilo.
+- Al cerrar: estados en `PLAN-VIVO.md`, una línea en `BITACORA.md` y este archivo al día.
+
+**Lo que no se negocia:** nadie sube directo a `main` (rama y PR cuando el autor lo pida); nunca se fuerza un push; ninguna llave ni dato personal; ninguna marca ni carro real; un solo HTML sin internet; no romper las partidas guardadas (`formulax.v1`); todo público.
+
+**Empieza por** la primera línea sin terminar de «Lo que sigue».
+---
+
+## Dónde vamos
+Versión 1.0.0 completa en la rama `claude/cool-fermi-6681fn`. Sin publicar. El detalle, en `ACTUALIDAD.md`.
+
+## Lo que sigue
+| Qué | Estado |
+|---|---|
+| Corregir lo que diga el autor al jugar | Del autor |
+| Decidir el nombre | Del autor |
+| Unir a `main` para que salgan la página y las descargas | Del autor |
+| Abrir el APK en un celular real y medir la velocidad | No completado |
+| Menús en horizontal | No completado |
+| Compra y anuncios reales en Android (`LLAVES.md`) | No completado |
+| Traducciones revisadas por nativos | No completado |
+
+## Lo que cuesta descubrir
+- La X se calcula en vivo: si cambias la física en `fisica.js`, cambian los 100 niveles. Corre `node herramientas/simular.mjs`.
+- `P.aj.unDedo` cambia la guía: busca carril libre, derrapa al frenar y echa para atrás si se pega a una pared.
+- El juego en la web queda en `publicar/jugar/`; la raíz de `publicar/` es la página.
+- Cuatro ediciones salen del mismo código por `FX_EDICION`: `web`, `movil`, `descarga`, `pago`. Solo `movil` se abre poco a poco.
+- Los textos van en el mismo orden en los nueve idiomas. `npm run revisar` avisa si uno se desfasa.

@@ -71,7 +71,7 @@ jobs:
           FX_KS_ALIAS: ${{ secrets.FX_KS_ALIAS }}
         run: |
           npm ci
-          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0" >/dev/null
+          (yes || true) 2>/dev/null | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0" >/dev/null
           export ANDROID_BT="$ANDROID_HOME/build-tools/35.0.0" ANDROID_JAR="$ANDROID_HOME/platforms/android-35/android.jar"
           if [[ -n "$FX_KS_B64" ]]; then echo "$FX_KS_B64" | base64 -d > "$RUNNER_TEMP/ks.p12"; export FX_KS="$RUNNER_TEMP/ks.p12"; else unset FX_KS_PASS; echo "::warning::APK con firma de prueba: faltan los secretos de la firma."; fi
           herramientas/apk.sh salida
