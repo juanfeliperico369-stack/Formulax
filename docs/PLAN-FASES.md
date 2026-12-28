@@ -10,7 +10,7 @@ Estados: **Completado · En proceso · No completado · Del autor**.
 | 4 · Accesibilidad e inclusión | Un dedo, oído, contraste, filtros, letra, dificultad | En proceso: falta probarlo con personas y con lectores de pantalla reales |
 | 5 · Segundo desarrollo | Lo que pida el autor al jugar; interiores; más vida a pie | No completado: espera sus comentarios |
 | 6 · Errores | Los 100 niveles simulados y corregidos | En proceso: falta en celulares reales |
-| 7 · Tercer desarrollo | Encargo de la semana hecho. Siguen repetición compartible y editor de pistas (`PROPUESTAS.md`) | En proceso |
+| 7 · Tercer desarrollo | Encargo de la semana y repetición en video, hechos. Sigue el editor de pistas (`PROPUESTAS.md`) | En proceso |
 | 8 · Detalles | Horizontal hecho. Siguen traducciones revisadas por nativos y sonido fino | En proceso |
 | 9 · Optimización | Medir en un Android de gama baja y en iPhone; bajar el peso | En proceso: calidad automática hecha, sin medir en aparatos |
 | 10 · Reimaginar y estabilizar | Volver a jugar todo, cambiar lo que aburra, auditoría total y salida | No completado |

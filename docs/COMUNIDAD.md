@@ -17,6 +17,8 @@
 5. **Encargo de la semana:** un número y a ver quién lo baja.
 6. **Lo que salió mal** esta semana en el taller.
 
+El juego da el material: al terminar un reto, «Ver repetición» arma un video de 10 segundos con el nombre puesto.
+
 ## Las primeras ocho semanas
 | Semana | Qué | Meta |
 |---|---|---|

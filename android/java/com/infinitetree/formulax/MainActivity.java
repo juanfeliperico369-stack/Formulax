@@ -1,11 +1,14 @@
 package com.infinitetree.formulax;
 
 import android.app.Activity;
+import android.content.ContentValues;
 import android.content.Intent;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.provider.MediaStore;
+import android.util.Base64;
 import android.view.View;
 import android.view.WindowManager;
 import android.webkit.JavascriptInterface;
@@ -17,18 +20,40 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
+import java.io.OutputStream;
 
 /** Fórmula X: una WebView con el juego adentro (assets/index.html), servido en una dirección propia que nunca sale del aparato. */
 public class MainActivity extends Activity {
     static final String CASA = "formulax.juego";
     WebView web;
 
-    /** El puente: hoy solo abre enlaces. La versión de tienda le suma pedir(que, n) para anuncios y compras (docs/LLAVES.md). */
+    /** El puente: abre enlaces y comparte el video de la repetición. La versión de tienda le suma pedir(que, n) para anuncios y compras (docs/LLAVES.md). */
     public class Puente {
         @JavascriptInterface
         public void abrir(String u) {
             if (u == null || !u.startsWith("https://")) return;
             runOnUiThread(() -> { try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(u))); } catch (Exception e) { } });
+        }
+
+        /** Guarda el video en la galería (Android 10 o más: sin pedir permisos) y abre el menú de compartir. */
+        @JavascriptInterface
+        public boolean video(String b64, String tipo) {
+            if (Build.VERSION.SDK_INT < 29 || b64 == null || !("video/mp4".equals(tipo) || "video/webm".equals(tipo))) return false;
+            Uri u = null;
+            try {
+                ContentValues c = new ContentValues();
+                c.put(MediaStore.MediaColumns.DISPLAY_NAME, "formula-x-" + System.currentTimeMillis() + (tipo.endsWith("mp4") ? ".mp4" : ".webm"));
+                c.put(MediaStore.MediaColumns.MIME_TYPE, tipo);
+                c.put(MediaStore.MediaColumns.RELATIVE_PATH, "Movies/Formula X");
+                u = getContentResolver().insert(MediaStore.Video.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY), c);
+                try (OutputStream o = getContentResolver().openOutputStream(u)) { o.write(Base64.decode(b64, Base64.DEFAULT)); }
+                Intent i = new Intent(Intent.ACTION_SEND).setType(tipo).putExtra(Intent.EXTRA_STREAM, u).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                runOnUiThread(() -> { try { startActivity(Intent.createChooser(i, null)); } catch (Exception e) { } });
+                return true;
+            } catch (Exception e) {
+                if (u != null) try { getContentResolver().delete(u, null, null); } catch (Exception f) { }
+                return false;
+            }
         }
     }
 

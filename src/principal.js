@@ -12,27 +12,34 @@ import { VISTAS, pielPropia } from './juego/comun.js';
 import { EN_CIUDAD, sinfin, TEMPORADAS } from './juego/niveles.js';
 import { COSA, DE, COSAS } from './juego/catalogo.js';
 import { PASO } from './juego/fisica.js';
+import { Cinta, Repeticion } from './juego/repeticion.js';
 import { Tablero } from './juego/tablero.js';
 import { Pantallas } from './juego/pantallas.js';
+import { NOMBRE } from './config.js';
 import { anuncio } from './juego/negocio.js';
 import { I, hablar, deAqui, tr, cosa } from './idiomas/indice.js';
 
 const $ = s => document.querySelector(s), capa = $('#capa'), mando = $('#mando'), lienzo = $('#lienzo');
-cargar(); let vista, j = null, q = null, tab = null, parado = false, acu = 0, ult = 0, son, ent, pan, muestra = null, piz = 0, rapido = 0, golpe = 0, dioFin = false;
+cargar(); let vista, j = null, q = null, tab = null, parado = false, acu = 0, ult = 0, son, ent, pan, muestra = null, piz = 0, rapido = 0, golpe = 0, dioFin = false, cinta = null, rep = null;
 
 const vibra = n => { if (P.aj.vibrar) navigator.vibrate?.(n); };
+const mundoDe = t => t === 'vuelo' ? Vuelo : EN_CIUDAD.includes(t) ? Calle : Carrera, motorDe = () => { const f = (j || rep.lec.j).v?.forma; son.arrancar(q.t === 'vuelo' ? 'avion' : f === 'moto' ? 'moto' : q.c === 'stock' ? 'ovalo' : q.c === 'formula' ? 'pista' : 'calle'); };
 const J = {
   get son() { return son; }, get ent() { return ent; },
   ajustar() { const a = P.aj; hablar(a.idioma || deAqui()); const r = document.documentElement; r.style.setProperty('--letra', a.letra); r.classList.toggle('contraste', a.contraste); r.classList.toggle('quieto', !a.movimiento); son.volumen(a.efectos, a.musica); if (vista) { vista.auto = a.calidad === 'auto'; vista.maxPx = a.calidad === 'alta' ? 2 : a.calidad === 'baja' ? 0.8 : 1.5; if (!vista.auto) vista.escala = 1; vista.estilo = COSA[P.puesto.estilo]?.dato || 0; vista.f.uniforms.uDalto.value = a.dalto; vista.f.uniforms.uContraste.value = a.contraste ? 1 : 0; vista.medir(); } tab?.medir(); },
   /* el vehículo del garaje, en vivo */
   muestra(v) { if (j) return; if (muestra) { soltar(muestra.e); muestra = null; } document.body.classList.toggle('en-garaje', !!v); if (!v || !vista) { if (vista && !j) { vista.escena = null; vista.r.clear(); } return; } const e = new T.Scene(), m = crearAuto(v, pielPropia(v, 'e')); e.add(m); vista.ambiente('sanjuan'); muestra = { e, m, a: muestra?.a ?? 2.4, v }; vista.escena = e; },
-  jugar(n) { terminar(); q = n; dioFin = false; pan.limpia(); capa.append(el('div.cargando', {}, tr('carga'))); son.prender(); requestAnimationFrame(() => setTimeout(() => { try { j = new (q.t === 'vuelo' ? Vuelo : EN_CIUDAD.includes(q.t) ? Calle : Carrera)(vista, q, avisa); } catch (e) { console.error(e); capa.replaceChildren(); return pan.inicio(); } capa.replaceChildren(); document.body.classList.add('jugando'); tab = new Tablero(mando, k => ent.aviso(k)); ent.on = true; ent.soltar(); parado = false; acu = 0; const f = j.v?.forma; son.arrancar(q.t === 'vuelo' ? 'avion' : f === 'moto' ? 'moto' : q.c === 'stock' ? 'ovalo' : q.c === 'formula' ? 'pista' : 'calle'); son.sintonizar(q.tema || 'plena'); son.tension(!!(q.jefe || q.t === 'fuga')); tab.di(tr('m_' + q.t, q.x || q.p || q.s || q.aros), 'larga', 4.2); }, 30)); },
-  pausa(si) { if (!j || dioFin) return; parado = si; ent.on = !si; ent.soltar(); son.bajar(si); mando.hidden = si; if (si) { son.apagar?.(); pan.pausa(j, () => J.pausa(false), () => J.jugar(q), () => { terminar(); q.semillaSinfin ? pan.sinfin(q.semillaSinfin) : q.t === 'libre' ? pan.libre() : pan.temporadas(q.temp); }); } else { pan.limpia(); const f = j.v?.forma; son.arrancar(q.t === 'vuelo' ? 'avion' : f === 'moto' ? 'moto' : q.c === 'stock' ? 'ovalo' : q.c === 'formula' ? 'pista' : 'calle'); } },
+  jugar(n) { terminar(); q = n; dioFin = false; pan.limpia(); capa.append(el('div.cargando', {}, tr('carga'))); son.prender(); requestAnimationFrame(() => setTimeout(() => { try { cinta = q.t === 'libre' ? null : new Cinta(); j = new (mundoDe(q.t))(vista, q, avisa); } catch (e) { console.error(e); capa.replaceChildren(); return pan.inicio(); } capa.replaceChildren(); document.body.classList.add('jugando'); tab = new Tablero(mando, k => ent.aviso(k)); ent.on = true; ent.soltar(); parado = false; acu = 0; motorDe(); son.sintonizar(q.tema || 'plena'); son.tension(!!(q.jefe || q.t === 'fuga')); tab.di(tr('m_' + q.t, q.x || q.p || q.s || q.aros), 'larga', 4.2); }, 30)); },
+  pausa(si) { if (!j || dioFin) return; parado = si; ent.on = !si; ent.soltar(); son.bajar(si); mando.hidden = si; if (si) { son.apagar?.(); pan.pausa(j, () => J.pausa(false), () => J.jugar(q), () => { terminar(); q.semillaSinfin ? pan.sinfin(q.semillaSinfin) : q.t === 'libre' ? pan.libre() : pan.temporadas(q.temp); }); } else { pan.limpia(); cinta?.ajustes(); motorDe(); } },
+  /* devuelve la repetición en marcha; quien la pide la quita */
+  repetir(n, c) { J.callar(); q = n; vista.medir(); rep = new Repeticion(lienzo, vista, son, q, c, f => new (mundoDe(q.t))(vista, q, f), NOMBRE.toUpperCase()); motorDe(); return rep; },
+  callar() { if (!rep) return; rep.quitar(); rep = null; vista.escena = null; vista.r.clear(); const u = vista.f.uniforms; u.uPiz.value = u.uGolpe.value = 0; },
 };
 function terminar() { if (!j) return; soltar(j.escena); j = null; vista.escena = null; vista.r.setRenderTarget(null); vista.r.clear(); tab?.quitar(); tab = null; ent.on = false; ent.acomodar({}); ent.punt.clear(); mando.hidden = false; document.body.classList.remove('jugando'); son.apagar(); son.bajar(false); son.tension(false); piz = golpe = rapido = 0; vista.f.uniforms.uPiz.value = 0; vista.f.uniforms.uVel.value = 0; guardar(); }
 
 /* ── lo que pasa en la pista se oye, se ve y se siente ── */
 function avisa(k, d) {
+  cinta?.anota(k, d);
   const f = s => son.efecto(s); switch (k) {
     case 'cuenta': f('cuenta'); tab?.grita(String(d)); break; case 'ya': f('ya'); tab?.grita(tr('ya')); break;
     case 'xperfecta': f('perfecto'); golpe = 0.35; vibra(18); tab?.di(tr('perfecta') + (d.combo > 1 ? ` ×${d.combo}` : ''), 'oro'); if (d.combo >= 10) marca('equis'); break; case 'xbuena': f('casi'); tab?.di(tr('buena') + (d.combo > 1 ? ` ×${d.combo}` : '')); if (d.combo >= 10) marca('equis'); break; case 'xtemprano': f('temprano'); tab?.di(tr('temprano'), 'suave', 0.8); break; case 'xtarde': f('temprano'); tab?.di(tr('tarde'), 'mal', 0.8); break;
@@ -55,12 +62,12 @@ function premiar(r) {
   /* Dariel aprende de cómo se maneja */
   const D = P.estiloD, t = 0.16; if (r.xs) D.precision = mez(D.precision, lim(r.xp / r.xs * 1.15, 0, 1), t); D.limpio = mez(D.limpio, lim(1 - r.choques / 7, 0, 1), t); D.riesgo = mez(D.riesgo, lim(0.25 + (r.choques || 0) * 0.08 + (r.t === 'derrape' ? 0.4 : 0) + (r.puesto === 1 ? 0.2 : 0), 0, 1), t); D.n++; guardar(); return pr;
 }
-async function cierra(r) { dioFin = true; const n = q, pr = premiar(r); terminar(); if (pr.primera) await anuncio(capa); pan.resultado(n, r, pr); son.sintonizar('pizarra'); }
+async function cierra(r) { dioFin = true; const n = q, pr = premiar(r); terminar(); const c = cinta; cinta = null; if (pr.primera) await anuncio(capa); pan.resultado(n, r, pr, c); son.sintonizar('pizarra'); }
 
 function cuadro(t) {
-  requestAnimationFrame(cuadro); let dt = Math.min(0.1, (t - ult) / 1000 || 0); ult = t; if (document.hidden) return;
+  requestAnimationFrame(cuadro); let dt = Math.min(0.1, (t - ult) / 1000 || 0); ult = t; if (document.hidden) return; if (rep) { rep.cuadro(dt); return; }
   if (j && !parado) {
-    acu += dt * P.aj.ritmo; let n = 0; const libre = !!j.libre && q.t === 'libre'; while (acu >= PASO && n < 6 && j) { const m = ent.leer(libre); j.paso(PASO, m); ent.soltar(); acu -= PASO; n++; } if (n === 6) acu = 0; if (!j) return; const v = P.aj.vista; j.dibuja(lim(acu / PASO, 0, 1), dt, v); const h = tab.h || {}, c = j.pie || j.c; P.cuenta.km += Math.abs(c.v || 0) * dt / 1000;
+    acu += dt * P.aj.ritmo; let n = 0; const libre = !!j.libre && q.t === 'libre'; while (acu >= PASO && n < 6 && j) { const m = ent.leer(libre); cinta?.graba(m, j); j.paso(PASO, m); ent.soltar(); acu -= PASO; n++; } if (n === 6) acu = 0; if (!j) return; const v = P.aj.vista; j.dibuja(lim(acu / PASO, 0, 1), dt, v); const h = tab.h || {}, c = j.pie || j.c; P.cuenta.km += Math.abs(c.v || 0) * dt / 1000;
     const u = vista.f.uniforms, mv = P.aj.movimiento ? 1 : 0; piz += ((j.pizarra > 0 ? 1 : 0) - piz) * Math.min(1, dt * 7); rapido += ((v === 'tercera' || v === 'cabina' ? lim((Math.abs(c.v || 0) / (j.f?.vmax || 40) - 0.86) * 5, 0, 1) * 0.6 + (c.turbo > 0 ? 0.5 : 0) : 0) - rapido) * Math.min(1, dt * 5); golpe = Math.max(0, golpe - dt * 2.2); u.uPiz.value = piz; u.uVel.value = rapido * mv; u.uGolpe.value = golpe * mv; vista.pinta(dt); vista.regular(dt);
     tab.pinta(j, dt); son.rodar({ v: Math.abs(c.v || 0), vmax: j.f?.vmax || 40, gas: j.pie ? 0 : 1, derrapa: Math.abs(c.lat || 0) > 2.6 ? 1 : 0, nitro: j.pizarra > 0 || c.turbo > 0, tierra: 0 }); ent.acomodar({ pie: h.pie, libre, accion: h.accion, txt: { encargo: '!', subir: tr('subir'), bajar: tr('bajar') }[h.accion] }); if (j.fin && (j.espera -= dt) <= 0) cierra(j.fin);
   } else { ent.menu(); if (muestra && vista) { const m = muestra; m.a += dt * 0.45; const V = vista.vertical, c = vista.cam, g = m.v.forma === 'avion' ? 1.5 : m.v.forma === 'moto' ? 0.7 : 1, d = (V ? 9.5 : 8.5) * g; c.fov = 38; c.up.set(0, 1, 0); c.position.set(Math.sin(m.a) * d, 2.6 * g, Math.cos(m.a) * d); c.lookAt(0, 0.65 * g, 0); if (V) c.setViewOffset(1, 1, 0, 0.09, 1, 1); else c.setViewOffset(1, 1, 0.22, 0.02, 1, 1); c.updateProjectionMatrix(); animarAuto(m.m, { v: 2, dir: Math.sin(t / 1400) * 0.5 }, dt); vista.pinta(dt); c.clearViewOffset(); } }
@@ -72,7 +79,7 @@ if (vista) {
   ent = new Entrada(mando, k => { if (k === 'pausa' || k === 'atras') { if (j) J.pausa(!parado); else pan.atras(); } else if (k === 'vista' && j) { const i = VISTAS.indexOf(P.aj.vista); P.aj.vista = VISTAS[(i + 1) % 4]; guardar(); tab?.di(tr('v_' + P.aj.vista), 'suave', 0.9); } else if (k === 'pito') son.pito(COSA[P.puesto.pito]?.dato || 1); });
   pan = new Pantallas(capa, J); J.ajustar(); const h = /^#(n|x)=(\d{1,6})$/.exec(location.hash); /* #x=1234 abre ese encargo sin fin; #n=34, un nivel */ if (h && h[1] === 'x' && +h[2]) pan.sinfin(+h[2]); else if (h && +h[2] >= 1 && +h[2] <= hasta()) { P.vistos['p' + Math.floor((h[2] - 1) / 10)] = true; pan.abreNivel(+h[2]); } else pan.inicio(); requestAnimationFrame(cuadro);
   let hTam; addEventListener('resize', () => { clearTimeout(hTam); hTam = setTimeout(() => vista.medir(), 80); }); lienzo.addEventListener('webglcontextlost', e => { e.preventDefault(); if (j) J.pausa(true); }); lienzo.addEventListener('webglcontextrestored', () => vista.medir());
-  document.addEventListener('visibilitychange', () => { if (document.hidden) { if (j && !parado) J.pausa(true); guardar(); } }); addEventListener('pagehide', guardar); const uno = () => { son.prender(); if (!j) son.sintonizar('pizarra'); }; addEventListener('pointerdown', uno, { once: true }); addEventListener('keydown', uno, { once: true });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { if (j && !parado) J.pausa(true); if (rep && !rep.fin) pan.atras(); guardar(); } }); addEventListener('pagehide', guardar); const uno = () => { son.prender(); if (!j) son.sintonizar('pizarra'); }; addEventListener('pointerdown', uno, { once: true }); addEventListener('keydown', uno, { once: true });
   /* el botón de atrás del celular */
   globalThis.fxAtras = () => { if (j) { J.pausa(!parado); return true; } if (pan.hoy && pan.hoy !== 'inicio') { pan.atras(); return true; } return false; };
 }

@@ -13,6 +13,7 @@ Módulos de JavaScript sin marco, three.js r170 incluida y esbuild. Todo sale en
 | `src/juego/niveles.js` | Los 100 niveles y `sinfin(semilla)` |
 | `src/juego/fisica.js` | `mover()`: la única física de carros |
 | `src/juego/carrera.js` | Pista: la X, rivales, rebufo, tiza, `guia()` y `carril()` |
+| `src/juego/repeticion.js` | Repetición: guarda los mandos, vuelve a correr el reto y arma el video |
 | `src/juego/calle.js` · `vuelo.js` | Ciudad (entrega, fuga, caza, libre) · aire |
 | `src/juego/comic.js` | Caras y viñetas en SVG |
 | `src/juego/pantallas.js` · `tablero.js` | Menús · lo que se ve al correr |

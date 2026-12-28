@@ -27,4 +27,4 @@ El segundo comando da el texto que se pega en `FX_KS_B64`. En Mac es `base64 -i 
 3. Se anota en la bitácora qué pasó, sin el valor.
 
 ## Cómo se conectan anuncios y compras
-El juego llama a `FXNativo.pedir('anuncio' | 'todo' | 'restaurar', n)` y espera `fxRespuesta(n, 'si' | 'no')`. Hoy la app de Android solo abre enlaces. La versión de tienda debe responder a `pedir`. El juego no cambia.
+El juego llama a `FXNativo.pedir('anuncio' | 'todo' | 'restaurar', n)` y espera `fxRespuesta(n, 'si' | 'no')`. Hoy la app de Android abre enlaces y comparte el video de la repetición (`FXNativo.video`). La versión de tienda debe responder a `pedir`. El juego no cambia.

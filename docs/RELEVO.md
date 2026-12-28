@@ -36,6 +36,7 @@ Versión 1.0.0 completa en la rama `claude/cool-fermi-6681fn`. Sin publicar. El 
 | Traducciones revisadas por nativos | No completado |
 
 ## Lo que cuesta descubrir
+- La repetición guarda mandos, no imágenes (`repeticion.js`). En `paso()` no puede entrar `Math.random` ni la hora: usa `azar()`. `npm run revisar` lo comprueba.
 - El encargo de la semana sale de `semana()` en `niveles.js`. Si cambias `sinfin()`, cambia el reto de todos: publícalo un lunes.
 - La X se calcula en vivo: si cambias la física en `fisica.js`, cambian los 100 niveles. Corre `node herramientas/simular.mjs`.
 - `P.aj.unDedo` cambia la guía: busca carril libre, derrapa al frenar y echa para atrás si se pega a una pared.

@@ -3,7 +3,6 @@
 
 | Propuesta | Para qué | Esfuerzo |
 |---|---|---|
-| **Repetición de 15 segundos para compartir**, con el momento exacto de la X | Que la gente haga la publicidad | Medio |
 | **Kit para el salón:** las diez lecciones en hojas imprimibles y un enlace a cada nivel | Entrar a colegios | Bajo |
 | **Editor de pistas** que se comparte con un número | Contenido hecho por la gente | Alto |
 | **Dos en un equipo:** uno maneja y el otro frena | Es el tema del juego hecho mecánica | Medio |
