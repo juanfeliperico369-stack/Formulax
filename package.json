@@ -1,0 +1,13 @@
+{
+  "name": "formula-x",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "construir": "node herramientas/construir.mjs",
+    "revisar": "node herramientas/revisar.mjs",
+    "humo": "node herramientas/humo.mjs",
+    "docs": "node herramientas/documentos.mjs"
+  },
+  "devDependencies": { "esbuild": "0.28.2" }
+}

@@ -1,0 +1,80 @@
+/* Fórmula X · principal.js — el director: abre pantallas, corre la partida a paso fijo de 60 Hz, reparte sonidos y premios. */
+import { Vista, soltar, MAT, U, T, ESTILOS, AMBIENTES } from './mundo/arte.js';
+import { crearAuto, animarAuto } from './mundo/autos.js';
+import { crearSonido } from './sonido.js';
+import { P, cargar, guardar, abierto, ganarPor, REGALO_AUTO, gradoDe, hasta } from './nucleo/guardado.js';
+import { Entrada } from './nucleo/entrada.js';
+import { el, lim, mez } from './nucleo/util.js';
+import { Carrera } from './juego/carrera.js';
+import { Calle } from './juego/calle.js';
+import { Vuelo } from './juego/vuelo.js';
+import { VISTAS, pielPropia } from './juego/comun.js';
+import { EN_CIUDAD, sinfin, TEMPORADAS } from './juego/niveles.js';
+import { COSA, DE, COSAS } from './juego/catalogo.js';
+import { PASO } from './juego/fisica.js';
+import { Tablero } from './juego/tablero.js';
+import { Pantallas } from './juego/pantallas.js';
+import { anuncio } from './juego/negocio.js';
+import { I, hablar, deAqui, tr, cosa } from './idiomas/indice.js';
+
+const $ = s => document.querySelector(s), capa = $('#capa'), mando = $('#mando'), lienzo = $('#lienzo');
+cargar(); let vista, j = null, q = null, tab = null, parado = false, acu = 0, ult = 0, son, ent, pan, muestra = null, piz = 0, rapido = 0, golpe = 0, dioFin = false;
+
+const vibra = n => { if (P.aj.vibrar) navigator.vibrate?.(n); };
+const J = {
+  get son() { return son; }, get ent() { return ent; },
+  ajustar() { const a = P.aj; hablar(a.idioma || deAqui()); const r = document.documentElement; r.style.setProperty('--letra', a.letra); r.classList.toggle('contraste', a.contraste); r.classList.toggle('quieto', !a.movimiento); son.volumen(a.efectos, a.musica); if (vista) { vista.auto = a.calidad === 'auto'; vista.maxPx = a.calidad === 'alta' ? 2 : a.calidad === 'baja' ? 0.8 : 1.5; if (!vista.auto) vista.escala = 1; vista.estilo = COSA[P.puesto.estilo]?.dato || 0; vista.f.uniforms.uDalto.value = a.dalto; vista.f.uniforms.uContraste.value = a.contraste ? 1 : 0; vista.medir(); } tab?.medir(); },
+  /* el vehículo del garaje, en vivo */
+  muestra(v) { if (j) return; if (muestra) { soltar(muestra.e); muestra = null; } document.body.classList.toggle('en-garaje', !!v); if (!v || !vista) { if (vista && !j) { vista.escena = null; vista.r.clear(); } return; } const e = new T.Scene(), m = crearAuto(v, pielPropia(v, 'e')); e.add(m); vista.ambiente('sanjuan'); muestra = { e, m, a: muestra?.a ?? 2.4, v }; vista.escena = e; },
+  jugar(n) { terminar(); q = n; dioFin = false; pan.limpia(); capa.append(el('div.cargando', {}, tr('carga'))); son.prender(); requestAnimationFrame(() => setTimeout(() => { try { j = new (q.t === 'vuelo' ? Vuelo : EN_CIUDAD.includes(q.t) ? Calle : Carrera)(vista, q, avisa); } catch (e) { console.error(e); capa.replaceChildren(); return pan.inicio(); } capa.replaceChildren(); document.body.classList.add('jugando'); tab = new Tablero(mando, k => ent.aviso(k)); ent.on = true; ent.soltar(); parado = false; acu = 0; const f = j.v?.forma; son.arrancar(q.t === 'vuelo' ? 'avion' : f === 'moto' ? 'moto' : q.c === 'stock' ? 'ovalo' : q.c === 'formula' ? 'pista' : 'calle'); son.sintonizar(q.tema || 'plena'); son.tension(!!(q.jefe || q.t === 'fuga')); tab.di(tr('m_' + q.t, q.x || q.p || q.s || q.aros), 'larga', 4.2); }, 30)); },
+  pausa(si) { if (!j || dioFin) return; parado = si; ent.on = !si; ent.soltar(); son.bajar(si); mando.hidden = si; if (si) { son.apagar?.(); pan.pausa(j, () => J.pausa(false), () => J.jugar(q), () => { terminar(); q.semillaSinfin ? pan.sinfin(q.semillaSinfin) : q.t === 'libre' ? pan.libre() : pan.temporadas(q.temp); }); } else { pan.limpia(); const f = j.v?.forma; son.arrancar(q.t === 'vuelo' ? 'avion' : f === 'moto' ? 'moto' : q.c === 'stock' ? 'ovalo' : q.c === 'formula' ? 'pista' : 'calle'); } },
+};
+function terminar() { if (!j) return; soltar(j.escena); j = null; vista.escena = null; vista.r.setRenderTarget(null); vista.r.clear(); tab?.quitar(); tab = null; ent.on = false; ent.acomodar({}); ent.punt.clear(); mando.hidden = false; document.body.classList.remove('jugando'); son.apagar(); son.bajar(false); son.tension(false); piz = golpe = rapido = 0; vista.f.uniforms.uPiz.value = 0; vista.f.uniforms.uVel.value = 0; guardar(); }
+
+/* ── lo que pasa en la pista se oye, se ve y se siente ── */
+function avisa(k, d) {
+  const f = s => son.efecto(s); switch (k) {
+    case 'cuenta': f('cuenta'); tab?.grita(String(d)); break; case 'ya': f('ya'); tab?.grita(tr('ya')); break;
+    case 'xperfecta': f('perfecto'); golpe = 0.35; vibra(18); tab?.di(tr('perfecta') + (d.combo > 1 ? ` ×${d.combo}` : ''), 'oro'); if (d.combo >= 10) marca('equis'); break; case 'xbuena': f('casi'); tab?.di(tr('buena') + (d.combo > 1 ? ` ×${d.combo}` : '')); if (d.combo >= 10) marca('equis'); break; case 'xtemprano': f('temprano'); tab?.di(tr('temprano'), 'suave', 0.8); break; case 'xtarde': f('temprano'); tab?.di(tr('tarde'), 'mal', 0.8); break;
+    case 'pizarra': f('nitro'); golpe = 0.6; tab?.grita(tr('pizarra')); vibra(30); break; case 'pizarrafin': break; case 'vuelta': f('vuelta'); tab?.di(d === 1 ? tr('ultima') : tr('vuelta') + ' ' + (j.vueltas - d + 1)); break; case 'llantas': f('premio'); tab?.di(tr('nuevas'), 'oro'); break;
+    case 'choque': f('choque'); golpe = Math.max(golpe, d * 0.6); vibra(30 + d * 60); break; case 'toque': f('toque'); vibra(20); break; case 'derrape': f('combo'); tab?.di(tr('derrape', d), 'oro'); P.cuenta.derrape += d; break; case 'cadenarota': tab?.di(tr('perdida'), 'mal'); break; case 'eliminado': f('eliminado'); tab?.di(tr('eliminado', d)); break;
+    case 'oido': son.guia(d.lado, d.f, 0.25); break; case 'susto': break; case 'regado': f('choque'); tab?.di(tr('regado')); break; case 'patrulla': f('radio'); tab?.di(tr('patrulla'), 'mal'); break; case 'entrega': f('premio'); tab?.di(tr('entregado'), 'oro'); break; case 'calma': tab?.di(tr('calma')); break; case 'multa': f('pierde'); P.chavos = Math.max(0, P.chavos - 50); guardar(); tab?.di(tr('multa'), 'mal', 2.4); break;
+    case 'tesoro': { f('estrella'); P.tesoros[d.id] = true; const n = Object.keys(P.tesoros).filter(x => x.startsWith(q.m + '.')).length; P.chavos += 40; if (Object.keys(P.tesoros).length >= 20) marca('tesoros'); guardar(); tab?.di(d.i >= 6 ? I.hue[d.i - 6] : tr('tesoro', n), 'oro larga', d.i >= 6 ? 5 : 2); break; }
+    case 'encargo': { let s; do s = 1 + Math.floor(Math.random() * 999999); while (!EN_CIUDAD.includes(sinfin(s).t) && Math.random() < 0.6); const v = sinfin(s); terminar(); pan.previa(v, () => pan.libre()); break; }
+    case 'puerta': f('toque'); break; case 'prestado': tab?.di(tr('prestado')); break; case 'aro': f('aro'); vibra(12); P.cuenta.aros++; break; case 'dron': f('radio'); break; case 'combo': f('combo'); break; case 'fin': f(d.nota ? 'gana' : 'pierde'); son.tension(false); tab?.grita(d.nota ? tr('gano') : tr('perdio')); vibra(d.nota ? [30, 40, 60] : 80); break;
+  }
+}
+const nuevas = []; function marca(k) { if (P.marcas[k]) return; P.marcas[k] = true; nuevas.push(k); const c = COSAS.find(x => x.gana === 'm:' + k); if (c && !P.cosas.includes(c.id)) P.cosas.push(c.id); }
+/* premios: chavos y experiencia por jugar bien; la primera vez en un nivel trae además lo que regala la historia */
+function premiar(r) {
+  const s = q.semillaSinfin, n = Math.min(100, q.n), C = P.cuenta, g0 = gradoDe(P.exp), pr = { cosas: [], chavos: 0, primera: false }; const antes = s ? 0 : P.notas[q.n] || 0; C.x += r.xs; C.xb += r.xp; C.choques += r.choques; C.tiempo += r.tiempo;
+  if (r.nota) { pr.primera = !s && !antes; pr.chavos = Math.round((120 + n * 5 + r.nota * 60) * (s || pr.primera ? 1 : 0.4) + (r.xp || 0) * 6); C.ganadas++; if (r.t === 'fuga') C.fugas++; if (s) C.sinfin++; else { if (r.nota > antes) P.notas[q.n] = r.nota; const k = 'm' + q.n; if (!P.mejor[k] || r.tiempo < P.mejor[k]) P.mejor[k] = r.tiempo; while (P.notas[P.nivel]) P.nivel++; }
+    if (pr.primera) { for (const c of ganarPor(q.n)) pr.cosas.push(`${tr('k_' + c.tipo)}: ${cosa(c.id)}`); const v = REGALO_AUTO[q.n]; if (v && !P.vehiculos.includes(v)) { P.vehiculos.push(v); pr.cosas.push(DE[v].nombre); } } if (r.t === 'carrera' && !r.choques) marca('limpio'); if (q.final) { P.final = q.q; P.vistos['fin.' + q.q] = true; if (!P.vehiculos.includes('equis')) { P.vehiculos.push('equis'); pr.cosas.push(DE.equis.nombre); } marca('final'); if (P.vistos['fin.e'] && P.vistos['fin.d']) marca('otro'); } } else pr.chavos = 40;
+  P.chavos += pr.chavos; P.exp += r.nota ? 40 + r.nota * 25 + r.xs * 2 : 15; const g1 = gradoDe(P.exp); if (g1 > g0) pr.cosas.push(tr('subio', g1));
+  if (C.x >= 1) marca('primerax'); if (C.x >= 100) marca('diezx'); if (C.xb >= 100) marca('cienx'); if (C.x >= 1000) marca('milx'); if (C.ganadas >= 25) marca('podio'); if (C.derrape >= 50000) marca('derrape'); if (C.fugas >= 10) marca('fuga'); if (C.aros >= 100) marca('aire'); if (Object.values(P.notas).filter(x => x === 4).length >= 50) marca('notas'); if (P.nivel > 90) marca('mundo'); if (C.sinfin >= 25) marca('infinito'); for (const k of nuevas.splice(0)) pr.cosas.push(I.mar[k][0]);
+  /* Dariel aprende de cómo se maneja */
+  const D = P.estiloD, t = 0.16; if (r.xs) D.precision = mez(D.precision, lim(r.xp / r.xs * 1.15, 0, 1), t); D.limpio = mez(D.limpio, lim(1 - r.choques / 7, 0, 1), t); D.riesgo = mez(D.riesgo, lim(0.25 + (r.choques || 0) * 0.08 + (r.t === 'derrape' ? 0.4 : 0) + (r.puesto === 1 ? 0.2 : 0), 0, 1), t); D.n++; guardar(); return pr;
+}
+async function cierra(r) { dioFin = true; const n = q, pr = premiar(r); terminar(); if (pr.primera) await anuncio(capa); pan.resultado(n, r, pr); son.sintonizar('pizarra'); }
+
+function cuadro(t) {
+  requestAnimationFrame(cuadro); let dt = Math.min(0.1, (t - ult) / 1000 || 0); ult = t; if (document.hidden) return;
+  if (j && !parado) {
+    acu += dt * P.aj.ritmo; let n = 0; const libre = !!j.libre && q.t === 'libre'; while (acu >= PASO && n < 6 && j) { const m = ent.leer(libre); j.paso(PASO, m); ent.soltar(); acu -= PASO; n++; } if (n === 6) acu = 0; if (!j) return; const v = P.aj.vista; j.dibuja(lim(acu / PASO, 0, 1), dt, v); const h = tab.h || {}, c = j.pie || j.c; P.cuenta.km += Math.abs(c.v || 0) * dt / 1000;
+    const u = vista.f.uniforms, mv = P.aj.movimiento ? 1 : 0; piz += ((j.pizarra > 0 ? 1 : 0) - piz) * Math.min(1, dt * 7); rapido += ((v === 'tercera' || v === 'cabina' ? lim((Math.abs(c.v || 0) / (j.f?.vmax || 40) - 0.86) * 5, 0, 1) * 0.6 + (c.turbo > 0 ? 0.5 : 0) : 0) - rapido) * Math.min(1, dt * 5); golpe = Math.max(0, golpe - dt * 2.2); u.uPiz.value = piz; u.uVel.value = rapido * mv; u.uGolpe.value = golpe * mv; vista.pinta(dt); vista.regular(dt);
+    tab.pinta(j, dt); son.rodar({ v: Math.abs(c.v || 0), vmax: j.f?.vmax || 40, gas: j.pie ? 0 : 1, derrapa: Math.abs(c.lat || 0) > 2.6 ? 1 : 0, nitro: j.pizarra > 0 || c.turbo > 0, tierra: 0 }); ent.acomodar({ pie: h.pie, libre, accion: h.accion, txt: { encargo: '!', subir: tr('subir'), bajar: tr('bajar') }[h.accion] }); if (j.fin && (j.espera -= dt) <= 0) cierra(j.fin);
+  } else { ent.menu(); if (muestra && vista) { const m = muestra; m.a += dt * 0.45; const V = vista.vertical, c = vista.cam, g = m.v.forma === 'avion' ? 1.5 : m.v.forma === 'moto' ? 0.7 : 1, d = (V ? 9.5 : 8.5) * g; c.fov = 38; c.up.set(0, 1, 0); c.position.set(Math.sin(m.a) * d, 2.6 * g, Math.cos(m.a) * d); c.lookAt(0, 0.65 * g, 0); if (V) c.setViewOffset(1, 1, 0, 0.09, 1, 1); else c.setViewOffset(1, 1, 0.22, 0.02, 1, 1); c.updateProjectionMatrix(); animarAuto(m.m, { v: 2, dir: Math.sin(t / 1400) * 0.5 }, dt); vista.pinta(dt); c.clearViewOffset(); } }
+}
+
+son = crearSonido();
+try { vista = new Vista(lienzo); } catch (e) { console.error(e); capa.append(el('main.pantalla.falla', {}, el('p', {}, 'Fórmula X'), el('p', {}, tr('falla')))); }
+if (vista) {
+  ent = new Entrada(mando, k => { if (k === 'pausa' || k === 'atras') { if (j) J.pausa(!parado); else pan.atras(); } else if (k === 'vista' && j) { const i = VISTAS.indexOf(P.aj.vista); P.aj.vista = VISTAS[(i + 1) % 4]; guardar(); tab?.di(tr('v_' + P.aj.vista), 'suave', 0.9); } else if (k === 'pito') son.pito(COSA[P.puesto.pito]?.dato || 1); });
+  pan = new Pantallas(capa, J); J.ajustar(); const h = /^#(n|x)=(\d{1,6})$/.exec(location.hash); /* #x=1234 abre ese encargo sin fin; #n=34, un nivel */ if (h && h[1] === 'x' && +h[2]) pan.sinfin(+h[2]); else if (h && +h[2] >= 1 && +h[2] <= hasta()) { P.vistos['p' + Math.floor((h[2] - 1) / 10)] = true; pan.abreNivel(+h[2]); } else pan.inicio(); requestAnimationFrame(cuadro);
+  let hTam; addEventListener('resize', () => { clearTimeout(hTam); hTam = setTimeout(() => vista.medir(), 80); }); lienzo.addEventListener('webglcontextlost', e => { e.preventDefault(); if (j) J.pausa(true); }); lienzo.addEventListener('webglcontextrestored', () => vista.medir());
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { if (j && !parado) J.pausa(true); guardar(); } }); addEventListener('pagehide', guardar); const uno = () => { son.prender(); if (!j) son.sintonizar('pizarra'); }; addEventListener('pointerdown', uno, { once: true }); addEventListener('keydown', uno, { once: true });
+  /* el botón de atrás del celular */
+  globalThis.fxAtras = () => { if (j) { J.pausa(!parado); return true; } if (pan.hoy && pan.hoy !== 'inicio') { pan.atras(); return true; } return false; };
+}
+/* solo lectura, para las pruebas y para quien audite */
+globalThis.FORMULA_X = { version: globalThis.FX_VERSION || 'fuente', estado: () => ({ pantalla: pan?.hoy, jugando: !!j, parado, nivel: P.nivel, tipo: q?.t, fps: vista?.fps, escala: vista?.escala, dibujos: vista?.r.info.render.calls, triangulos: vista?.r.info.render.triangles, hud: j?.ver(), fin: j?.fin }) };

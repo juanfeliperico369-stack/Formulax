@@ -1,0 +1,47 @@
+/* Fórmula X · juego/comun.js — lo que comparten las tres formas de jugar: cámaras, polvo, huellas y el carro de quien juega. */
+import { T, Forma, MAT, U } from '../mundo/arte.js';
+import { crearAuto, animarAuto } from '../mundo/autos.js';
+import { P } from '../nucleo/guardado.js';
+import { COSA, DE, PRIMERO, ficha } from './catalogo.js';
+import { lim, mez, amort, dif, hex, suave } from '../nucleo/util.js';
+
+export const VISTAS = ['tercera', 'cenital', 'panoramica', 'cabina'];
+export function pielPropia(v, q = 'e') { const p = P.puesto, d = k => p[k] && COSA[p[k]]?.dato; return { c1: q === 'd' && !p.color ? v.color : d('color') ?? v.color, c2: d('segundo'), c3: 0xf4c534, pinta: p.pinta ? p.pinta.slice(6) : v.pinta || 'lisa', aro: p.aro?.slice(4), ropa: q === 'd' ? 0xe98a3c : d('ropa'), equis: true }; }
+export const vehiculoDe = q => DE[q.vh] || DE[P.puesto.clase[q.c]] || DE[PRIMERO[q.c] || 'coqui'];
+export const fichaDe = v => ficha(v, P.mejoras[v.id]);
+export const colorTiza = () => COSA[P.puesto.tiza]?.dato ?? 0xfffdf2;
+
+export class Efectos {
+  constructor(g) {
+    const F = new Forma(); F.bola(0, 0, 0, 0.5, 0xffffff, 0.8); this.m = new T.InstancedMesh(F.geo(), MAT.todo, 70); this.m.frustumCulled = false; this.m.count = 0; g.add(this.m); this.l = []; this.o = new T.Object3D(); this.c = new T.Color();
+    this.n = 260; const h = this.h = new T.BufferGeometry(), nv = this.n * 6; for (const [k, s, v] of [['position', 3], ['normal', 3], ['color', 3], ['tipo', 1]]) h.setAttribute(k, new T.BufferAttribute(new Float32Array(nv * s).fill(k === 'tipo' ? 9 : 0), s)); for (let i = 0; i < nv; i++) h.attributes.normal.array[i * 3 + 1] = 1; const mh = new T.Mesh(h, MAT.calco); mh.frustumCulled = false; g.add(mh); this.k = 0; this.ult = [null, null];
+  }
+  polvo(x, y, z, col, s = 1, sube = 1.2) { if (this.l.length < 70) this.l.push({ x, y, z, s: s * (0.6 + Math.random() * 0.6), t: 0, d: 0.5 + Math.random() * 0.4, vx: (Math.random() - 0.5) * 2, vy: sube * (0.5 + Math.random()), vz: (Math.random() - 0.5) * 2, c: hex(col) }); }
+  huella(i, x, y, z, nx, nz, col) { const u = this.ult[i], w = 0.13; if (u && Math.hypot(u[0] - x, u[2] - z) < 3) { const p = this.h.attributes.position, c = this.h.attributes.color, b = this.k * 6, A = [u[0] - u[3] * w, u[1], u[2] - u[4] * w], B = [u[0] + u[3] * w, u[1], u[2] + u[4] * w], C = [x + nx * w, y, z + nz * w], D = [x - nx * w, y, z - nz * w], k = hex(col); [A, B, C, A, C, D].forEach((q, j) => { p.setXYZ(b + j, q[0], q[1] + 0.05, q[2]); c.setXYZ(b + j, ...k); }); p.needsUpdate = c.needsUpdate = true; this.k = (this.k + 1) % this.n; } this.ult[i] = [x, y, z, nx, nz]; }
+  corta() { this.ult = [null, null]; }
+  paso(dt) { let n = 0; this.l = this.l.filter(q => (q.t += dt) < q.d); for (const q of this.l) { q.x += q.vx * dt; q.y += q.vy * dt; q.z += q.vz * dt; const k = q.t / q.d; this.o.position.set(q.x, q.y, q.z); this.o.scale.setScalar(q.s * (0.35 + k) * (1 - k * k)); this.o.updateMatrix(); this.m.setMatrixAt(n, this.o.matrix); this.m.setColorAt(n++, this.c.setRGB(...q.c)); } this.m.count = n; this.m.instanceMatrix.needsUpdate = true; if (this.m.instanceColor) this.m.instanceColor.needsUpdate = true; }
+}
+
+/* cuatro vistas. Todas miran hacia adelante de quien maneja y ninguna atraviesa el piso */
+export class Camara {
+  constructor(vista) { this.v = vista; this.h = null; this.p = new T.Vector3(); this.m = new T.Vector3(); this.f = 60; this.t = 0; this.cerca = 1; this.listo = false; }
+  mira(o, modo, dt, extra = {}) {
+    const c = this.v.cam, ver = this.v.vertical, vk = lim(Math.abs(o.v) / (o.vmax || 50), 0, 1.15), calma = P.aj.movimiento ? 1 : 0; this.t += dt; if (this.h === null) this.h = o.h; const rumbo = o.h + (extra.angulo || 0) * 0.35; this.h += dif(rumbo, this.h) * (1 - Math.exp(-dt * (modo === 'cabina' ? 30 : modo === 'cenital' ? 3.2 : 5.2)));
+    const s = Math.sin(this.h), k = Math.cos(this.h), P0 = new T.Vector3(), M = new T.Vector3(); let fov = 60, arriba = [0, 1, 0]; const ch = this.cerca;
+    if (extra.presenta > 0) { const a = this.h + 2.5 + extra.presenta * 0.55, d = 8 + extra.presenta * 2; P0.set(o.x + Math.sin(a) * d, o.y + 1.6 + extra.presenta * 0.9, o.z + Math.cos(a) * d); M.set(o.x, o.y + 0.8, o.z); fov = 50; }
+    else if (modo === 'cenital') { const al = ((ver ? 46 : 36) + vk * 16 * calma) * ch, ad = (ver ? 15 : 9) * (0.4 + vk); P0.set(o.x + s * (ad - al * 0.2), o.y + al, o.z + k * (ad - al * 0.2)); M.set(o.x + s * ad, o.y, o.z + k * ad); fov = 48; arriba = [s, 0, k]; }
+    else if (modo === 'panoramica') { const d = (ver ? 40 : 30) * ch, ad = 6 * vk; P0.set(o.x - d * 0.72 + s * ad, o.y + d * 0.92, o.z - d * 0.72 + k * ad); M.set(o.x + s * ad, o.y, o.z + k * ad); fov = 42; }
+    else if (modo === 'cabina') { P0.set(o.x + s * 0.1, o.y + (o.alto || 1.18), o.z + k * 0.1); M.set(o.x + s * 12, o.y + (o.alto || 1.18) - 0.35 + (o.cae || 0) * 12, o.z + k * 12); fov = 72 + vk * 10 * calma; }
+    else { const d = (6.4 + vk * 1.5 * calma) * (o.grande || 1) * ch, al = (2.5 + vk * 0.35) * (o.grande || 1) * (0.6 + 0.4 * ch); P0.set(o.x - s * d, o.y + al, o.z - k * d); M.set(o.x + s * 7, o.y + (ver ? 2.3 : 1.1), o.z + k * 7); fov = 60 + vk * 13 * calma; }
+    if (ver) fov = Math.min(92, fov * (modo === 'tercera' || modo === 'cabina' ? 1.22 : 1.12)); const sq = this.listo && this.modo === modo && !extra.salta; const kp = modo === 'tercera' ? 26 : 14; if (sq) { this.p.lerp(P0, 1 - Math.exp(-dt * (extra.presenta > 0 ? 4 : kp))); this.m.lerp(M, 1 - Math.exp(-dt * 18)); } else { this.p.copy(P0); this.m.copy(M); this.listo = true; this.modo = modo; } this.f = amort(this.f, fov, 5, dt);
+    if (extra.pisoY != null && this.p.y < extra.pisoY + 0.8) this.p.y = extra.pisoY + 0.8; c.position.copy(this.p); if (calma && extra.tiembla > 0.02) { const q = extra.tiembla * 0.35; c.position.x += Math.sin(this.t * 71) * q; c.position.y += Math.sin(this.t * 83) * q; }
+    c.up.set(...arriba); c.lookAt(this.m); if (Math.abs(c.fov - this.f) > 0.02) { c.fov = this.f; c.updateProjectionMatrix(); } U.uFoco.value.set(o.x, o.y, o.z); U.uRumbo.value.set(Math.sin(o.h), Math.cos(o.h));
+  }
+}
+/* el carro propio en la pantalla, con su balanceo suavizado */
+export class Propio {
+  constructor(g, v, q) { this.v = v; this.m = crearAuto(v, pielPropia(v, q)); g.add(this.m); this.l = 0; this.k = 0; }
+  dibuja(c, dt, ef, col, inclina = 0, ladera = 0) { const g = this.m; g.position.set(c.x, c.y, c.z); g.rotation.set(0, 0, 0); g.rotation.order = 'YXZ'; g.rotation.y = c.h; g.rotation.x = -inclina; g.rotation.z = ladera; this.l = amort(this.l, lim(-c.ax * 0.0032, -0.09, 0.09), 8, dt); this.k = amort(this.k, lim(-c.ay * 0.0022, -0.05, 0.05), 8, dt); animarAuto(g, { v: c.v, dir: c.dir, ladeo: this.l, cabeceo: this.k }, dt);
+    if (ef) { const des = Math.abs(c.lat) > 2.6 && Math.abs(c.v) > 6, s = Math.sin(c.h), k = Math.cos(c.h); if (des || c.frena) { for (const [i, l] of [[0, -0.75], [1, 0.75]]) { const x = c.x - s * 1.35 + k * l, z = c.z - k * 1.35 - s * l; ef.huella(i, x, c.y, z, k, -s, 0x2a2436); if (des && Math.random() < dt * 34) ef.polvo(x, c.y + 0.25, z, col ?? 0xf3ead6, 1.1); } } else ef.corta(); if (c.turbo > 0 && Math.random() < dt * 60) ef.polvo(c.x - s * 2.4 + (Math.random() - 0.5), c.y + 0.45, c.z - k * 2.4, colorTiza(), 0.36, 0.5); } }
+}
+export const nota = (v, c) => { for (let i = 0; i < c.length; i++) if (v >= c[i]) return 4 - i; return 0; };

@@ -1,0 +1,7 @@
+node_modules/
+publicar/
+dist/
+*.keystore
+*.p12
+*.jks
+.env
