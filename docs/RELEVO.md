@@ -1,4 +1,6 @@
 # Fórmula X · relevo
+> **IA central: empieza por `ENTREGA-IA-CENTRAL.md`** (29‑dic): lo hecho, lo comprobado, los defectos y lo que falta.
+
 ## Prompt maestro
 Cópialo completo en la IA que siga.
 

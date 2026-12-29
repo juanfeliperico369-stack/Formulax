@@ -9,3 +9,4 @@
 | 28‑dic‑2026 | Repetición de la mejor parte en video, para compartir. Mac ya compila en GitHub |
 | 29‑dic‑2026 | Luz nueva: sombras, reflejos, nubes, día y noche y materiales, traducidos a tinta y trama, con tres niveles de gráficos. El carro del garaje ya no sale estirado |
 | 29‑dic‑2026 | Escudería (modo mánager) en seis ligas y mesa de diseño para las siete clases, en nueve idiomas |
+| 29‑dic‑2026 | Cierre de esta sección de apoyo: entrega a la IA central en `ENTREGA-IA-CENTRAL.md` |
