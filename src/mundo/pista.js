@@ -2,7 +2,7 @@
    alrededor. Cada curva guarda su radio: con él se calcula la velocidad máxima, v = √(a·r), y dónde frenar (juego/carrera.js). */
 import { T, Forma, MAT, U, instancias } from './arte.js';
 import { azar, lim, mez, suave, TAU } from '../nucleo/util.js';
-import { arboles, edificio, hito } from './decorado.js';
+import { arboles, edificio, hito, matas } from './decorado.js';
 
 const PASO = 4;
 /* Trazados propios: puntos en una hoja de 100 × 100 y cuántos metros mide cada unidad. No copian ningún circuito real. */
@@ -99,7 +99,9 @@ export function levantar(p, amb, d = {}) {
   if (d.densidad !== 0) edificio(casas, d.barrio || 'casa', amb, r).forEach(m => g.add(m)); arboles(tr, d.flora || 'copa', r).forEach(m => g.add(m));
   /* vallas de curva: flechas del lado de afuera */
   const fl = new Forma(); for (const c of p.curvas) for (let k = 0; k < 3; k++) { const q = punto(p, c.sa + (k - 1) * 9, -c.dir * (B + 0.9)), a = Math.atan2(q.tx, q.tz); fl.caja(q.x, q.y - 0.5, q.z, 0.2, 2.6, 0.2, 0x2a2436, 9); fl.caja(q.x, q.y + 1.5, q.z, 2.6, 1.3, 0.16, 0x1f2f2c, 9, a); const e = -c.dir; for (let t = 0; t < 2; t++) { const x = e * (t * 0.9 - 0.7); for (const s of [1, -1]) { const P = (u, v) => [q.x + Math.cos(a) * u - Math.sin(a) * 0.1, q.y + 2.15 + v, q.z - Math.sin(a) * u - Math.cos(a) * 0.1]; const Q = [P(x, 0), P(x + e * 0.3, 0), P(x - e * 0.15, 0.5 * s), P(x - e * 0.45, 0.5 * s)]; fl.quad(Q[0], Q[1], Q[2], Q[3], 0xf7f4e6, 11); fl.quad(Q[3], Q[2], Q[1], Q[0], 0xf7f4e6, 11); } } } if (fl.p.length) pon(fl, dos);
-  return { grupo: g, altura, limites: [x0, x1, z0, z1] };
+  /* el pasto de la orilla. Usa su propio azar para no mover nada de lo demás */
+  const rp = azar('pasto' + (d.semilla ?? 1)), mt = []; for (let i = 0; i < 1100; i++) { const u = rp(), t = 0.04 + rp() * rp() * 0.4, l = (rp() < 0.5 ? -1 : 1) * (B + 0.4 + t * 9), q = punto(p, rp() * p.largo, l); mt.push({ x: q.x, y: q.y - 7 * t - 0.12, z: q.z, s: 0.6 + u * 0.9, g: u * 40, c: mezcla(amb.suelo2, amb.suelo, rp() * 0.55) }); } g.add(matas(mt));
+  return { grupo: g, agua: mar ? ym - 5 : null, altura, limites: [x0, x1, z0, z1] };
 }
 export const hexa = h => typeof h === 'number' ? [(h >> 16 & 255) / 255, (h >> 8 & 255) / 255, (h & 255) / 255] : h;
 export function mezcla(a, b, t) { const x = hexa(a), y = hexa(b); return x.map((v, i) => mez(v, y[i], t)); }

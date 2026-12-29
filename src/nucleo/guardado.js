@@ -4,7 +4,7 @@ import { TOTAL } from '../juego/niveles.js';
 import { lim } from './util.js';
 const CLAVE = 'formulax.v1';
 const base = () => ({ v: 1, nivel: 1, notas: {}, chavos: 300, exp: 0, vehiculos: Object.values(PRIMERO).filter(id => id === 'coqui'), mejoras: {}, cosas: COSAS.filter(c => c.gana === 'libre').map(c => c.id), puesto: { clase: { calle: 'coqui' }, segundo: 'segundo.crema', aro: 'aro.liso', tiza: 'tiza.blanca', ropa: 'ropa.camisa', pito: 'pito.corto', estilo: 'estilo.comic', tablero: 'tablero.tiza', color: null, pinta: null }, marcas: {}, cuenta: { x: 0, xb: 0, choques: 0, derrape: 0, km: 0, ganadas: 0, fugas: 0, aros: 0, anuncios: 0, sinfin: 0, tiempo: 0 }, estiloD: { precision: 0.5, riesgo: 0.4, limpio: 0.6, n: 0 }, mejor: {}, vistos: {}, tesoros: {}, todo: false, final: null, apodo: '',
-  aj: { idioma: null, dif: 1, control: 'zonas', vista: 'tercera', musica: 0.55, efectos: 0.8, calidad: 'auto', vibrar: true, zurdo: false, ayudaDir: 0.35, ayudaFreno: false, unDedo: false, oido: false, dalto: 0, contraste: false, letra: 1, movimiento: true, ritmo: 1, botones: 1, linea: true, kmh: true } });
+  aj: { idioma: null, dif: 1, control: 'zonas', vista: 'tercera', musica: 0.55, efectos: 0.8, calidad: 'auto', vibrar: true, zurdo: false, ayudaDir: 0.35, ayudaFreno: false, unDedo: false, oido: false, dalto: 0, contraste: false, letra: 1, movimiento: true, ritmo: 1, botones: 1, linea: true, kmh: true, grafica: 3 } });
 export let P = base();
 const num = (v, d, a = -1e12, b = 1e12) => typeof v === 'number' && isFinite(v) ? lim(v, a, b) : d;
 /* se lee con cuidado: de un archivo ajeno solo entra lo que tiene la forma esperada */

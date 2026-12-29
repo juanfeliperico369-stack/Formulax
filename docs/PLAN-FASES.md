@@ -19,5 +19,5 @@ Estados: **Completado · En proceso · No completado · Del autor**.
 1. El autor juega las dos primeras temporadas y dice qué está bien y qué está mal.
 2. Se decide el nombre.
 3. Se une a `main`: salen la página y las descargas.
-4. Se prueba en tres celulares: uno viejo, uno medio y un iPhone.
+4. Se prueba en tres celulares: uno viejo, uno medio y un iPhone. Con eso se ajusta en qué nivel de gráficos empieza cada uno.
 5. Fase 5 con lo aprendido.

@@ -18,7 +18,7 @@ Módulos de JavaScript sin marco, three.js r170 incluida y esbuild. Todo sale en
 | `src/juego/comic.js` | Caras y viñetas en SVG |
 | `src/juego/pantallas.js` · `tablero.js` | Menús · lo que se ve al correr |
 | `src/juego/catalogo.js` · `negocio.js` | Vehículos y cosméticos · anuncios y compra |
-| `src/mundo/` | Material único, pistas, decorado, ciudad y autos |
+| `src/mundo/` | Material único (`arte.js`), luz y pasadas (`luz.js`), pistas, decorado, ciudad y autos |
 | `src/idiomas/` | Nueve idiomas con la misma forma; manda `es.js` |
 | `src/nucleo/guardado.js` | La partida (`formulax.v1`) y `sanear()` |
 

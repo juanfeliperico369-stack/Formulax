@@ -17,11 +17,11 @@ export function edificio(L, barrio, amb, r) {
   return L.length ? [F.malla()] : [];
 }
 const FLORA = {
-  palma(F) { let x = 0; for (let i = 0; i < 6; i++) { F.cilindro(x, i * 1.25, 0, 0.26 - i * 0.02, 1.28, i % 2 ? 0x9a7a58 : 0x8a6a4c, 6); x += 0.07 * i; } for (let i = 0; i < 8; i++) { const a = i / 8 * 6.283, c = Math.cos(a), s = Math.sin(a), Q = (u, h, w) => [x + c * u - s * w, 7.5 + h, s * u + c * w]; for (const l of [1, -1]) { F.tri(Q(0, 0, 0), Q(1.7, 0.75, 0.55 * l), Q(1.7, 0.95, 0), i % 2 ? 0x3f9a5a : 0x2f7f50); F.tri(Q(1.7, 0.75, 0.55 * l), Q(3.5, -0.7, 0), Q(1.7, 0.95, 0), i % 2 ? 0x3f9a5a : 0x2f7f50); } } },
-  flamboyan(F) { F.cilindro(0, 0, 0, 0.35, 3, 0x6a4a3c, 6, 0.25); F.bola(0, 4.2, 0, 3.1, 0xe5432f, 0.45); F.bola(1.6, 4.8, 0.9, 1.8, 0xf2683a, 0.5); F.bola(-1.5, 4.7, -0.7, 1.7, 0xc93a34, 0.5); },
-  copa(F) { F.cilindro(0, 0, 0, 0.3, 2.4, 0x6a4a3c, 6, 0.22); F.bola(0, 4, 0, 2.1, 0x4f9a4a, 0.95); F.bola(0.9, 5.2, 0.5, 1.4, 0x6fb558, 0.9); },
-  pino(F) { F.cilindro(0, 0, 0, 0.3, 1.6, 0x5a4038, 6); F.cilindro(0, 1.4, 0, 2, 3, 0x3a7048, 7, 0.9); F.cilindro(0, 3.6, 0, 1.5, 3.2, 0x468255, 7, 0.02); },
-  cipres(F) { F.cilindro(0, 0, 0, 0.25, 1, 0x5a4038, 6); F.cilindro(0, 0.8, 0, 0.95, 5, 0x3f6f48, 7, 0.75); F.cilindro(0, 5.8, 0, 0.75, 2.6, 0x3f6f48, 7, 0.02); },
+  palma(F) { let x = 0; for (let i = 0; i < 6; i++) { F.cilindro(x, i * 1.25, 0, 0.26 - i * 0.02, 1.28, i % 2 ? 0x9a7a58 : 0x8a6a4c, 6); x += 0.07 * i; } for (let i = 0; i < 8; i++) { const a = i / 8 * 6.283, c = Math.cos(a), s = Math.sin(a), Q = (u, h, w) => [x + c * u - s * w, 7.5 + h, s * u + c * w]; for (const l of [1, -1]) { F.tri(Q(0, 0, 0), Q(1.7, 0.75, 0.55 * l), Q(1.7, 0.95, 0), i % 2 ? 0x3f9a5a : 0x2f7f50, 8); F.tri(Q(1.7, 0.75, 0.55 * l), Q(3.5, -0.7, 0), Q(1.7, 0.95, 0), i % 2 ? 0x3f9a5a : 0x2f7f50, 8); } } },
+  flamboyan(F) { F.cilindro(0, 0, 0, 0.35, 3, 0x6a4a3c, 6, 0.25); F.bola(0, 4.2, 0, 3.1, 0xe5432f, 0.45, 8); F.bola(1.6, 4.8, 0.9, 1.8, 0xf2683a, 0.5, 8); F.bola(-1.5, 4.7, -0.7, 1.7, 0xc93a34, 0.5, 8); },
+  copa(F) { F.cilindro(0, 0, 0, 0.3, 2.4, 0x6a4a3c, 6, 0.22); F.bola(0, 4, 0, 2.1, 0x4f9a4a, 0.95, 8); F.bola(0.9, 5.2, 0.5, 1.4, 0x6fb558, 0.9, 8); },
+  pino(F) { F.cilindro(0, 0, 0, 0.3, 1.6, 0x5a4038, 6); F.cilindro(0, 1.4, 0, 2, 3, 0x3a7048, 7, 0.9, 8); F.cilindro(0, 3.6, 0, 1.5, 3.2, 0x468255, 7, 0.02, 8); },
+  cipres(F) { F.cilindro(0, 0, 0, 0.25, 1, 0x5a4038, 6); F.cilindro(0, 0.8, 0, 0.95, 5, 0x3f6f48, 7, 0.75, 8); F.cilindro(0, 5.8, 0, 0.75, 2.6, 0x3f6f48, 7, 0.02, 8); },
 };
 FLORA.palma.doble = 1;
 const MEZCLA = { tropico: ['palma', 'flamboyan', 'copa'], copa: ['copa', 'copa', 'pino'], bosque: ['pino', 'copa', 'pino'], medi: ['cipres', 'copa', 'palma'], ciudad: ['copa'], farol: ['copa'] };
@@ -37,3 +37,5 @@ const HITOS = {
   silo: [7, F => { for (const x of [-4, 4]) { F.cilindro(x, -4, 0, 3.6, 22, 0xd8d4cc, 10); F.bola(x, 18, 0, 3.6, 0xc8463c, 0.6); } }],
 };
 export function hito(id) { const h = HITOS[id]; if (!h) return null; const F = new Forma(); h[1](F); return { malla: F.malla(), radio: h[0] }; }
+/* matas de pasto junto a la pista: tres hojas por mata, mecidas por el viento */
+export function matas(L) { const F = new Forma(); for (let i = 0; i < 4; i++) { const a = i * 1.7, c = Math.cos(a), s = Math.sin(a), b = 0.09; F.tri([c * 0.1 - s * b, 0, s * 0.1 + c * b], [c * 0.1 + s * b, 0, s * 0.1 - c * b], [c * 0.42, 0.5 + 0.12 * i, s * 0.42], 0xffffff, 8); } return instancias(F.geo(), L, MAT.doble); }

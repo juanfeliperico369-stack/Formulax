@@ -12,6 +12,7 @@
 | Contenido sin fin con sentido | Encargos numerados con quién, por qué y consecuencia | Completado |
 | Encargo de la semana: el mismo reto para todos, sin servidor | En Sin fin. Mismo carro sin mejoras, cambia el lunes y se copia la marca | Completado |
 | Repetición de la mejor parte, en video para compartir | Al terminar cada reto. Con el momento de la X en cámara lenta | Completado; en Android falta probarlo en un celular |
+| Veinte técnicas de luz y material, sin perder el arte propio | `ARTE.md`, «La luz» | Completado; falta medir la velocidad en celulares |
 | Celular acostado | Todos los menús, reorganizados | Completado |
 | Valor educativo | Diez lecciones con la física del juego | Completado |
 | Cosméticos atados a la historia, ganables | 89, todos se ganan | Completado |
