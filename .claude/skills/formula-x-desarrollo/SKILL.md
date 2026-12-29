@@ -14,6 +14,8 @@ Módulos de JavaScript sin marco, three.js r170 incluida y esbuild. Todo sale en
 | `src/juego/fisica.js` | `mover()`: la única física de carros |
 | `src/juego/carrera.js` | Pista: la X, rivales, rebufo, tiza, `guia()` y `carril()` |
 | `src/juego/repeticion.js` | Repetición: guarda los mandos, vuelve a correr el reto y arma el video |
+| `src/juego/manager.js` · `p-equipo.js` | Modo mánager: los números · sus pantallas |
+| `src/juego/diseno.js` · `p-diseno.js` | Vehículos propios: ficha, código y cupo · la mesa |
 | `src/juego/calle.js` · `vuelo.js` | Ciudad (entrega, fuga, caza, libre) · aire |
 | `src/juego/comic.js` | Caras y viñetas en SVG |
 | `src/juego/pantallas.js` · `tablero.js` | Menús · lo que se ve al correr |
@@ -24,6 +26,7 @@ Módulos de JavaScript sin marco, three.js r170 incluida y esbuild. Todo sale en
 
 ## Reglas
 - La X es matemática: `d = (v² − u²) / 2b`. Nunca la pongas a mano.
+- Mánager: solo números en `manager.js`, con semilla. Diseños: `inscribir()` los mete en `DE`; las listas de siluetas y cosméticos crecen por el final, porque los códigos guardan la posición.
 - Nada se crea por cuadro: reutiliza vectores y geometrías. Todo material sale de `MAT`.
 - Un texto nuevo va en los nueve idiomas, en el mismo lugar.
 - Un campo nuevo de la partida se agrega en `base()` y en `sanear()`; nunca se quita uno.

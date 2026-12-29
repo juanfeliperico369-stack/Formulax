@@ -30,6 +30,7 @@ export const VEHICULOS = [
   V('alcatraz', 'avion', 'avion', 0xe0524a, 52, 12, 22, 22, 1.7, 0, 8000, { nombre: 'Alcatraz', pinta: 'cola' }),
   V('cometa', 'avion', 'avion', 0x5a3f8a, 58, 14, 24, 25, 1.85, 0, 18000, { nombre: 'Cometa', pinta: 'llamas' }),
 ];
+export const deClase = c => Object.values(DE).filter(v => v.clase === c); /* los de fábrica y los propios */
 export const CLASES = ['calle', 'clasico', 'moto', 'lujo', 'stock', 'formula', 'avion'];
 export const DE = Object.fromEntries(VEHICULOS.map(v => [v.id, v]));
 export const PRIMERO = { calle: 'coqui', clasico: 'abuelo', moto: 'chicharra', lujo: 'garbi', stock: 'toro', formula: 'teorema', avion: 'gaviota' };
@@ -55,4 +56,4 @@ export const COSAS = [
 ];
 export const COSA = Object.fromEntries(COSAS.map(c => [c.id, c]));
 export const TIPOS = ['color', 'segundo', 'pinta', 'aro', 'tiza', 'ropa', 'pito', 'estilo', 'tablero'];
-export const MARCAS = ['primerax', 'diezx', 'cienx', 'milx', 'limpio', 'podio', 'derrape', 'fuga', 'aire', 'notas', 'mundo', 'equis', 'tesoros', 'infinito', 'final', 'otro'];
+export const MARCAS = ['primerax', 'diezx', 'cienx', 'milx', 'limpio', 'podio', 'derrape', 'fuga', 'aire', 'notas', 'mundo', 'equis', 'tesoros', 'infinito', 'final', 'otro', 'molde', 'equipo'];

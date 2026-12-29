@@ -18,6 +18,8 @@ Un profesor de matemáticas que dejó de correr y el alumno que robó un carro c
 | Vuelo | Aire | Pasar los aros |
 | Ciudad libre | Cuatro ciudades | Manejar, bajarse, caminar, tomar otro carro, encargos y pistas escondidas |
 | Sin fin | Todo | Encargos con número: el mismo número da siempre el mismo encargo |
+| Escudería | Todas menos aviones | Se lleva un equipo de dos pilotos durante ocho fechas |
+| Mesa de diseño | Las siete | Se crea un vehículo propio y se usa en cualquier modo |
 
 Vistas: tercera persona, cenital, panorámica y cabina.
 
@@ -30,6 +32,25 @@ Vistas: tercera persona, cenital, panorámica y cabina.
 6. **Toda ventaja de accesibilidad es completa:** con un solo dedo se puede terminar la historia.
 7. **Lo que enseña es cierto.** Las diez lecciones usan la misma física del juego.
 8. **Los finales valen igual.** Ninguno es el malo.
+
+## La escudería
+**La X también está en el muro.** La barra de llantas trae una X: quien para justo ahí pierde unos ocho segundos menos.
+
+| Momento | Qué se decide |
+|---|---|
+| Antes de la temporada | El patrocinio: seguro y poco, o mucho si se cumple una meta |
+| Entre fechas | Tres jornadas: mejorar motor, frenos o agarre, entrenar, descansar o cobrar por abrir el taller. También se cambia de piloto |
+| En la fecha | Dirigir desde el muro (ritmo, parada, llantas, Pizarra) o correr en el puesto de un piloto |
+| Al terminar | Quedan la caja, los pilotos y la mitad de las mejoras; los rivales también mejoran |
+
+- La caja del equipo y los chavos son cosas aparte. Los chavos llegan al cerrar la temporada, según el puesto.
+- Vera busca equipo desde la segunda temporada.
+- El vehículo pesa un tercio y el trabajo del taller, dos: ningún carro comprado gana solo.
+
+## La mesa de diseño
+- Se escoge silueta, medidas, alerón, dos colores, diseño, aros y número. La forma cambia cómo corre.
+- La ingeniería reparte un cupo de puntos por liga. Con el cupo lleno, un diseño queda un poco por debajo del mejor carro de fábrica en la suma; gana en lo que se haya escogido.
+- El código para compartir no lleva el nombre: así nadie manda texto a otra persona.
 
 ## Personajes
 | Quién | Qué quiere | Cómo habla |

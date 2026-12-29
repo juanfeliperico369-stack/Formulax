@@ -10,6 +10,9 @@
 | Menús acostados y parados | Medidos en tres tamaños en español; acostados, también en los otros ocho idiomas |
 | Memoria y carga | Tres niveles repetidos seis veces: la memoria no crece. En gráficos completos, entre 59 y 114 dibujos y hasta 333 mil triángulos por cuadro |
 | Luz nueva (`ARTE.md`, «La luz») | Vista en ocho lugares, a cuatro horas del día, con los cinco estilos, en vertical y acostado |
+| Escudería | 1080 temporadas simuladas: sin trabajar se queda de último; dirigiendo bien se gana entre el 33 y el 54 %, y en automático, entre el 7 y el 30 %. Una temporada cerrada, guardada y vuelta a empezar en pantalla |
+| Correr en la liga | El piloto automático corrió cuatro ligas de ocho fechas: gana casi siempre, como en la historia. Falta ver cómo le va a una persona |
+| Mesa de diseño | Los siete tipos vistos con medidas extremas. 450 códigos fueron y volvieron iguales |
 | Encargo de la semana | Una carrera ganada y su marca copiada |
 | Repetición | Veinte retos de los siete tipos salieron idénticos. Un video vertical y uno horizontal, de unos 10 segundos, con sonido |
 | APK | Se arma sin errores, con firma de prueba |

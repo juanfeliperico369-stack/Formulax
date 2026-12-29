@@ -40,6 +40,8 @@ Versión 1.0.0 completa en la rama `claude/cool-fermi-6681fn`. Sin publicar. El 
 - Cada vértice lleva un `tipo` (pintura, vidrio, hoja, agua…): la lista está encima de `FRAG`. El alfa del dibujo guarda la línea de tinta; no lo uses para transparencias.
 - Lo que no deba dar sombra ni reflejarse va en la capa 1; el cielo, en la 2.
 - La repetición guarda mandos, no imágenes (`repeticion.js`). En `paso()` no puede entrar `Math.random` ni la hora: usa `azar()`. `npm run revisar` lo comprueba.
+- El mánager son números puros en `manager.js` (sin pantallas ni 3D) y sale igual con la misma semilla. Si cambias `valor()`, el gasto de llantas o los costos, simula temporadas enteras antes de darlo por bueno.
+- Un diseño propio (`diseno.js`) entra a `DE` con `inscribir()`, no a `VEHICULOS`: así nunca sale como rival. Para listar los de una clase usa `deClase()`. Si agregas siluetas o cosméticos, ponlos al final de su lista: los códigos compartidos guardan la posición.
 - El encargo de la semana sale de `semana()` en `niveles.js`. Si cambias `sinfin()`, cambia el reto de todos: publícalo un lunes.
 - La X se calcula en vivo: si cambias la física en `fisica.js`, cambian los 100 niveles. Corre `node herramientas/simular.mjs`.
 - `P.aj.unDedo` cambia la guía: busca carril libre, derrapa al frenar y echa para atrás si se pega a una pared.
