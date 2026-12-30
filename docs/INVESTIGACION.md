@@ -32,7 +32,7 @@ El autor señaló cuatro juegos de la serie Motorsport Manager. Primero se usaro
 Fuentes: [Wikipedia](https://en.wikipedia.org/wiki/Motorsport_Manager) · [RaceFans, móvil 3](https://racefans.net/2018/08/05/motorsport-manager-mobile-3-f1-game-reviewed/) · [Pocket Gamer, móvil 3](https://www.pocketgamer.com/motorsport-manager-3/review/) · [Multiplayer.it, Online](https://multiplayer.it/recensioni/motorsport-manager-online-la-recensione.html)
 
 ## Partidas reales, no tráilers (30‑dic, segunda vuelta)
-Se miraron 195 fotogramas públicos de 66 videos de YouTube, buscados como partidas sin comentarios y no como tráilers (tres por video, al 25, 50 y 75 %). Algunos cayeron en escenas, menús o portadas del canal y no sirvieron. YouTube no dejó ver los videos enteros sin iniciar sesión, así que el movimiento no se estudió cuadro a cuadro. Lo que sigue junta lo que se ve en esos fotogramas con lo que se sabe de cada juego. Las capturas no están en el proyecto.
+Se miraron 198 fotogramas públicos de 66 videos de YouTube, buscados como partidas sin comentarios y no como tráilers (tres por video, al 25, 50 y 75 %). Algunos cayeron en escenas, menús o portadas del canal y no sirvieron. YouTube no dejó ver los videos enteros sin iniciar sesión, así que el movimiento no se estudió cuadro a cuadro. Lo que sigue junta lo que se ve en esos fotogramas con lo que se sabe de cada juego. Las capturas no están en el proyecto.
 
 | Referencia | Lo que se ve jugando | Qué se hizo aquí | Estado |
 |---|---|---|---|
