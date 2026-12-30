@@ -56,3 +56,5 @@ Las pruebas largas, solo cuando el autor las pida.
 Estados en `docs/PLAN-VIVO.md`, una línea en `docs/BITACORA.md`, `docs/RELEVO.md` al día. Rama y PR; nunca directo a `main` ni `push --force`.
 
 **El rendimiento:** `docs/OPTIMIZACION.md`. Lo repetido y quieto se pone con `plantadas()`, no con `instancias()`. Lo que se mueve en grupo pregunta `SE_VE.f` antes de dibujarse. Las geometrías llevan índice. Lo quieto entra solo a la caché de sombras.
+
+**El movimiento de la gente:** `docs/MOVIMIENTO.md`. Las curvas viven en `src/mundo/movimiento.js` y las usan `andar()` y la multitud (`GENTE_GLSL`). Quien baila lleva `baila: 1` en `crearPersona`.

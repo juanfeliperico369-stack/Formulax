@@ -23,7 +23,7 @@ export class Transmision {
     this.torres = []; const N = Math.max(5, Math.round(p.largo / 230)); for (let i = 0; i < N; i++) { const s = (i + 0.5) / N * p.largo, o = punto(p, s, (i % 2 ? 1 : -1) * (p.borde + 5)); this.torres.push([s, o.x, Math.max(o.y, mu.altura(o.x, o.z)) + 4.5, o.z]); }
     /* la calle de boxes: la gente del equipo espera junto a su marca */
     const F = new Forma(); for (let e = 0; e < 6; e++) { const s = p.largo - 88 + e * 12, l = -(p.mitad + 1.5), P = [[s, l - 1.3], [s + 6, l - 1.3], [s + 6, l + 1.3], [s, l + 1.3]].map(([u, w]) => { const o = punto(p, u, w); return [o.x, o.y + 0.07, o.z]; }); F.quad(...P, EQUIPOS[e].c, 11); } g.add(F.malla(MAT.calco));
-    this.gente = [0, 1, 2, 3].map(k => { const m = crearPersona({ ropa: EQUIPOS[0].c, estilo: k % 4, pant: 0x15131c }), o = punto(p, p.largo - 90 + k * 2.6, -(p.borde - 0.3)); m.position.set(o.x, o.y, o.z); m.rotation.y = Math.atan2(o.tz, -o.tx); g.add(m); return m; });
+    this.gente = [0, 1, 2, 3].map(k => { const m = crearPersona({ ropa: EQUIPOS[0].c, estilo: k % 4, pant: 0x15131c, fase: k * 1.3 }), o = punto(p, p.largo - 90 + k * 2.6, -(p.borde - 0.3)); m.position.set(o.x, o.y, o.z); m.rotation.y = Math.atan2(o.tz, -o.tx); g.add(m); return m; });
     this.ubica(0); U.uFoco.value.set(this.centro[0], 0, this.centro[1]);
   }
   /* de vueltas a metros */

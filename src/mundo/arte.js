@@ -2,6 +2,7 @@
    hoja final que entinta los bordes y cambia el estilo entero: cómic, píxel, pizarra, tinta y plano. */
 import * as T from '../motor/three.module.min.js';
 import { hex } from '../nucleo/util.js';
+import { GENTE_GLSL } from './movimiento.js';
 import { RUIDO, CIELO, Luces, crearMotas, momento, TONO } from './luz.js';
 T.ColorManagement.enabled = false;
 
@@ -33,7 +34,7 @@ const VERT = `
 attribute vec3 color; attribute float tipo; uniform float uTiempo; varying vec3 vC; varying vec3 vN; varying vec3 vW; varying float vT; varying float vD; varying vec3 vO;
 void main(){ vec3 q=position; float t=tipo>8.5?tipo-9.:tipo; vec4 p=vec4(q,1.); vec3 n=normal; vC=color; vT=tipo; vO=position;
 #ifdef GENTE
- { float paso=sin((instanceMatrix[3].x+instanceMatrix[3].z)*2.6)*sign(q.x),m=tipo-8.,b=m>.25?1.36:.86,a=m>.25?-paso*.42:m>.05?paso*.5:0.,h=p.y-b; if(m>.05){ p.z-=h*sin(a); p.y=b+h*cos(a); } }
+${GENTE_GLSL}
 #endif
 #ifdef USE_INSTANCING
 #ifndef GENTE
