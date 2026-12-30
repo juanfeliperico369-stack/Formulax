@@ -73,7 +73,7 @@ void main(){ vec3 c=vC*uTinte; vec3 n=normalize(vN);
 #ifdef DOUBLE_SIDED
  if(!gl_FrontFacing) n=-n;
 #endif
- float t=vT>8.5?vT-9.:vT; float id=0.15+0.5*fract(dot(floor(n*2.2+.5),vec3(.31,.47,.73))+dot(vC,vec3(.4,.7,.2))); float brilla=0.; bool marca=vT>8.5&&t<.5; bool suelo=t>2.5&&t<3.5,via=t>3.5&&t<4.5,agua=t>4.5&&t<5.5,pintura=t>5.5&&t<6.5,vidrio=t>6.5&&t<7.5,viva=t>7.5&&t<8.5;
+ float t=vT>8.5?vT-9.:vT; float id=0.15+0.5*fract(dot(floor(n*(t>5.5&&t<7.5?.8:2.2)+.5),vec3(.31,.47,.73))+dot(vC,vec3(.4,.7,.2))); float brilla=0.; bool marca=vT>8.5&&t<.5; bool suelo=t>2.5&&t<3.5,via=t>3.5&&t<4.5,agua=t>4.5&&t<5.5,pintura=t>5.5&&t<6.5,vidrio=t>6.5&&t<7.5,viva=t>7.5&&t<8.5;
  float cerca=1.-smoothstep(uLejos*.25,uLejos*.7,vD); vec3 V=normalize(cameraPosition-vW);
  vec2 s=gl_FragCoord.xy; float a=.6; mat2 R=mat2(cos(a),-sin(a),sin(a),cos(a)); vec2 g=fract(R*s/6.)-.5; float lp=length(g); float punto=mix(smoothstep(.36,.28,lp),.5,uReal);
  if(t>8.5){ if(NIVEL>0&&uTrama>.5&&lp>.47-.12*uNoche) discard; if(uReal>.5){ gl_FragColor=vec4(vec3(.01,.01,.015),smoothstep(0.,.55,vC.r)*(NIVEL>0?.62:.8)); return; } gl_FragColor=vec4(mix(uSombra*.42,vec3(.02,.01,.06),.35+.5*uNoche),1.); return; } /* sombra de contacto */

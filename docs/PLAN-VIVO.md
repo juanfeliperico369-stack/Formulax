@@ -46,7 +46,7 @@
 | Página oficial | En nueve idiomas | Completado; sin publicar |
 | Todos los documentos | Esta carpeta | Completado |
 | Prompt de relevo y de auditoría | `RELEVO.md`, `PROMPT-AUDITORIA.md` | Completado |
-| Carros más reales y menos caricatura, inspirados en planos reales | `carroceria.js` y `especiales.js`. Lancha y avión siguen con el modelo anterior | Completado |
+| Carros más reales y menos caricatura, inspirados en planos reales | `carroceria.js` y `especiales.js`. Incluye lanchas, hidroplanos, avionetas y biplanos | Completado |
 | Todo en un solo HTML | `dist/PuntoDeFuga-TODO.html` | Completado |
 | Compartir la skill | En los repositorios con carpeta de skills | Completado |
 | Pasar a un repositorio privado | Guía en `ARCHIVO-PRIVADO.md` | Del autor: decidir cuándo |
