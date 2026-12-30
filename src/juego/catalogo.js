@@ -51,7 +51,7 @@ export const COSAS = [
   ...C('tiza', [['blanca', 0, 'libre', 0xfffdf2], ['amarilla', 250, 'n6', 0xffd84a], ['coral', 350, null, 0xff7a66], ['celeste', 350, 'n25', 0x7ad8f0], ['verde', 450, null, 0x8ae07a], ['violeta', 600, 't7', 0xc08aff], ['roja', 800, 'm:cienx', 0xff4a3f]]),
   ...C('ropa', [['camisa', 0, 'libre', 0x2f5f7f], ['guayabera', 300, 'n3', 0xf6ead2], ['taller', 450, 'n14', 0x3a4a6a], ['cuero', 700, 't3', 0x2a1f24], ['mono', 900, 't6', 0xd8433c], ['ajedrez', 1200, null, 0xe8e8f0], ['campeon', 2400, 't9', 0xf4c534]]),
   ...C('pito', [['corto', 0, 'libre', 1], ['serenata', 400, 'n9', 2], ['barco', 500, 't2', 3], ['doble', 500, null, 4], ['campana', 700, 't5', 5], ['cohete', 900, 't8', 6]]),
-  ...C('estilo', [['comic', 0, 'libre', 0], ['pixel', 1500, 't1', 1], ['pizarra', 2000, 't2', 2], ['tinta', 2200, 't3', 3], ['plano', 2600, 't8', 4]]),
+  ...C('estilo', [['real', 0, 'libre', 5], ['comic', 0, 'libre', 0], ['pixel', 1500, 't1', 1], ['pizarra', 2000, 't2', 2], ['tinta', 2200, 't3', 3], ['plano', 2600, 't8', 4]]),
   ...C('tablero', [['tiza', 0, 'libre', '#fffdf2'], ['taxi', 400, 't3', '#ffd34a'], ['neon', 700, 't7', '#5df2e6'], ['coral', 400, null, '#ff8a76'], ['fosforo', 900, 't9', '#9dff7a']]),
 ];
 export const COSA = Object.fromEntries(COSAS.map(c => [c.id, c]));

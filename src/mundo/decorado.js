@@ -16,14 +16,22 @@ export function edificio(L, barrio, amb, r) {
   }
   return L.length ? [F.malla()] : [];
 }
+/* follaje: un corazón oscuro y muchas hojas sueltas mirando hacia afuera; el tono sube hacia la luz */
+function follaje(F, x, y, z, R, ach, col, n = 90) {
+  const r = azar('hoja' + n + R), k = hexa(col); F.bola(x, y, z, R * 0.8, k.map(q => q * 0.5), ach, 8);
+  for (let i = 0; i < n; i++) { const b = Math.asin(r.entre(-0.75, 1)), a = r() * 6.283, d = [Math.cos(a) * Math.cos(b), Math.sin(b), Math.sin(a) * Math.cos(b)], e = R * r.entre(0.72, 1.08), c = [x + d[0] * e, y + d[1] * e * ach, z + d[2] * e], t = R * r.entre(0.2, 0.36), u = r.entre(0, 6.283), v = [-d[2], 0, d[0]], w = [-d[1] * d[0], 1 - d[1] * d[1], -d[1] * d[2]], P = (q, m) => [0, 1, 2].map(h => c[h] + (v[h] * Math.cos(u + q) + w[h] * Math.sin(u + q)) * t * m + d[h] * t * (m > 0.9 ? -0.25 : 0.1)), l = 0.72 + 0.34 * d[1] + r.entre(-0.12, 0.14), co = k.map(h => Math.min(1, h * l));
+    F.pano(P(0, 1), P(1.35, 0.72), P(3.1, 0.95), P(4.6, 0.7), co, 8, [d, d, d, d]); }
+}
 const FLORA = {
   palma(F) { let x = 0; for (let i = 0; i < 6; i++) { F.cilindro(x, i * 1.25, 0, 0.26 - i * 0.02, 1.28, i % 2 ? 0x9a7a58 : 0x8a6a4c, 6); x += 0.07 * i; } for (let i = 0; i < 8; i++) { const a = i / 8 * 6.283, c = Math.cos(a), s = Math.sin(a), Q = (u, h, w) => [x + c * u - s * w, 7.5 + h, s * u + c * w]; for (const l of [1, -1]) { F.tri(Q(0, 0, 0), Q(1.7, 0.75, 0.55 * l), Q(1.7, 0.95, 0), i % 2 ? 0x3f9a5a : 0x2f7f50, 8); F.tri(Q(1.7, 0.75, 0.55 * l), Q(3.5, -0.7, 0), Q(1.7, 0.95, 0), i % 2 ? 0x3f9a5a : 0x2f7f50, 8); } } },
-  flamboyan(F) { F.cilindro(0, 0, 0, 0.35, 3, 0x6a4a3c, 6, 0.25); F.bola(0, 4.2, 0, 3.1, 0xe5432f, 0.45, 8); F.bola(1.6, 4.8, 0.9, 1.8, 0xf2683a, 0.5, 8); F.bola(-1.5, 4.7, -0.7, 1.7, 0xc93a34, 0.5, 8); },
-  copa(F) { F.cilindro(0, 0, 0, 0.3, 2.4, 0x6a4a3c, 6, 0.22); F.bola(0, 4, 0, 2.1, 0x4f9a4a, 0.95, 8); F.bola(0.9, 5.2, 0.5, 1.4, 0x6fb558, 0.9, 8); },
-  pino(F) { F.cilindro(0, 0, 0, 0.3, 1.6, 0x5a4038, 6); F.cilindro(0, 1.4, 0, 2, 3, 0x3a7048, 7, 0.9, 8); F.cilindro(0, 3.6, 0, 1.5, 3.2, 0x468255, 7, 0.02, 8); },
-  cipres(F) { F.cilindro(0, 0, 0, 0.25, 1, 0x5a4038, 6); F.cilindro(0, 0.8, 0, 0.95, 5, 0x3f6f48, 7, 0.75, 8); F.cilindro(0, 5.8, 0, 0.75, 2.6, 0x3f6f48, 7, 0.02, 8); },
+  flamboyan(F) { F.cilindro(0, 0, 0, 0.35, 3, 0x6a4a3c, 6, 0.25); follaje(F, 0, 4.2, 0, 3.1, 0.42, 0x4f7a3a, 90); follaje(F, 0.3, 4.7, 0.2, 2.9, 0.36, 0xc8412c, 110); },
+  copa(F) { F.cilindro(0, 0, 0, 0.3, 2.4, 0x6a4a3c, 6, 0.22); follaje(F, 0, 4, 0, 2.1, 0.9, 0x4c7f3e, 120); follaje(F, 0.9, 5.2, 0.5, 1.4, 0.85, 0x6a9a4a, 70); follaje(F, -1, 4.7, -0.6, 1.3, 0.8, 0x557f3c, 60); },
+  pino(F) { F.cilindro(0, 0, 0, 0.3, 1.6, 0x5a4038, 6); F.cilindro(0, 1.4, 0, 1.3, 5.6, 0x24452e, 7, 0.02, 8); for (let i = 0; i < 9; i++) { const y = 1.5 + i * 0.62, R = 2.1 * (1 - i / 9.6); for (let k = 0; k < 9; k++) { const a = k / 9 * 6.283 + i * 0.7, c = Math.cos(a), s = Math.sin(a), n = [c * 0.7, 0.7, s * 0.7], Q = (u, v, h) => [c * u - s * v, y + h, s * u + c * v]; F.pano(Q(0.1, 0, 0.5), Q(R * 0.62, R * 0.2, 0.12), Q(R, 0, -0.28), Q(R * 0.62, -R * 0.2, 0.12), k % 2 ? 0x3a6a45 : 0x477a50, 8, [n, n, n, n]); } } },
+  cipres(F) { F.cilindro(0, 0, 0, 0.25, 1, 0x5a4038, 6); follaje(F, 0, 2.6, 0, 1.0, 1.9, 0x3a6242, 70); follaje(F, 0, 5.4, 0, 0.8, 3.0, 0x44704a, 70); },
 };
-FLORA.palma.doble = 1;
+for (const k in FLORA) FLORA[k].doble = 1;
+/* faroles: el poste, el brazo y la luz */
+export function faroles(L) { const F = new Forma(); F.cilindro(0, 0, 0, 0.13, 6.2, 0x2f3238, 8, 0.07); F.caja(0, 6.1, 0.8, 0.09, 0.09, 1.7, 0x2f3238); F.caja(0, 6.0, 1.55, 0.3, 0.12, 0.62, 0x2f3238); F.caja(0, 5.95, 1.55, 0.24, 0.06, 0.5, 0xffd9a0, 11); return instancias(F.geo(), L); }
 const MEZCLA = { tropico: ['palma', 'flamboyan', 'copa'], copa: ['copa', 'copa', 'pino'], bosque: ['pino', 'copa', 'pino'], medi: ['cipres', 'copa', 'palma'], ciudad: ['copa'], farol: ['copa'] };
 export function arboles(L, flora, r) { const tipos = MEZCLA[flora] || MEZCLA.copa, gr = tipos.map(() => []); L.forEach(q => gr[Math.floor(r() * tipos.length)].push({ ...q, c: r() < 0.5 ? 0xffffff : 0xe4ecd8 })); return tipos.map((t, i) => { if (!gr[i].length) return null; const F = new Forma(); FLORA[t](F); return instancias(F.geo(), gr[i], FLORA[t].doble ? MAT.doble : MAT.todo); }).filter(Boolean); }
 

@@ -1,6 +1,9 @@
 /* Fórmula X · juego/comic.js — la novela gráfica: caras en tres cuartos con manchas de tinta, escenarios y páginas de viñetas.
    Todo es SVG hecho aquí: pesa poco y se ve nítido en cualquier pantalla. */
 import { el } from '../nucleo/util.js';
+import { P } from '../nucleo/guardado.js';
+import { CARAS, TRAZOS } from './caras.js';
+import { LUGARES } from './lugares.js';
 const N = '#17121f';
 export const GENTE = {
   E: { piel: '#d9a27c', som: '#a86f58', pelo: '#4a4450', ropa: '#2f5f7f', col: '#7fc0b8', mand: 0, ment: 2, nariz: 7, ceja: 4, gafas: 'cuadro', barba: 'corta', cana: 1, corte: 'corto', cuello: 'camisa', ojera: 1 },
@@ -45,7 +48,13 @@ export function cara(id, gesto = 'calma') {
   if (gesto === 'grito' || gesto === 'pena') s += p('M134 66C140 74 140 80 135 82C130 80 130 74 134 66Z', 'fill="#a8e0f0" stroke="#17121f" stroke-width="2"');
   return s;
 }
-export const retrato = (id, gesto, cl = '') => el('div.retrato' + cl, { svg: `<svg viewBox="4 4 178 212" aria-hidden="true">${cara(id, gesto)}</svg>`, estilo: `--col:${(GENTE[id] || GENTE.E).col}` });
+/* cada quien existe de cuatro maneras y el estilo del mundo escoge cuál se ve: ilustración, píxel (sacado de la ilustración), vectorial (trazado de ella) y tinta a mano */
+const foto = (id, g) => 'data:image/webp;base64,' + (CARAS[`${id}.${g}`] || CARAS[id + '.calma']);
+const pixel = (src, w, h, cl) => { const c = el('canvas' + cl, { width: w, height: h, 'aria-hidden': 'true' }), i = new Image(); i.onload = () => { const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(i, 0, 0, w, h); const d = x.getImageData(0, 0, w, h), a = d.data; for (let k = 0; k < a.length; k += 4) { const m = ((k / 4 % w) + (k / 4 / w | 0)) % 2 ? 9 : -9; for (let j = 0; j < 3; j++) a[k + j] = Math.round((a[k + j] + m) / 32) * 32; a[k + 3] = a[k + 3] > 130 ? 255 : 0; } x.putImageData(d, 0, 0); }; i.src = src; return c; };
+export const modo = () => ({ real: 'foto', pixel: 'pixel', comic: 'tinta' })[(P.puesto.estilo || '').split('.')[1]] || 'vector';
+export function figura(id, gesto = 'calma', como = modo()) { return como === 'foto' ? el('img', { src: foto(id, gesto), alt: '', draggable: 'false' }) : como === 'pixel' ? pixel(foto(id, gesto), 75, 90, '.pix') : el('div', { svg: como === 'vector' ? `<svg viewBox="0 0 120 144" aria-hidden="true">${TRAZOS[id]}</svg>` : `<svg viewBox="4 4 178 212" aria-hidden="true">${cara(id, gesto)}</svg>` }); }
+export const retrato = (id, gesto, cl = '') => el('div.retrato.' + modo() + cl, { estilo: `--col:${(GENTE[id] || GENTE.E).col}` }, figura(id, gesto));
+export const lugar = n => `url(data:image/webp;base64,${LUGARES[n] || LUGARES.negro})`;
 
 /* ── escenarios: 400 × 300 ── */
 const r = (x, y, w, h, c, a = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" ${a}/>`, tz = (t, x, y, z = 18, a = '') => `<text x="${x}" y="${y}" font-family="Londrina Solid,Balsamiq Sans,sans-serif" font-size="${z}" fill="#f3f4ea" ${a}>${t}</text>`;
@@ -85,8 +94,13 @@ export const PAGINAS = [
   [['playa', 'K', 'risa'], ['salon', 'T', 'calma'], ['negro', 'E', 'calma'], ['playa', 'D', 'risa'], ['parrilla', 'E', 'risa']],
 ];
 export const FINALES = { e: [['parrilla', 'K', 'grito'], ['choque', '', ''], ['playa', 'D', 'risa'], ['salon', 'E', 'risa'], ['negro', 'E', 'calma']], d: [['parrilla', 'K', 'grito'], ['playa', 'E', 'risa'], ['cocina', 'L', 'risa'], ['salon', 'D', 'calma'], ['negro', 'D', 'risa']] };
+function arte(esc, quien, gesto, i) {
+  const m = modo(); if (m === 'foto' || m === 'pixel') return el('div.arte.' + m, {}, m === 'pixel' ? pixel('data:image/webp;base64,' + LUGARES[esc], 120, 90, '.fondo') : el('div.fondo', { estilo: `background-image:${lugar(esc)}` }), quien ? figura(quien, gesto) : null);
+  if (m === 'vector' && quien) return el('div.arte', { svg: `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${(ESCENAS[esc] || ESCENAS.negro)()}<g transform="translate(${i % 2 ? 0 : 172} 34) scale(1.86)">${TRAZOS[quien]}</g></svg>` });
+  return el('div.arte', { svg: `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${(ESCENAS[esc] || ESCENAS.negro)()}${quien ? `<g transform="translate(${i % 2 ? 12 : 206} ${70}) scale(1.02)">${cara(quien, gesto)}</g>` : ''}</svg>` });
+}
 /* pinta una página y la va descubriendo; al terminar llama a `fin` */
 export function pagina(tit, vi, textos, nombres, suena, fin, botones) {
-  const caja = el('div.pagina'), cu = el('div.cuadros'); let n = -1; const L = vi.map(([esc, quien, gesto], i) => { const t = textos[i] || '', b = quien ? el('div.globo', {}, el('b', {}, nombres[quien] || ''), el('p', {}, t)) : el('div.cartel', {}, t); return el('div.cuadro.c' + i, { estilo: `--col:${(GENTE[quien] || GENTE.E).col}` }, el('div.arte', { svg: `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${(ESCENAS[esc] || ESCENAS.negro)()}${quien ? `<g transform="translate(${i % 2 ? 12 : 206} ${70}) scale(1.02)">${cara(quien, gesto)}</g>` : ''}</svg>` }), b); }); cu.append(...L);
+  const caja = el('div.pagina'), cu = el('div.cuadros'); let n = -1; const L = vi.map(([esc, quien, gesto], i) => { const t = textos[i] || '', b = quien ? el('div.globo', {}, el('b', {}, nombres[quien] || ''), el('p', {}, t)) : el('div.cartel', {}, t); return el('div.cuadro.c' + i, { estilo: `--col:${(GENTE[quien] || GENTE.E).col}` }, arte(esc, quien, gesto, i), b); }); cu.append(...L);
   const sig = () => { if (n >= L.length - 1) return fin(); n++; L[n].classList.add('ya'); L[n].scrollIntoView?.({ block: 'nearest', behavior: 'smooth' }); suena('vineta'); if (n === L.length - 1) pie.classList.add('listo'); }; const pie = el('div.pie', {}, el('button.boton', { type: 'button', al: e => { e.stopPropagation(); fin(); } }, botones.saltar), el('button.boton.fuerte', { type: 'button', autofocus: true, al: e => { e.stopPropagation(); sig(); } }, botones.sigue)); cu.addEventListener('click', sig); caja.append(el('h2', {}, tit), cu, pie); setTimeout(sig, 120); return caja;
 }

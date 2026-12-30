@@ -95,6 +95,7 @@ export class Carrera {
     const q = this.q, t = this.t, par = this.par / this.des, r = { t: q.t, puesto, tiempo: t, xs: this.xs, xp: this.xp, choques: this.choques, puntos: Math.round(this.puntos), total: this.rivales.length + 1 }; let n = 0;
     if (q.t === 'carrera') n = puesto === 1 ? (this.xp >= 3 || !this.conX() ? 4 : 3) : puesto === 2 ? 2 : puesto <= Math.max(3, Math.ceil(r.total * 0.34)) ? 1 : 0; if (q.t === 'duelo') { const e = this.rivales[0]; n = puesto === 1 ? nota(this.avance - e.avance, [45, 20, 7, 0]) || 1 : 0; r.contra = e.nombre; }
     if (q.t === 'reloj') { n = nota(-t, [-par * 0.9, -par, -par * 1.12, -par * 1.28]); r.metas = [1.28, 1.12, 1, 0.9].map(k => par * k); } if (q.t === 'derrape') { r.metas = this.metasDerrape(); n = nota(this.puntos, [...r.metas].reverse()); } if (q.t === 'elimina') n = puesto === 1 ? (this.choques < 3 ? 4 : 3) : puesto === 2 ? 2 : puesto === 3 ? 1 : 0; if (q.t === 'leccion') n = puesto === 1 ? nota(this.xp / Math.max(1, this.xs), [0.75, 0.5, 0.25, 0]) : 0;
+    if (q.evento) { const o = this.rivales.map(x => [x.nombre, x.llego || 1e6 - x.avance]).sort((a, b) => a[1] - b[1]).map(x => x[0]); o.splice(Math.min(puesto, o.length + 1) - 1, 0, '•'); r.nombres = o; }
     if (q.liga) { const o = this.rivales.map((x, i) => [q.liga.ids[i], x.llego || 1e6 - x.avance]).sort((a, b) => a[1] - b[1]).map(x => x[0]); o.splice(Math.min(puesto, o.length + 1) - 1, 0, q.liga.k); r.orden = o; r.puesto = Math.min(puesto, o.length); }
     r.nota = n; this.fin = r; this.espera = 2.4; this.avisa('fin', r);
   }

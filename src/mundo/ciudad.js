@@ -2,7 +2,7 @@
    tiene su cuadra: baja y de colores en San Juan, larga y alta en Nueva York, de ladrillo en Medellín, con chaflanes en Barcelona. */
 import { T, Forma, MAT, instancias } from './arte.js';
 import { azar, lim, TAU } from '../nucleo/util.js';
-import { edificio, arboles, hito } from './decorado.js';
+import { faroles, edificio, arboles, hito } from './decorado.js';
 import { crearAuto, crearPersona, PIELES } from './autos.js';
 import { mezcla } from './pista.js';
 
@@ -13,7 +13,7 @@ export const CIUDADES = {
   barcelona: { amb: 'barcelona', bx: 76, bz: 76, calle: 18, n: 7, barrio: 'ensanche', flora: 'medi', hito: 'torres', chaflan: 1, mar: 1 },
 };
 export function hornear(g) { /* un grupo → una sola geometría */
-  g.updateMatrixWorld(true); const P = [], N = [], C = [], K = [], v = new T.Vector3(), nm = new T.Matrix3(); g.traverse(m => { if (!m.isMesh) return; const a = m.geometry.attributes; nm.getNormalMatrix(m.matrixWorld); for (let i = 0; i < a.position.count; i++) { v.fromBufferAttribute(a.position, i).applyMatrix4(m.matrixWorld); P.push(v.x, v.y, v.z); v.fromBufferAttribute(a.normal, i).applyMatrix3(nm).normalize(); N.push(v.x, v.y, v.z); C.push(a.color.getX(i), a.color.getY(i), a.color.getZ(i)); K.push(a.tipo.getX(i)); } });
+  g.updateMatrixWorld(true); const P = [], N = [], C = [], K = [], v = new T.Vector3(), nm = new T.Matrix3(); g.traverse(m => { if (!m.isMesh) return; const a = m.geometry.attributes; nm.getNormalMatrix(m.matrixWorld); for (let i = 0; i < a.position.count; i++) { v.fromBufferAttribute(a.position, i).applyMatrix4(m.matrixWorld); P.push(v.x, v.y, v.z); v.fromBufferAttribute(a.normal, i).applyMatrix3(nm).normalize(); N.push(v.x, v.y, v.z); C.push(a.color.getX(i), a.color.getY(i), a.color.getZ(i)); K.push(a.tipo.getX(i) + (m.userData.marca || 0)); } });
   const F = new Forma(); F.p = P; F.n = N; F.c = C; F.t = K; return F.geo();
 }
 export class Ciudad {
@@ -39,12 +39,13 @@ export class Ciudad {
     for (const G of Object.values(grupos)) { g.add(G.F.malla()); for (const m of edificio(G.L, d.barrio, amb, r)) g.add(m); }
     if (d.mar) for (let i = 0; i < 40; i++) arb.push({ x: r.entre(X0, X1), z: Z1 + r.entre(5, 20), y: 0, s: r.entre(0.8, 1.2), g: r() * 6 });
     arboles(arb, d.flora, r).forEach(m => g.add(m));
+    const fa = []; for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const cx = (i + 0.5) * this.px, cz = (j + 0.5) * this.pz; for (const [a, b, gi] of [[-0.28, 1, 0], [0.28, -1, Math.PI], [1, 0.28, Math.PI / 2], [-1, -0.28, -Math.PI / 2]]) fa.push({ x: cx + (Math.abs(a) === 1 ? a * (d.bx / 2 - 0.7) : a * d.bx), z: cz + (Math.abs(b) === 1 ? b * (d.bz / 2 - 0.7) : b * d.bz), y: 0.1, g: gi }); } g.add(faroles(fa));
     /* lo que cierra el horizonte */
     const lej = new Forma(); for (let i = 0; i < 46; i++) { const a = i / 46 * TAU, R = Math.max(this.ancho, this.fondo) * 0.72 + r.entre(50, 130), x = this.ancho / 2 + Math.cos(a) * R, z = this.fondo / 2 + Math.sin(a) * R; if (d.mar && z > this.fondo - 10) continue; if (d.cerros) { const h = r.entre(60, 130); lej.tronco(x, -5, z, r.entre(120, 190), r.entre(120, 190), 20, 20, h, mezcla(amb.suelo2, amb.suelo, r() * 0.6), 0, r() * 3); for (let k = 0; k < 5; k++) lej.caja(x + r.entre(-45, 45), r.entre(4, 26), z + r.entre(-45, 45), 9, 8, 9, r.de(amb.casas), 1, r()); } else if (x < X0 - 6 || x > X1 + 6 || z < X0 - 6 || z > Z1 + 6) lej.caja(x, 0, z, r.entre(22, 50), r.entre(...amb.alto) * r.entre(0.8, 1.5), r.entre(22, 50), r.de(amb.casas), 1); } g.add(lej.malla());
     /* tráfico: modelos propios, pintados por instancia */
     this.modelos = ['compacto', 'sedan', 'camioneta', 'cupe'].map((forma, k) => { const a = crearAuto({ forma, color: 0xffffff, taxi: k === 1 && id === 'nuevayork' }, { c1: 0xffffff }), geo = hornear(a), m = new T.InstancedMesh(geo, MAT.doble, 16); m.frustumCulled = false; m.count = 0; g.add(m); return m; });
     this.trafico = []; for (let i = 0; i < trafico; i++) this.trafico.push(this.nuevoCarro(k => k % 4)); this.o = new T.Object3D(); this.col = new T.Color();
-    this.gente = []; const pg = hornear(crearPersona({ ropa: 0xffffff })); this.mGente = new T.InstancedMesh(pg, MAT.todo, Math.max(1, gente)); this.mGente.frustumCulled = false; g.add(this.mGente); for (let i = 0; i < gente; i++) { const p = { eje: r() < 0.5, k: r.ent(0, n - 1), l: r.ent(0, n - 1), lado: r() < 0.5 ? -1 : 1, t: r(), v: r.entre(0.9, 1.8) * (r() < 0.5 ? -1 : 1), c: r.de([0xf4c534, 0xe0524a, 0x4f9fb0, 0xf3ead6, 0x8a5fa0, 0x5fa06a]), salto: 0, dx: 0, dz: 0, x: 0, z: 0 }; this.gente.push(p); this.col.setRGB((p.c >> 16 & 255) / 255, (p.c >> 8 & 255) / 255, (p.c & 255) / 255); this.mGente.setColorAt(i, this.col); }
+    this.gente = []; this.mGente = [[0, 0, 0x1c1614, 0x2a3140], [2, 1, 0x3a2418, 0x23262e], [1, 2, 0x2a1c16, 0x4a4238], [3, 3, 0x2b3038, 0x33363c], [4, 1, 0x141012, 0x5a5048], [2, 0, 0x8a8078, 0x3a3230]].map(([p, e, pelo, pant]) => { const m = new T.InstancedMesh(hornear(crearPersona({ lejos: true, piel: PIELES[p], estilo: e, pelo, pant, ropa: 0xffffff, corta: p % 2 })), MAT.gente, Math.max(1, Math.ceil(gente / 6))); m.frustumCulled = false; g.add(m); return m; }); for (let i = 0; i < gente; i++) { const p = { eje: r() < 0.5, k: r.ent(0, n - 1), l: r.ent(0, n - 1), lado: r() < 0.5 ? -1 : 1, t: r(), v: r.entre(0.9, 1.8) * (r() < 0.5 ? -1 : 1), c: r.de([0x8a3a34, 0x3f5a6e, 0xd8d2c6, 0x2c3036, 0x6a7a58, 0xb08a4a, 0x5a4660, 0x9aa4ac]), salto: 0, dx: 0, dz: 0, x: 0, z: 0 }; this.gente.push(p); this.col.setRGB((p.c >> 16 & 255) / 255, (p.c >> 8 & 255) / 255, (p.c & 255) / 255); this.mGente[i % 6].setColorAt(i / 6 | 0, this.col); }
     this.flechas = instancias((() => { const F = new Forma(); F.quad([-0.55, 0.06, 1.5], [0.55, 0.06, 1.5], [0.55, 0.06, -1.5], [-0.55, 0.06, -1.5], 0xfffdf2, 11); return F.geo(); })(), Array.from({ length: 90 }, () => ({ x: 0, z: 0, s: 0 })), MAT.calco2); g.add(this.flechas); this.ruta = '';
   }
   nuevoCarro() { const r = this.r, i = r.ent(0, this.n), j = r.ent(0, this.n), c = { i, j, di: 0, dj: 0, t: r(), v: 8, vm: r.entre(8, 13), m: r.ent(0, 3), c: r.de([0xf4c534, 0xe0524a, 0x4f8fb0, 0xf3ead6, 0x6a7a8a, 0x5fa06a, 0xd98452]), x: 0, z: 0, h: 0, fuera: 0, ox: 0, oz: 0 }; if (this.id === 'nuevayork' && c.m === 1) c.c = 0xf4c534; this.elige(c); return c; }
@@ -70,6 +71,6 @@ export class Ciudad {
     }
     this.modelos.forEach((M, k) => { M.count = Math.min(16, cu[k]); M.instanceMatrix.needsUpdate = true; if (M.instanceColor) M.instanceColor.needsUpdate = true; });
     this.gente.forEach((p, k) => { const L = p.eje ? this.d.bx : this.d.bz; p.t += p.v * dt / L; if (p.t > 1) { p.t = 1; p.v = -Math.abs(p.v); } if (p.t < 0) { p.t = 0; p.v = Math.abs(p.v); } const cx = (p.k + 0.5) * this.px, cz = (p.l + 0.5) * this.pz, bx = p.eje ? cx + (p.t - 0.5) * L : cx + p.lado * (this.d.bx / 2 - 1.6), bz = p.eje ? cz + p.lado * (this.d.bz / 2 - 1.6) : cz + (p.t - 0.5) * L; p.x = bx + p.dx; p.z = bz + p.dz; const a = p.x - j.x, b = p.z - j.z, d = Math.hypot(a, b); if (j.auto && d < 4.6 && Math.abs(j.v) > 5 && p.salto <= 0) { p.salto = 1; p.ux = a / (d || 1); p.uz = b / (d || 1); sucesos.push({ t: 'susto' }); } if (p.salto > 0) { p.salto -= dt * 1.5; p.dx += p.ux * dt * 7; p.dz += p.uz * dt * 7; } else { p.dx *= 1 - dt; p.dz *= 1 - dt; }
-      o.position.set(p.x, 0.16 + Math.max(0, Math.sin(lim(p.salto, 0, 1) * Math.PI)) * 1.4 + Math.abs(Math.sin(p.t * L * 2.2)) * 0.06, p.z); o.rotation.set(0, p.eje ? (p.v > 0 ? 1.57 : -1.57) : p.v > 0 ? 0 : 3.14, p.salto > 0 ? 0.5 : 0); o.scale.setScalar(1); o.updateMatrix(); this.mGente.setMatrixAt(k, o.matrix); }); this.mGente.instanceMatrix.needsUpdate = true;
+      o.position.set(p.x, 0.16 + Math.max(0, Math.sin(lim(p.salto, 0, 1) * Math.PI)) * 1.4 , p.z); o.rotation.set(0, p.eje ? (p.v > 0 ? 1.57 : -1.57) : p.v > 0 ? 0 : 3.14, p.salto > 0 ? 0.5 : 0); o.scale.setScalar(1); o.updateMatrix(); this.mGente[k % 6].setMatrixAt(k / 6 | 0, o.matrix); }); for (const m of this.mGente) m.instanceMatrix.needsUpdate = true;
   }
 }
