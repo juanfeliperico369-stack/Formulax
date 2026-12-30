@@ -33,6 +33,7 @@ Versión 1.0.0 en la rama `claude/cool-fermi-6681fn`, sin publicar. El 30‑dic 
 | Corregir lo que diga el autor al jugar | Del autor |
 | Decir si las caras y el mundo realista van por donde quiere | Del autor |
 | Decidir el nombre | Del autor |
+| Las ligas y pistas que faltan: resistencia, rally, turismos, karts, fórmulas de ascenso, eléctrica, camiones y arrancones | No completado |
 | Gestos en los bustos 3D (hoy solo la cara en calma; los gestos están en los retratos) | No completado |
 | Empezar entregas, fugas y alcances sin pantalla de carga, en la misma ciudad | No completado |
 | Unir a `main` para que salgan la página y las descargas | Del autor |

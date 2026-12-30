@@ -26,7 +26,7 @@
 | Creador de eventos | Uno celebrado de punta a punta y repetido al volante. Los códigos de todas las pistas y categorías van y vuelven iguales. Sesenta eventos seguidos, con dos maneras de jugar |
 | Estilo real | Cuatro ciudades y varias pistas, de día y de noche. Los otros cinco estilos siguen vivos |
 | Partidas y ligas de antes | Abren |
-| Archivo | El HTML pesa 3,1 MB; antes, 1,7. Los retratos y las escenas son casi todo el aumento |
+| Archivo | El HTML pesa 5,1 MB; antes de esta ronda, 3,1. El aumento son los diez bustos 3D |
 
 Los cien niveles no se volvieron a simular: la física y los rivales de pista no cambiaron en esta ronda.
 

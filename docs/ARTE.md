@@ -15,7 +15,8 @@ Cada persona se esculpe con fórmulas en `taller/`: cráneo, piel, arrugas, pelo
 |---|---|
 | Ilustración, con cinco gestos | Diálogos, páginas y escudería |
 | Vectorial y píxel | Los estilos que las piden |
-| 3D liviano | Galería del elenco |
+| 3D de cerca, con piel, ojos y pelo hebra por hebra | Galería del elenco, en el estilo real |
+| 3D liviano | La gente de la calle y los estilos dibujados |
 | Tinta | Cómic clásico, en SVG |
 
 La luz y el sombreado de la escultura los calcula Blender, que es solo la herramienta: no se usó ningún modelo, foto ni material ajeno.
