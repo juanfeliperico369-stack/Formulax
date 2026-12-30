@@ -22,7 +22,7 @@ import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.OutputStream;
 
-/** Fórmula X: una WebView con el juego adentro (assets/index.html), servido en una dirección propia que nunca sale del aparato. */
+/** Punto de Fuga: una WebView con el juego adentro (assets/index.html), servido en una dirección propia que nunca sale del aparato. */
 public class MainActivity extends Activity {
     static final String CASA = "formulax.juego";
     WebView web;
@@ -42,9 +42,9 @@ public class MainActivity extends Activity {
             Uri u = null;
             try {
                 ContentValues c = new ContentValues();
-                c.put(MediaStore.MediaColumns.DISPLAY_NAME, "formula-x-" + System.currentTimeMillis() + (tipo.endsWith("mp4") ? ".mp4" : ".webm"));
+                c.put(MediaStore.MediaColumns.DISPLAY_NAME, "punto-de-fuga-" + System.currentTimeMillis() + (tipo.endsWith("mp4") ? ".mp4" : ".webm"));
                 c.put(MediaStore.MediaColumns.MIME_TYPE, tipo);
-                c.put(MediaStore.MediaColumns.RELATIVE_PATH, "Movies/Formula X");
+                c.put(MediaStore.MediaColumns.RELATIVE_PATH, "Movies/Punto de Fuga");
                 u = getContentResolver().insert(MediaStore.Video.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY), c);
                 try (OutputStream o = getContentResolver().openOutputStream(u)) { o.write(Base64.decode(b64, Base64.DEFAULT)); }
                 Intent i = new Intent(Intent.ACTION_SEND).setType(tipo).putExtra(Intent.EXTRA_STREAM, u).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);

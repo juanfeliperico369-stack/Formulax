@@ -1,4 +1,4 @@
-/* Fórmula X · mundo/autos.js — carros, motos, monoplazas, aviones y gente, modelados con secciones. Ninguno copia un modelo real. */
+/* Punto de Fuga · mundo/autos.js — carros, motos, monoplazas, aviones y gente, modelados con secciones. Ninguno copia un modelo real. */
 import { T, Forma, MAT } from './arte.js';
 import { lim, mez, azar } from '../nucleo/util.js';
 import { hexa, mezcla } from './pista.js';

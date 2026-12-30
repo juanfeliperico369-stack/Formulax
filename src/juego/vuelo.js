@@ -1,4 +1,4 @@
-/* Fórmula X · juego/vuelo.js — la avioneta: aros por atravesar y drones que persiguen, giran menos que uno y se pueden hacer chocar. */
+/* Punto de Fuga · juego/vuelo.js — la avioneta: aros por atravesar y drones que persiguen, giran menos que uno y se pueden hacer chocar. */
 import { T, Forma, MAT } from '../mundo/arte.js';
 import { trazar, levantar, punto } from '../mundo/pista.js';
 import { animarAuto } from '../mundo/autos.js';

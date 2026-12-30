@@ -1,4 +1,4 @@
-/* Fórmula X · italiano. */
+/* Punto de Fuga · italiano. */
 export default {
 nombre: 'Italiano',
 g: { E: 'Elías', D: 'Dariel', M: 'Meca', L: 'Nonna Luz', O: 'Octavia', B: 'Bruno', V: 'Vera', T: 'Tomás', R: 'Don Rafa', K: 'Kiko' },

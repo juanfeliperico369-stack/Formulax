@@ -1,4 +1,4 @@
-/* Fórmula X · mundo/decorado.js — edificios por ciudad, árboles y los hitos inventados de cada lugar. */
+/* Punto de Fuga · mundo/decorado.js — edificios por ciudad, árboles y los hitos inventados de cada lugar. */
 import { T, Forma, MAT, instancias, instanciasDos } from './arte.js';
 import { azar } from '../nucleo/util.js';
 const hexa = h => [(h >> 16 & 255) / 255, (h >> 8 & 255) / 255, (h & 255) / 255];

@@ -1,4 +1,4 @@
-# Fórmula X · entrega a la IA central (29‑dic‑2026)
+# Punto de Fuga · entrega a la IA central (29‑dic‑2026)
 Todo lo que hizo esta sección de apoyo, con su estado real, para que la IA central lo verifique y añada lo que falte. El autor pidió parar aquí: no quedó nada empezado a medias.
 
 - **Repositorio:** `juanfeliperico369-stack/Formulax`
@@ -37,7 +37,7 @@ npm install
 npm run revisar                                                  # segundos: compila, idiomas, niveles, códigos, ligas, repetición
 node herramientas/construir.mjs dist/escritorio --edicion descarga   # el juego en un solo HTML
 node herramientas/simular.mjs 1 25                               # largo si se corren los 100: por tandas
-npm run docs                                                     # guion, datos y dist/Formulax-TODO.html
+npm run docs                                                     # guion, datos y dist/PuntoDeFuga-TODO.html
 herramientas/apk.sh                                              # APK con firma de prueba; pide el SDK de Android
 ```
 En la partida:

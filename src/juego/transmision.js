@@ -1,4 +1,4 @@
-/* Fórmula X · juego/transmision.js — la carrera del muro, vista como por televisión: la misma cuenta de `Muro`, puesta en la pista
+/* Punto de Fuga · juego/transmision.js — la carrera del muro, vista como por televisión: la misma cuenta de `Muro`, puesta en la pista
    de verdad con sus doce carros. Aquí no se decide nada: solo se mira. Cuatro cámaras y los nombres flotando sobre quien importa. */
 import { T, U, Forma, MAT, soltar } from '../mundo/arte.js';
 import { trazar, levantar, punto } from '../mundo/pista.js';

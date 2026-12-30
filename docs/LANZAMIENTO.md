@@ -1,9 +1,9 @@
-# Fórmula X · el lanzamiento
+# Punto de Fuga · el lanzamiento
 Por escalones. Cada uno se abre solo cuando el anterior se cumple.
 
 | Escalón | Qué | Pasa al siguiente cuando… | Estado |
 |---|---|---|---|
-| 0 · Nombre | Decidir si se llama Fórmula X o Punto de Fuga | El autor decide | Del autor |
+| 0 · Nombre | Punto de Fuga (30‑dic‑2026). Falta buscarlo en los registros de marcas y elegir el paquete de Android | Un abogado lo revisa | Del autor |
 | 1 · Mesa | 10 conocidos lo juegan en sus celulares | Nadie se queda trabado en los 10 primeros niveles | No completado |
 | 2 · Web | Página y descargas públicas | 100 personas; 4 de cada 10 llegan al nivel 5 | Listo para salir: falta unir a `main` |
 | 3 · Android | Google Play, prueba cerrada y luego abierta | Menos de 1 % de cierres | No completado: falta la cuenta |

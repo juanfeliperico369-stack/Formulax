@@ -1,4 +1,4 @@
-/* Fórmula X · taller/piezas.mjs <carpeta> — saca del juego los carros y edificios para armar las escenas de la novela con ellos */
+/* Punto de Fuga · taller/piezas.mjs <carpeta> — saca del juego los carros y edificios para armar las escenas de la novela con ellos */
 import { writeFileSync } from 'node:fs';
 import { crearAuto } from '../src/mundo/autos.js';
 import { crearPersona } from '../src/mundo/gente.js';

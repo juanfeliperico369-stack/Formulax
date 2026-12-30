@@ -1,6 +1,6 @@
 {
-  "name": "formula-x",
-  "productName": "Fórmula X",
+  "name": "punto-de-fuga",
+  "productName": "Punto de Fuga",
   "private": true,
   "version": "1.0.0",
   "main": "main.cjs",

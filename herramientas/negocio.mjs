@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Fórmula X · herramientas/negocio.mjs — simulación del primer año con el modelo del autor. Es una hipótesis, no un pronóstico:
+/* Punto de Fuga · herramientas/negocio.mjs — simulación del primer año con el modelo del autor. Es una hipótesis, no un pronóstico:
    se cambian los supuestos de BASE y se vuelve a correr. Uso: node herramientas/negocio.mjs > docs/SIMULACION.md */
 const N = 20000; let s = 20261228;
 const r = () => { s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
@@ -25,7 +25,7 @@ export const BASE = {
 };
 const corrida = x => { const q = Object.fromEntries(Object.entries(BASE).map(([k, v]) => [k, v[0]])), d = cola(q.instalan) * x, anuncios = d * tri(q.niveles) * tri(q.llegan) * tri(q.ecpm) / 1000, compras = d * tri(q.compran) * tri(q.gasto) * (1 - q.tienda), pc = cola(q.deseos) * x * tri(q.semana) * tri(q.anio) * q.precio * q.neto * (1 - q.steam) * (1 + tri(q.otras)), dona = cola(q.web) * x * tri(q.donan) * tri(q.donacion), total = anuncios + compras + pc + dona; return { d, anuncios, compras, pc, dona, total, queda: total - q.fijos - tri(q.gastos) }; };
 const nu = n => Math.round(Math.abs(n)).toString().replace(/\B(?=(\d{3})+$)/g, '.'), us = n => (n < 0 ? '−' : '') + 'US$ ' + nu(n), pct = (l, k, p) => l.map(q => q[k]).sort((a, b) => a - b)[Math.floor(l.length * p)], es = v => Array.isArray(v) ? v.map(es).join(' · ') : String(v).replace('.', ',');
-console.log(`# Fórmula X · simulación de ganancias del primer año
+console.log(`# Punto de Fuga · simulación de ganancias del primer año
 
 > **Es una hipótesis, no un pronóstico.** Sale de \`node herramientas/negocio.mjs\`, con ${nu(N)} corridas por escenario. No cuenta tu tiempo, sueldos ni impuestos. La mayoría de los supuestos son míos: en cuanto haya datos reales de un mes, se cambian y se vuelve a correr.
 `);

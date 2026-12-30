@@ -1,4 +1,4 @@
-# Fórmula X · el negocio
+# Punto de Fuga · el negocio
 Los números están en `SIMULACION.md`; la tabla de abajo es el modelo que pidió el autor.
 
 | Versión | Precio | Anuncios | Qué trae |

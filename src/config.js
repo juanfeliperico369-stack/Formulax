@@ -1,5 +1,5 @@
-/* Fórmula X · config.js — lo que cambia sin tocar el juego. Aquí nunca va una llave ni una clave: solo nombres y direcciones públicas. */
-export const NOMBRE = 'FÓRMULA X';
+/* Punto de Fuga · config.js — lo que cambia sin tocar el juego. Aquí nunca va una llave ni una clave: solo nombres y direcciones públicas. */
+export const NOMBRE = 'PUNTO DE FUGA';
 export const CONFIG = {
   casa: 'OneZero · Infinite Tree',
   pagina: 'https://juanfeliperico369-stack.github.io/Formulax/',

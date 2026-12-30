@@ -1,4 +1,4 @@
-/* Fórmula X · nucleo/guardado.js — la partida es de quien juega: vive en su aparato y se puede sacar y traer como texto. */
+/* Punto de Fuga · nucleo/guardado.js — la partida es de quien juega: vive en su aparato y se puede sacar y traer como texto. */
 import { COSAS, COSA, CLASES, DE, PRIMERO } from '../juego/catalogo.js';
 import { leerDisenos, inscribir, PASOS } from '../juego/diseno.js';
 import { leerLiga, LIGAS } from '../juego/manager.js';

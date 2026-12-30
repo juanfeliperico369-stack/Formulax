@@ -1,9 +1,9 @@
-# Fórmula X · el puente entre universos
+# Punto de Fuga · el puente entre universos
 
 **La regla:** cada historia se entiende sola. Quien no conozca las otras no nota que le falta nada; quien las conozca reconoce algo. Ninguna trama depende de otra, y nada de esto obliga a cambiar los otros juegos.
 
 ## El puente: la deuda
-En varias historias de la casa alguien compra lo que otro debe y termina siendo su dueño. En Fórmula X eso es el **Concesionario**. En un libro de cuentas de Nueva York (nivel 26) aparece que negocia deudas con una firma de Medellín, **Nonplus**, la de Turno Cero. No se explica más: son dos negocios del mismo mercado.
+En varias historias de la casa alguien compra lo que otro debe y termina siendo su dueño. En Punto de Fuga eso es el **Concesionario**. En un libro de cuentas de Nueva York (nivel 26) aparece que negocia deudas con una firma de Medellín, **Nonplus**, la de Turno Cero. No se explica más: son dos negocios del mismo mercado.
 
 | Lo que comparten | Lo que no comparten |
 |---|---|
@@ -25,7 +25,7 @@ Son dieciséis guiños, cuatro por ciudad: San Juan, Nueva York, Medellín y Bar
 
 ## Para no romperlo
 1. Un guiño cabe en una frase y funciona como detalle raro para quien no sabe.
-2. Nada de Fórmula X revela el final de otra historia.
+2. Nada de Punto de Fuga revela el final de otra historia.
 3. Un personaje principal de otro mundo no habla ni ayuda aquí.
 4. Ningún guiño usa marcas reales ni logos de entidades. «El Metro» y EnCicla se insinúan, no se nombran.
 5. Si el autor cambia algo en otro proyecto, aquí se borra la frase y la historia sigue igual.

@@ -1,4 +1,4 @@
-/* Fórmula X · juego/p-equipo.js — las pantallas del modo mánager: las catorce ligas, el taller del equipo, el muro y las cuentas. */
+/* Punto de Fuga · juego/p-equipo.js — las pantallas del modo mánager: las catorce ligas, el taller del equipo, el muro y las cuentas. */
 import { P, guardar, tieneAuto, abierto } from '../nucleo/guardado.js';
 import { deClase, PRIMERO } from './catalogo.js';
 import { LIGAS, FECHAS, EQUIPOS, PISTAS, DEV, empezar, patrocinios, firmar, mercado, fichar, precioFicha, trabajar, costo, autoDe, nivelAuto, ASUNTOS, SEDE, PIDE, pendientes, resolver, construir, costoSede, probar, regular, quien, equipoDe, fechaDe, retoDe, tablaE, tablaP } from './manager.js';

@@ -1,4 +1,4 @@
-/* Fórmula X · English. */
+/* Punto de Fuga · English. */
 export default {
 nombre: 'English',
 g: { E: 'Elías', D: 'Dariel', M: 'Meca', L: 'Doña Luz', O: 'Octavia', B: 'Bruno', V: 'Vera', T: 'Tomás', R: 'Don Rafa', K: 'Kiko' },

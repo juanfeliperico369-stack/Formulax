@@ -1,4 +1,4 @@
-/* Fórmula X · nucleo/entrada.js — teclado, pantalla táctil, inclinación y control. Todo termina en el mismo mando:
+/* Punto de Fuga · nucleo/entrada.js — teclado, pantalla táctil, inclinación y control. Todo termina en el mismo mando:
    { dir (+1 izquierda), gas, freno, mano, poder, accion, palanca } */
 import { P } from './guardado.js';
 import { el, lim } from './util.js';

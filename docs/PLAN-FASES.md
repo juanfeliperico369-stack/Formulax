@@ -1,4 +1,4 @@
-# Fórmula X · las diez fases
+# Punto de Fuga · las diez fases
 El plan cambia con lo que se aprende. No es una línea recta: cada fase puede volver sobre la anterior.
 Estados: **Completado · En proceso · No completado · Del autor**.
 

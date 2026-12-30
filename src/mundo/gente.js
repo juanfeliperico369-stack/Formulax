@@ -1,4 +1,4 @@
-/* Fórmula X · mundo/gente.js — las personas en 3D. El cuerpo se tornea con secciones redondas; la cara de cada personaje
+/* Punto de Fuga · mundo/gente.js — las personas en 3D. El cuerpo se tornea con secciones redondas; la cara de cada personaje
    viene de su busto esculpido (taller/bustos.py), y la gente de la calle se arma aquí con rasgos propios. */
 import { T, Forma, MAT } from './arte.js';
 import { lim } from '../nucleo/util.js';

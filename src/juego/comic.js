@@ -1,4 +1,4 @@
-/* Fórmula X · juego/comic.js — la novela gráfica: caras en tres cuartos con manchas de tinta, escenarios y páginas de viñetas.
+/* Punto de Fuga · juego/comic.js — la novela gráfica: caras en tres cuartos con manchas de tinta, escenarios y páginas de viñetas.
    Todo es SVG hecho aquí: pesa poco y se ve nítido en cualquier pantalla. */
 import { el } from '../nucleo/util.js';
 import { P } from '../nucleo/guardado.js';

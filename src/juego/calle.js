@@ -1,4 +1,4 @@
-/* Fórmula X · juego/calle.js — lo que pasa en la ciudad: entregar, huir, alcanzar y andar libre, a pie o en lo que se consiga.
+/* Punto de Fuga · juego/calle.js — lo que pasa en la ciudad: entregar, huir, alcanzar y andar libre, a pie o en lo que se consiga.
    Nadie sale herido: la gente salta, los carros se abollan y siguen. */
 import { T, Forma, MAT, U, instancias, soltar } from '../mundo/arte.js';
 import { Ciudad } from '../mundo/ciudad.js';

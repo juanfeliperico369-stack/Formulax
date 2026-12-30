@@ -1,4 +1,4 @@
-"""Fórmula X · taller/bustos.py <salida.js> [ids] — del mismo busto del retrato saca la versión 3D liviana que va en el juego.
+"""Punto de Fuga · taller/bustos.py <salida.js> [ids] — del mismo busto del retrato saca la versión 3D liviana que va en el juego.
 El pelo se vuelve volumen a partir de sus hebras; todo queda en una malla con color por punto: Int16 × 1/1000 + RGB, en base64."""
 import sys, os, json, base64, bpy, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import retratar as R; from elenco import ELENCO; from scipy import ndimage as nd; from scipy.spatial import cKDTree; from skimage import measure
@@ -57,4 +57,4 @@ def busto(id):
         if not ro: cab += len(t)
     V = np.concatenate(V); C = np.concatenate(C); T = np.concatenate(T); b = (V * 1000).clip(-32767, 32767).astype('<i2').tobytes() + (srgb(C) * 255).astype('u1').tobytes(); b += b'\0' * (len(b) % 2) + T.astype('<u2').tobytes(); return [len(V), len(T), cab, base64.b64encode(b).decode()]
 if __name__ == '__main__':
-    O = {i: busto(i) for i in (sys.argv[2] if len(sys.argv) > 2 else 'EDMLOBVTRK')}; open(sys.argv[1], 'w').write('/* Fórmula X · hecho por taller/bustos.py: [puntos, triángulos, triángulos sin la ropa, datos] */\nexport const BUSTOS = ' + json.dumps(O).replace('"', "'") + ';\n'); print({k: (v[0], v[1], v[2], len(v[3]) // 1024) for k, v in O.items()})
+    O = {i: busto(i) for i in (sys.argv[2] if len(sys.argv) > 2 else 'EDMLOBVTRK')}; open(sys.argv[1], 'w').write('/* Punto de Fuga · hecho por taller/bustos.py: [puntos, triángulos, triángulos sin la ropa, datos] */\nexport const BUSTOS = ' + json.dumps(O).replace('"', "'") + ';\n'); print({k: (v[0], v[1], v[2], len(v[3]) // 1024) for k, v in O.items()})

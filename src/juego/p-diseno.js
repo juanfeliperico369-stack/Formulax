@@ -1,4 +1,4 @@
-/* Fórmula X · juego/p-diseno.js — la mesa donde se crea un vehículo para cada liga: forma, ingeniería, pintura y código. */
+/* Punto de Fuga · juego/p-diseno.js — la mesa donde se crea un vehículo para cada liga: forma, ingeniería, pintura y código. */
 import { P, guardar, tieneCosa } from '../nucleo/guardado.js';
 import { CLASES, COSAS, DE } from './catalogo.js';
 import { FORMAS, EJES, PASOS, POR_LIGA, TOPE, medidasDe, cupo, precioCupo, gastado, carroDe, inscribir, libreId, limpiaNombre, codigo, deCodigo, ajusta } from './diseno.js';

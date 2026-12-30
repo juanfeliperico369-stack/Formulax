@@ -1,4 +1,4 @@
-# Fórmula X · la biblia
+# Punto de Fuga · la biblia
 Lo que es el juego y las reglas que no se rompen. Los datos exactos (niveles, vehículos, precios) salen del código en `DATOS.md`.
 
 ## En una frase

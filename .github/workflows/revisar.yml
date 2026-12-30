@@ -1,4 +1,4 @@
-name: Fórmula X · revisar
+name: Punto de Fuga · revisar
 on:
   push:
     branches-ignore: [main, gh-pages]

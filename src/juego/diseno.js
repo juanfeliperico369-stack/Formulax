@@ -1,4 +1,4 @@
-/* Fórmula X · juego/diseno.js — los carros que inventa quien juega. Un diseño es forma, ingeniería y pintura; de ahí sale un vehículo
+/* Punto de Fuga · juego/diseno.js — los carros que inventa quien juega. Un diseño es forma, ingeniería y pintura; de ahí sale un vehículo
    igual a los del catálogo. La ingeniería reparte un cupo de puntos entre lo peor y lo mejor de su liga, así ninguno rompe el juego. */
 import { DE, VEHICULOS, PRIMERO, CLASES, COSA } from './catalogo.js';
 import { lim, mez } from '../nucleo/util.js';

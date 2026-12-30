@@ -1,4 +1,4 @@
-/* Fórmula X · juego/promotor.js — organizar carreras: se escoge clase, pista, hora, premio, seguridad y boleto, y la gente decide si va.
+/* Punto de Fuga · juego/promotor.js — organizar carreras: se escoge clase, pista, hora, premio, seguridad y boleto, y la gente decide si va.
    Solo números, como el mánager. Un evento cabe en un código corto que otra persona puede correr igual. */
 import { LIGAS, PISTAS, LUGAR, NOMBRES, EQUIPOS } from './manager.js';
 import { vestir, SITIO, SECAS } from './niveles.js';

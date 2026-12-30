@@ -1,4 +1,4 @@
-/* Fórmula X · juego/tablero.js — lo que se lee mientras se maneja. La cuenta de la X está siempre a la vista: es la misma que
+/* Punto de Fuga · juego/tablero.js — lo que se lee mientras se maneja. La cuenta de la X está siempre a la vista: es la misma que
    hace el juego. Solo se toca el DOM cuando algo cambia. */
 import { P } from '../nucleo/guardado.js';
 import { COSA } from './catalogo.js';

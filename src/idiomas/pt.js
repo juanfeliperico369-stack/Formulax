@@ -1,4 +1,4 @@
-/* Fórmula X · português do Brasil. */
+/* Punto de Fuga · português do Brasil. */
 export default {
 nombre: 'Português',
 g: { E: 'Elías', D: 'Dariel', M: 'Meca', L: 'Dona Luz', O: 'Octavia', B: 'Bruno', V: 'Vera', T: 'Tomás', R: 'Seu Rafa', K: 'Kiko' },

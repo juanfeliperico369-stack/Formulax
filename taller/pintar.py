@@ -1,4 +1,4 @@
-"""Fórmula X · taller/pintar.py — del retrato a sus versiones: python pintar.py <carpeta de retratos> <salida.js>
+"""Punto de Fuga · taller/pintar.py — del retrato a sus versiones: python pintar.py <carpeta de retratos> <salida.js>
 1. ilustración: pincelada (Kuwahara) y filo de tinta · 2. vectorial: manchas de color trazadas en SVG · el píxel lo saca el juego de la ilustración."""
 import sys, os, io, base64, json, numpy as np
 from PIL import Image
@@ -38,5 +38,5 @@ if __name__ == '__main__':
         k = f[:-4].replace('-', '.'); im = ilustra(f'{car}/{f}', 300); b = io.BytesIO(); im.save(b, 'WEBP', quality=62, method=6, alpha_quality=60); R[k] = base64.b64encode(b.getvalue()).decode()
         if f.endswith('-calma.png'): V[f[0]] = vector(im)
         if len(sys.argv) > 3: im.save(f'{sys.argv[3]}/{f}')
-    open(sal, 'w').write('/* Fórmula X · hecho por taller/pintar.py: no se edita a mano. Retratos propios, esculpidos y pintados en este repositorio. */\nexport const CARAS = ' + json.dumps(R).replace('"', "'") + ';\nexport const TRAZOS = ' + json.dumps(V, ensure_ascii=False).replace("'", '’') + ';\n')
+    open(sal, 'w').write('/* Punto de Fuga · hecho por taller/pintar.py: no se edita a mano. Retratos propios, esculpidos y pintados en este repositorio. */\nexport const CARAS = ' + json.dumps(R).replace('"', "'") + ';\nexport const TRAZOS = ' + json.dumps(V, ensure_ascii=False).replace("'", '’') + ';\n')
     print(len(R), 'retratos', sum(map(len, R.values())) // 1024, 'KB ·', len(V), 'vectores', sum(map(len, V.values())) // 1024, 'KB')

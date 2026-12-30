@@ -1,4 +1,4 @@
-/* Fórmula X · juego/repeticion.js — la mejor parte de la carrera, para verla y mandarla en video. No se guarda ninguna imagen: se
+/* Punto de Fuga · juego/repeticion.js — la mejor parte de la carrera, para verla y mandarla en video. No se guarda ninguna imagen: se
    guardan los mandos, y como la simulación siempre da lo mismo, se vuelve a correr hasta ese momento. */
 import { P } from '../nucleo/guardado.js';
 import { soltar } from '../mundo/arte.js';

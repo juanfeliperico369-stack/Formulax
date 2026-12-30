@@ -1,4 +1,4 @@
-/* Fórmula X · idiomas/indice.js — un archivo por lengua, todos con el mismo orden. Lo que falte cae en español. */
+/* Punto de Fuga · idiomas/indice.js — un archivo por lengua, todos con el mismo orden. Lo que falte cae en español. */
 import es from './es.js'; import en from './en.js'; import pt from './pt.js'; import fr from './fr.js'; import it from './it.js'; import ru from './ru.js'; import ja from './ja.js'; import zh from './zh.js'; import hi from './hi.js';
 export const LENGUAS = { es, en, pt, fr, it, ru, ja, zh, hi };
 export let I = es;

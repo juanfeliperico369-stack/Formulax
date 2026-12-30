@@ -1,4 +1,4 @@
-"""Fórmula X · taller/escenas.py <piezas> <salida> <ancho> <muestras> [escenas…] — los lugares de la novela, armados con los carros y edificios del juego.
+"""Punto de Fuga · taller/escenas.py <piezas> <salida> <ancho> <muestras> [escenas…] — los lugares de la novela, armados con los carros y edificios del juego.
 Blender (bpy) pone la luz y la cámara; cada mueble está hecho aquí con cajas, cilindros y curvas."""
 import sys, os, json, math, bpy, numpy as np
 from mathutils import Vector

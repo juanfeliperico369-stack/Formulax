@@ -1,4 +1,4 @@
-/* Fórmula X · español de Colombia y Puerto Rico: la lengua madre. Las demás siguen este mismo orden. */
+/* Punto de Fuga · español de Colombia y Puerto Rico: la lengua madre. Las demás siguen este mismo orden. */
 export default {
 nombre: 'Español',
 g: { E: 'Elías', D: 'Dariel', M: 'Meca', L: 'Doña Luz', O: 'Octavia', B: 'Bruno', V: 'Vera', T: 'Tomás', R: 'Don Rafa', K: 'Kiko' },

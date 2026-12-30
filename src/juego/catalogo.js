@@ -1,4 +1,4 @@
-/* Fórmula X · juego/catalogo.js — vehículos y cosméticos. Todo se consigue jugando: con chavos, con el nivel de la historia o con
+/* Punto de Fuga · juego/catalogo.js — vehículos y cosméticos. Todo se consigue jugando: con chavos, con el nivel de la historia o con
    una marca. Quien compra se salta la espera, nada más. Los nombres propios no se traducen. */
 /* vmax m/s · ace · fre · agarre · giro · der (qué tanto se deja llevar de lado) */
 const V = (id, clase, forma, color, vmax, ace, fre, agarre, giro, der, precio, o = {}) => ({ id, clase, forma, color, vmax, ace, fre, agarre, giro, der, precio, ...o });

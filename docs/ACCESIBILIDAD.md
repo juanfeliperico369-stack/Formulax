@@ -1,4 +1,4 @@
-# Fórmula X · accesibilidad
+# Punto de Fuga · accesibilidad
 | Para quién | Qué hay | Estado |
 |---|---|---|
 | Una sola mano o poca movilidad | Un solo dedo: el carro gira solo y tú frenas. Los cien niveles se pasan así | Completado, probado con simulación |

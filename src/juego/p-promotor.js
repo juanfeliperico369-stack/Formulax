@@ -1,4 +1,4 @@
-/* Fórmula X · juego/p-promotor.js — las pantallas del promotor: la agenda, la mesa donde se arma el evento y las cuentas de la noche. */
+/* Punto de Fuga · juego/p-promotor.js — las pantallas del promotor: la agenda, la mesa donde se arma el evento y las cuentas de la noche. */
 import { P, guardar } from '../nucleo/guardado.js';
 import { PISTAS } from './manager.js';
 import { OPC, NIVELES, AFORO, plan0, costos, pronostico, retoEvento, celebrar, anotar, alcanza, total, codigo, leerCodigo } from './promotor.js';

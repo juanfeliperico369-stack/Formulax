@@ -1,4 +1,4 @@
-/* Fórmula X · juego/carrera.js — lo que se corre en pista. El centro es la X: la marca de tiza que dice dónde frenar se calcula
+/* Punto de Fuga · juego/carrera.js — lo que se corre en pista. El centro es la X: la marca de tiza que dice dónde frenar se calcula
    en cada instante con la velocidad que se lleva, el radio de la curva que viene y los frenos del carro. Si se va más rápido, se
    acerca. Frenar encima de ella la despeja: da agarre en la curva, empuje a la salida y tiza para la Pizarra. */
 import { T, Forma, MAT } from '../mundo/arte.js';

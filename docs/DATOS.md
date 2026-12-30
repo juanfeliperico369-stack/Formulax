@@ -1,4 +1,4 @@
-# Fórmula X · los datos del juego
+# Punto de Fuga · los datos del juego
 
 > Salen del código con `npm run docs`.
 

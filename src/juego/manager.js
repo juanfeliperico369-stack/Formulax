@@ -1,4 +1,4 @@
-/* Fórmula X · juego/manager.js — llevar un equipo. Solo números: aquí no hay pantallas ni 3D, y con la misma semilla sale lo mismo.
+/* Punto de Fuga · juego/manager.js — llevar un equipo. Solo números: aquí no hay pantallas ni 3D, y con la misma semilla sale lo mismo.
    Diez ligas, ocho fechas, seis equipos de dos pilotos. Entre fechas se trabaja; en la fecha se corre o se dirige desde el muro.
    La X también está aquí: es la vuelta justa para parar. Quien para sobre la X pierde menos tiempo. */
 import { DE, PRIMERO, ficha } from "./catalogo.js";

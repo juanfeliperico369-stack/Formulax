@@ -1,4 +1,4 @@
-# Fórmula X · llaves, claves y secretos
+# Punto de Fuga · llaves, claves y secretos
 **Aquí solo están los nombres y los lugares. Nunca escribas un valor en este archivo ni en ningún otro del repositorio.**
 
 ## Dónde va cada cosa

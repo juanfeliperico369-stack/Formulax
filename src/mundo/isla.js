@@ -1,4 +1,4 @@
-/* Fórmula X · mundo/isla.js — la isla alrededor de San Juan, inspirada en la geografía de Puerto Rico y muy simplificada: costa
+/* Punto de Fuga · mundo/isla.js — la isla alrededor de San Juan, inspirada en la geografía de Puerto Rico y muy simplificada: costa
    norte verde, cordillera con lago, sur seco y un salar al suroeste donde se arma el festival. Una carretera le da la vuelta y
    vuelve a la ciudad por otra puerta. +z es el norte y +x el oeste. El relieve es una malla de veinte metros: la misma que se
    dibuja es la que se pisa. */

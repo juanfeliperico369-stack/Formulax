@@ -1,4 +1,4 @@
-"""Fórmula X · taller/esculturas.py <carpeta> [ids] — la versión 3D de cerca: la misma escultura del retrato con el detalle horneado.
+"""Punto de Fuga · taller/esculturas.py <carpeta> [ids] — la versión 3D de cerca: la misma escultura del retrato con el detalle horneado.
 Sale por persona: malla liviana con UV, una hoja de color (con la sombra de los rincones), una de relieve y las guías del pelo.
 Para juntarlas en src/mundo/esculturas.js: python esculturas.py --une <carpeta> <salida.js>"""
 import sys, os, json, base64, io, zlib, glob, numpy as np
@@ -9,7 +9,7 @@ def une(car, sal):
         q = json.load(open(f)); i = q.pop('id'); b = f[:-5]
         for k, t, c in (('col', (768, 768), 72), ('rel', RELIEVE, 70)): im = Image.open(f'{b}-{k}.png').convert('RGB').resize(t, Image.LANCZOS); m = io.BytesIO(); im.save(m, 'WEBP', quality=c, method=6); q[k] = base64.b64encode(m.getvalue()).decode()
         O[i] = q
-    open(sal, 'w').write('/* Fórmula X · hecho por taller/esculturas.py: no se edita a mano. Malla, color, relieve y pelo de cada persona del elenco. */\nexport const ESCULTURAS = ' + json.dumps(O, separators=(',', ':')) + ';\n'); print({k: {a: len(v) // 1024 for a, v in q.items() if isinstance(v, str)} for k, q in O.items()}, os.path.getsize(sal) // 1024, 'KB')
+    open(sal, 'w').write('/* Punto de Fuga · hecho por taller/esculturas.py: no se edita a mano. Malla, color, relieve y pelo de cada persona del elenco. */\nexport const ESCULTURAS = ' + json.dumps(O, separators=(',', ':')) + ';\n'); print({k: {a: len(v) // 1024 for a, v in q.items() if isinstance(v, str)} for k, q in O.items()}, os.path.getsize(sal) // 1024, 'KB')
 if len(sys.argv) > 1 and sys.argv[1] == '--une': une(*sys.argv[2:4]); sys.exit()
 import bpy, bmesh; from mathutils import Vector; from mathutils.bvhtree import BVHTree; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import retratar as R; from elenco import ELENCO; from scipy.spatial import cKDTree; from scipy.ndimage import distance_transform_edt; from scipy.sparse import coo_matrix; from scipy.sparse.csgraph import connected_components; from fast_simplification import simplify
 def activa(o, *mas):

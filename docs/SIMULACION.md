@@ -1,4 +1,4 @@
-# Fórmula X · simulación de ganancias del primer año
+# Punto de Fuga · simulación de ganancias del primer año
 
 > **Es una hipótesis, no un pronóstico.** Sale de `node herramientas/negocio.mjs`, con 20.000 corridas por escenario. No cuenta tu tiempo, sueldos ni impuestos. La mayoría de los supuestos son míos: en cuanto haya datos reales de un mes, se cambian y se vuelve a correr.
 

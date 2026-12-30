@@ -1,4 +1,4 @@
-/* Fórmula X · sonido.js — todo el sonido se hace en el aparato: motores, golpes y siete temas que se componen solos con semilla.
+/* Punto de Fuga · sonido.js — todo el sonido se hace en el aparato: motores, golpes y siete temas que se componen solos con semilla.
    Sale del sintetizador de Turno Cero (del mismo autor), con música nueva y las guías de oído para jugar sin mirar. */
 export const EMISORAS = ['plena', 'montuno', 'noche', 'pizarra', 'autopista', 'maquina', 'duelo', 'salina'];
 const NOTA = n => 440 * 2 ** ((n - 69) / 12);

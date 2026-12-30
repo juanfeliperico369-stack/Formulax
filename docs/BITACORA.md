@@ -1,4 +1,4 @@
-# Fórmula X · bitácora
+# Punto de Fuga · bitácora
 | Fecha | Qué |
 |---|---|
 | 28‑dic‑2026 | **1.0.0.** El juego desde cero: 100 niveles, cuatro ciudades, vuelo, sin fin, cómic, nueve idiomas |
@@ -21,3 +21,4 @@
 | 30‑dic‑2026 | 98 vehículos nuevos (136 en total) de 25 fábricas inventadas, cuatro ligas más y arrancones de tres rondas en el festival. Comprobado: las 32 fechas de las ligas nuevas se terminan |
 | 30‑dic‑2026 | Citas del mundo: trece eventos lejanos, uno por especialidad. Rivales medidos con el manejo de un dedo |
 | 30‑dic‑2026 | Más liviano: los árboles se dibujan completos cerca y sencillos lejos. En calidad alta la escena más cargada baja de 1,85 a 0,65 millones de triángulos por cuadro. El derrape ya no suma culebreando en las rectas, y con un dedo suma más |
+| 30‑dic‑2026 | El juego pasa de Fórmula X a Punto de Fuga por decisión del autor. Las partidas guardadas siguen sirviendo |

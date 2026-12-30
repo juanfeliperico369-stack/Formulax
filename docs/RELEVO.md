@@ -1,11 +1,11 @@
-# Fórmula X · relevo
+# Punto de Fuga · relevo
 > La entrega de la IA de apoyo (29‑dic) quedó recibida e integrada: `ENTREGA-IA-CENTRAL.md` es historia. Manda este archivo.
 
 ## Prompt maestro
 Cópialo completo en la IA que siga.
 
 ---
-Continúas **Fórmula X**, un juego de carreras con historia. Repositorio `juanfeliperico369-stack/Formulax`. El autor es One Zero · Infinite Tree. Háblale en español de Colombia, corto.
+Continúas **Punto de Fuga** (antes Fórmula X; por dentro siguen con ese nombre el repositorio, la skill, la clave `formulax.v1` y el paquete de Android), un juego de carreras con historia. Repositorio `juanfeliperico369-stack/Formulax`. El autor es One Zero · Infinite Tree. Háblale en español de Colombia, corto.
 
 **Lee, en orden:** `CLAUDE.md` → este archivo → `docs/PLAN-VIVO.md` → `docs/BIBLIA.md` → la skill `formula-x-desarrollo`. Lo demás, solo cuando haga falta.
 

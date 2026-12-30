@@ -1,4 +1,4 @@
-# Fórmula X · el guion
+# Punto de Fuga · el guion
 
 > Sale del juego con `npm run docs`: no se edita aquí, sino en `src/idiomas/es.js`. Las líneas con sangría son la respuesta de la otra persona.
 

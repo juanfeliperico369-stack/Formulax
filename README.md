@@ -1,4 +1,4 @@
-# Fórmula X
+# Punto de Fuga
 Un profesor de matemáticas que dejó de correr. El alumno que robó un carro. Cien niveles alrededor del mundo y una sola pregunta: **¿dónde frenas tú?**
 
 - **Un solo mundo:** cuatro ciudades abiertas donde está todo. Se maneja o se camina hasta el próximo capítulo de una historia adulta de cien, hasta la escudería propia, el autódromo para montar carreras, el garaje o un encargo.

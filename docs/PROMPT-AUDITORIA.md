@@ -1,4 +1,4 @@
-# Fórmula X · prompt maestro de auditoría
+# Punto de Fuga · prompt maestro de auditoría
 Cópialo completo en la IA que vaya a auditar.
 
 ---

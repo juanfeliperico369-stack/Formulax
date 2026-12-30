@@ -1,4 +1,4 @@
-/* Fórmula X · juego/arrancada.js — los arrancones del festival: 400 metros derechos sobre la sal, de a dos. No se dirige: se
+/* Punto de Fuga · juego/arrancada.js — los arrancones del festival: 400 metros derechos sobre la sal, de a dos. No se dirige: se
    sale con la luz verde y se cambia de marcha con el mismo botón cuando el motor canta. Tres rondas; quien pierde se va. */
 import { T, Forma, MAT } from '../mundo/arte.js';
 import { crearAuto, animarAuto } from '../mundo/autos.js';

@@ -1,4 +1,4 @@
-/* Fórmula X · juego/rutas.js — las carreras del mapa abierto: por carretera, sobre la sal, por mar, en el lago y en el aire. Se
+/* Punto de Fuga · juego/rutas.js — las carreras del mapa abierto: por carretera, sobre la sal, por mar, en el lago y en el aire. Se
    corren sin pantalla de carga, en el mismo mundo: puertas en orden, cuatro rivales y al final se sigue andando. */
 import { T, Forma, MAT } from '../mundo/arte.js';
 import { crearAuto, animarAuto } from '../mundo/autos.js';

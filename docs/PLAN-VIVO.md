@@ -1,6 +1,7 @@
-# Fórmula X · cada pedido y su estado
+# Punto de Fuga · cada pedido y su estado
 | Pedido del autor | Cómo quedó | Estado |
 |---|---|---|
+| El juego se llama Punto de Fuga (30‑dic) | Nombre, logo, archivos, textos y documentos | Completado; falta la revisión de marca |
 | Nada de modos separados: todo junto en la historia libre (30‑dic) | Una sola entrada. La historia, la escudería, los eventos, el garaje, los encargos y los viajes son sitios de la misma ciudad, con ruta, mapa y alguien esperando en la esquina | Completado; faltan sus comentarios |
 | ¿Están todas las ligas del automovilismo, con otro nombre, y sus pistas? (30‑dic) | Primera tanda: karts, rally, turismos y resistencia, con doce carros y catorce pistas propias. Ya son catorce ligas y 28 pistas | Completado; faltan sus comentarios |
 | Segunda tanda: fórmulas de ascenso, fórmula eléctrica, camiones, desierto y arrancones | Cuatro ligas más y los arrancones del festival | Completado; faltan sus comentarios |
@@ -45,6 +46,6 @@
 | Página oficial | En nueve idiomas | Completado; sin publicar |
 | Todos los documentos | Esta carpeta | Completado |
 | Prompt de relevo y de auditoría | `RELEVO.md`, `PROMPT-AUDITORIA.md` | Completado |
-| Todo en un solo HTML | `dist/Formulax-TODO.html` | Completado |
+| Todo en un solo HTML | `dist/PuntoDeFuga-TODO.html` | Completado |
 | Compartir la skill | En los repositorios con carpeta de skills | Completado |
 | Pasar a un repositorio privado | Guía en `ARCHIVO-PRIVADO.md` | Del autor: decidir cuándo |

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Fórmula X · herramientas/revisar.mjs — la revisión de dos segundos: sintaxis, conexiones entre archivos, los nueve idiomas con
+/* Punto de Fuga · herramientas/revisar.mjs — la revisión de dos segundos: sintaxis, conexiones entre archivos, los nueve idiomas con
    la misma forma, los cien niveles bien armados y ninguna llave ni marca donde no va. */
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';

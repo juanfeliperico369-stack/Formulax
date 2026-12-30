@@ -1,4 +1,4 @@
-/* Fórmula X · juego/niveles.js — los cien niveles: diez temporadas de diez. Los textos van en idiomas/ en el mismo orden.
+/* Punto de Fuga · juego/niveles.js — los cien niveles: diez temporadas de diez. Los textos van en idiomas/ en el mismo orden.
    tipo: carrera · duelo · reloj · derrape · elimina · leccion (en pista) — entrega · fuga · caza (en ciudad) — vuelo (en el aire)
    q: quién maneja (e Elías, d Dariel) · m: trazado o ciudad · a: ambiente · c: clase de vehículo */
 import { azar, lim } from '../nucleo/util.js';

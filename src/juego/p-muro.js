@@ -1,4 +1,4 @@
-/* Fórmula X · juego/p-muro.js — el muro de boxes: se mira la carrera en 3D y se manda por radio. Primero la estrategia y la
+/* Punto de Fuga · juego/p-muro.js — el muro de boxes: se mira la carrera en 3D y se manda por radio. Primero la estrategia y la
    clasificación; después la torre, dos pilotos y sus órdenes. */
 import { P, guardar } from '../nucleo/guardado.js';
 import { PISTAS, FECHAS, EQUIPOS, VUELTAS, X_GOMA, Muro, quien, equipoDe, cerrar } from './manager.js';

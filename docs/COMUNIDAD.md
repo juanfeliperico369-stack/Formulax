@@ -1,4 +1,4 @@
-# Fórmula X · la comunidad, desde cero
+# Punto de Fuga · la comunidad, desde cero
 **La idea que se repite:** «¿Dónde frenas tú?» Es una pregunta que cualquiera entiende, sirve de reto y es el corazón del juego.
 
 ## Dónde

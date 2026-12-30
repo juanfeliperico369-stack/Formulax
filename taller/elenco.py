@@ -1,4 +1,4 @@
-"""Fórmula X · taller/elenco.py — quién es cada quien, en medidas. Personas inventadas: ninguna copia a alguien real."""
+"""Punto de Fuga · taller/elenco.py — quién es cada quien, en medidas. Personas inventadas: ninguna copia a alguien real."""
 ELENCO = {
  # Elías: 45 años, profesor. Cansancio y precisión.
  'E': dict(ancho=.97, menton=1.05, mentony=.15, quijada=1.0, hueco=.45, nariz=1.12, puente=.7, alas=1.0, labio=.72, parpado=.55, arco=.5, edad=.55, bolsa=.7, nuez=1, ropa='camisa', color='#33475a',

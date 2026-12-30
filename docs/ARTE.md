@@ -1,4 +1,4 @@
-# Fórmula X · arte
+# Punto de Fuga · arte
 ## La idea
 **Una película de carreras contada de noche.** Color contenido, luz con motivo y caras con años encima. La X roja es lo único que grita.
 

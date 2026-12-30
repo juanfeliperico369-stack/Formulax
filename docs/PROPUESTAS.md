@@ -1,4 +1,4 @@
-# Fórmula X · propuestas
+# Punto de Fuga · propuestas
 **Mías, por aprobar.** Ordenadas por lo que más ayudaría.
 
 | Propuesta | Para qué | Esfuerzo |

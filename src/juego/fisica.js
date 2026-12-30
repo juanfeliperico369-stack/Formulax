@@ -1,4 +1,4 @@
-/* Fórmula X · juego/fisica.js — cómo se maneja. Paso fijo de 60 Hz: el juego va igual de rápido en cualquier pantalla.
+/* Punto de Fuga · juego/fisica.js — cómo se maneja. Paso fijo de 60 Hz: el juego va igual de rápido en cualquier pantalla.
    La regla que sostiene todo es la de la clase del Profe: en una curva de radio r, con agarre a, la velocidad máxima es v = √(a·r);
    y para bajar de v a u frenando a b metros por segundo cada segundo hacen falta (v² − u²) / 2b metros. */
 import { lim, mez, dif, amort } from '../nucleo/util.js';

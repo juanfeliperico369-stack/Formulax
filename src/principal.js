@@ -1,4 +1,4 @@
-/* Fórmula X · principal.js — el director: abre pantallas, corre la partida a paso fijo de 60 Hz, reparte sonidos y premios. */
+/* Punto de Fuga · principal.js — el director: abre pantallas, corre la partida a paso fijo de 60 Hz, reparte sonidos y premios. */
 import { cobrarCita } from './juego/citas.js';
 import { Vista, soltar, MAT, U, T, ESTILOS, AMBIENTES } from './mundo/arte.js';
 import { crearAuto, animarAuto, busto } from './mundo/autos.js';
@@ -97,7 +97,7 @@ function cuadro(t) {
 }
 
 son = crearSonido();
-try { vista = new Vista(lienzo); } catch (e) { console.error(e); capa.append(el('main.pantalla.falla', {}, el('p', {}, 'Fórmula X'), el('p', {}, tr('falla')))); }
+try { vista = new Vista(lienzo); } catch (e) { console.error(e); capa.append(el('main.pantalla.falla', {}, el('p', {}, 'Punto de Fuga'), el('p', {}, tr('falla')))); }
 if (vista) {
   vista.baja = n => { P.aj.grafica = n; guardar(); }; /* lo que este aparato aguanta se recuerda */
   ent = new Entrada(mando, k => { if (k === 'pausa' || k === 'atras') { if (j) J.pausa(!parado); else pan.atras(); } else if (k === 'vista' && j) { const i = VISTAS.indexOf(P.aj.vista); P.aj.vista = VISTAS[(i + 1) % 4]; guardar(); tab?.di(tr('v_' + P.aj.vista), 'suave', 0.9); } else if (k === 'pito') son.pito(COSA[P.puesto.pito]?.dato || 1); });

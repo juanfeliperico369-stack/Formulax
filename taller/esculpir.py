@@ -1,4 +1,4 @@
-"""Fórmula X · taller/esculpir.py — esculpe una cabeza con matemáticas: volúmenes que se funden, surcos y pliegues.
+"""Punto de Fuga · taller/esculpir.py — esculpe una cabeza con matemáticas: volúmenes que se funden, surcos y pliegues.
 Nada viene de un modelo ajeno. Unidades: centímetros. x a la izquierda de la persona, y hacia adelante, z arriba. Los ojos están en z = 0."""
 import numpy as np
 from skimage import measure

@@ -1,9 +1,9 @@
-# Fórmula X · preguntas para el autor
+# Punto de Fuga · preguntas para el autor
 Mientras contestas, se siguió con lo decidido en la última columna.
 
 | # | Pregunta | Mientras tanto |
 |---|---|---|
-| 1 | ¿Se queda «Fórmula X» o pasa a «Punto de Fuga»? Hay otros juegos y marcas con ese nombre | Fórmula X, sin publicar en tiendas |
+| 1 | **Contestada (30‑dic):** se llama Punto de Fuga | Cambiado en todo el juego |
 | 2 | ¿Uno a `main` para que salgan la página y las descargas? | Todo en la rama |
 | 3 | ¿A qué dirección llegan las donaciones? | El botón está apagado |
 | 4 | ¿Qué red de anuncios? Recogerá datos, aunque el juego no | Anuncios propios |

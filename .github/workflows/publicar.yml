@@ -1,8 +1,8 @@
-name: Fórmula X · publicar la web, el APK y el escritorio
+name: Punto de Fuga · publicar la web, el APK y el escritorio
 # En main, con la revisión en verde:
 # - LA WEB va a la rama gh-pages (página oficial, y el juego en jugar/). Nunca se fuerza.
-# - LAS DESCARGAS van a una versión de GitHub: FormulaX.apk, FormulaX-Windows.zip, FormulaX-macOS.zip, FormulaX-Linux.zip y
-#   FormulaX.html. Una vez por versión: para sacar otra se sube el número en package.json.
+# - LAS DESCARGAS van a una versión de GitHub: PuntoDeFuga.apk, PuntoDeFuga-Windows.zip, PuntoDeFuga-macOS.zip, PuntoDeFuga-Linux.zip y
+#   PuntoDeFuga.html. Una vez por versión: para sacar otra se sube el número en package.json.
 # La firma del APK sale de los secretos FX_KS_B64, FX_KS_PASS y FX_KS_ALIAS. Sin ellos usa una firma de prueba guardada en la caché.
 # Desde otra rama es un ensayo: arma todo, lo deja como artefactos y no publica nada.
 on:
@@ -48,7 +48,7 @@ jobs:
           find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
           cp -a "$RUNNER_TEMP/web/." . && git add -A
           if git diff --cached --quiet; then echo "La web ya está al día."; exit 0; fi
-          git commit -qm "Publicar Fórmula X (${GITHUB_SHA::7})" && git push origin gh-pages
+          git commit -qm "Publicar Punto de Fuga (${GITHUB_SHA::7})" && git push origin gh-pages
   apk:
     needs: web
     if: needs.web.outputs.nueva == 'si'
@@ -75,7 +75,7 @@ jobs:
           export ANDROID_BT="$ANDROID_HOME/build-tools/35.0.0" ANDROID_JAR="$ANDROID_HOME/platforms/android-35/android.jar"
           if [[ -n "$FX_KS_B64" ]]; then echo "$FX_KS_B64" | base64 -d > "$RUNNER_TEMP/ks.p12"; export FX_KS="$RUNNER_TEMP/ks.p12"; else unset FX_KS_PASS; echo "::warning::APK con firma de prueba: faltan los secretos de la firma."; fi
           herramientas/apk.sh salida
-          node herramientas/construir.mjs "$RUNNER_TEMP/solo" --edicion descarga && cp "$RUNNER_TEMP/solo/index.html" salida/FormulaX.html
+          node herramientas/construir.mjs "$RUNNER_TEMP/solo" --edicion descarga && cp "$RUNNER_TEMP/solo/index.html" salida/PuntoDeFuga.html
       - uses: actions/upload-artifact@v4
         with: { name: android-y-html, path: salida/ }
   escritorio:
@@ -99,19 +99,19 @@ jobs:
         run: |
           npm ci && node herramientas/construir.mjs escritorio/juego --edicion descarga && cp pagina/icono-512.png escritorio/
           cd escritorio && npm ci && mkdir -p ../salida
-          npx electron-packager . "FormulaX" --platform=${{ matrix.plataforma }} --arch=${{ matrix.arq }} --out=armado --asar --overwrite --app-bundle-id=com.infinitetree.formulax --app-category-type=public.app-category.racing-games
+          npx electron-packager . "PuntoDeFuga" --platform=${{ matrix.plataforma }} --arch=${{ matrix.arq }} --out=armado --asar --overwrite --app-bundle-id=com.infinitetree.formulax --app-category-type=public.app-category.racing-games
       - name: Abrirlo una vez (Linux)
         if: matrix.plataforma == 'linux'
-        run: xvfb-run -a escritorio/armado/FormulaX-linux-x64/FormulaX --no-sandbox --use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader --prueba
+        run: xvfb-run -a escritorio/armado/PuntoDeFuga-linux-x64/PuntoDeFuga --no-sandbox --use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader --prueba
       - name: Comprimir (macOS, con firma local)
         if: matrix.plataforma == 'darwin'
-        run: cd escritorio/armado/FormulaX-darwin-universal && codesign --force --deep --sign - FormulaX.app && ditto -c -k --keepParent FormulaX.app ../../../salida/FormulaX-macOS.zip
+        run: cd escritorio/armado/PuntoDeFuga-darwin-universal && codesign --force --deep --sign - PuntoDeFuga.app && ditto -c -k --keepParent PuntoDeFuga.app ../../../salida/PuntoDeFuga-macOS.zip
       - name: Comprimir (Linux)
         if: matrix.plataforma == 'linux'
-        run: cd escritorio/armado && zip -qry ../../salida/FormulaX-Linux.zip FormulaX-linux-x64
+        run: cd escritorio/armado && zip -qry ../../salida/PuntoDeFuga-Linux.zip PuntoDeFuga-linux-x64
       - name: Comprimir (Windows)
         if: matrix.plataforma == 'win32'
-        run: 7z a -tzip -bso0 salida/FormulaX-Windows.zip ./escritorio/armado/FormulaX-win32-x64
+        run: 7z a -tzip -bso0 salida/PuntoDeFuga-Windows.zip ./escritorio/armado/PuntoDeFuga-win32-x64
       - uses: actions/upload-artifact@v4
         with: { name: "${{ matrix.nombre }}", path: salida/ }
   publicar:
@@ -128,4 +128,4 @@ jobs:
         run: |
           (cd todo && sha256sum * > SHA256SUMS.txt)
           if gh release view "$V" >/dev/null 2>&1; then gh release upload "$V" todo/* --clobber; exit 0; fi
-          gh release create "$V" todo/* --target "$GITHUB_SHA" --latest --title "Fórmula X $V" --notes "Android: instala FormulaX.apk. Computador: descomprime el de tu sistema y abre FormulaX (sin firma de tienda, el sistema puede pedir confirmación). FormulaX.html es el juego en un solo archivo. En la web: https://juanfeliperico369-stack.github.io/Formulax/"
+          gh release create "$V" todo/* --target "$GITHUB_SHA" --latest --title "Punto de Fuga $V" --notes "Android: instala PuntoDeFuga.apk. Computador: descomprime el de tu sistema y abre PuntoDeFuga (sin firma de tienda, el sistema puede pedir confirmación). PuntoDeFuga.html es el juego en un solo archivo. En la web: https://juanfeliperico369-stack.github.io/Formulax/"

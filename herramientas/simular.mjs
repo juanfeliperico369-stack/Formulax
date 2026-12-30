@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Fórmula X · herramientas/simular.mjs — un piloto prudente (el modo de un dedo, que frena donde dice la X) corre los cien niveles
+/* Punto de Fuga · herramientas/simular.mjs — un piloto prudente (el modo de un dedo, que frena donde dice la X) corre los cien niveles
    sin pantalla, y sale una línea por nivel. Sirve para saber si alguno quedó imposible, roto o regalado.
    Uso: node herramientas/simular.mjs [desde] [hasta] | node herramientas/simular.mjs sinfin [cuántos] */
 import { Carrera } from '../src/juego/carrera.js';

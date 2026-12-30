@@ -1,4 +1,4 @@
-/* Fórmula X · mundo/luz.js — de dónde sale la luz: texturas PBR hechas por código, nubes, reflejos, sombras, aire y resplandor.
+/* Punto de Fuga · mundo/luz.js — de dónde sale la luz: texturas PBR hechas por código, nubes, reflejos, sombras, aire y resplandor.
    Regla de la casa: aquí la luz se calcula en serio, pero al papel llega por escalones, con trama, achurado y tinta.
    Niveles: 0 ligero (un celular viejo) · 1 medio · 2 completo. */
 import * as T from '../motor/three.module.min.js';

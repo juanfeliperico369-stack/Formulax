@@ -1,4 +1,4 @@
-/* Fórmula X · mundo/arte.js — cómo se ve el mundo. Todo pasa por un solo material (bandas de luz y trama de cómic) y por una
+/* Punto de Fuga · mundo/arte.js — cómo se ve el mundo. Todo pasa por un solo material (bandas de luz y trama de cómic) y por una
    hoja final que entinta los bordes y cambia el estilo entero: cómic, píxel, pizarra, tinta y plano. */
 import * as T from '../motor/three.module.min.js';
 import { hex } from '../nucleo/util.js';

@@ -1,4 +1,4 @@
-# Fórmula X · cómo está hoy (30‑dic‑2026)
+# Punto de Fuga · cómo está hoy (30‑dic‑2026)
 **Versión 1.0.0, en la rama de trabajo. Se juega completa; no está publicada.**
 
 | Qué | Cómo se comprobó |

@@ -1,4 +1,4 @@
-/* Fórmula X · nucleo/util.js — números, azar con semilla y ayudas de DOM. */
+/* Punto de Fuga · nucleo/util.js — números, azar con semilla y ayudas de DOM. */
 export const TAU = Math.PI * 2, G = 9.8;
 export const lim = (v, a, b) => (v < a ? a : v > b ? b : v);
 export const mez = (a, b, t) => a + (b - a) * t;

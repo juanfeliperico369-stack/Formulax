@@ -1,4 +1,4 @@
-/* Fórmula X · juego/citas.js — las citas del mundo: los eventos grandes que quedan lejos. Se viaja en avión y cada una carga su
+/* Punto de Fuga · juego/citas.js — las citas del mundo: los eventos grandes que quedan lejos. Se viaja en avión y cada una carga su
    lugar, con su categoría, su hora y su premio. No son una liga: se gana una vez y se vuelve cuando se quiera. */
 import { P } from '../nucleo/guardado.js';
 import { vestir } from './niveles.js';

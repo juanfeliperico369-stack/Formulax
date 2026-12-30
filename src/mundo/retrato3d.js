@@ -1,4 +1,4 @@
-/* Fórmula X · mundo/retrato3d.js — el elenco de cerca. La malla, el color y el relieve salen de taller/esculturas.py; aquí viven
+/* Punto de Fuga · mundo/retrato3d.js — el elenco de cerca. La malla, el color y el relieve salen de taller/esculturas.py; aquí viven
    la piel, los ojos, el pelo hebra por hebra y las luces del estudio. Solo se arma cuando alguien lo mira. */
 import { T, U } from './arte.js';
 import { ESCULTURAS } from './esculturas.js';

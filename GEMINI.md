@@ -1,4 +1,4 @@
-# Instrucciones para agentes (Claude, Codex, Gemini, Antigravity, Cursor…) · Fórmula X
+# Instrucciones para agentes (Claude, Codex, Gemini, Antigravity, Cursor…) · Punto de Fuga
 > El protocolo del autor vale para toda IA: `PROTOCOLO-AUTOR.md`.
 
 Lee en este orden:

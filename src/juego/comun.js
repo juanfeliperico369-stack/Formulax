@@ -1,4 +1,4 @@
-/* Fórmula X · juego/comun.js — lo que comparten las tres formas de jugar: cámaras, polvo, huellas y el carro de quien juega. */
+/* Punto de Fuga · juego/comun.js — lo que comparten las tres formas de jugar: cámaras, polvo, huellas y el carro de quien juega. */
 import { T, Forma, MAT, U } from '../mundo/arte.js';
 import { crearAuto, animarAuto } from '../mundo/autos.js';
 import { P } from '../nucleo/guardado.js';

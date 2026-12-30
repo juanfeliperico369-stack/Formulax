@@ -1,21 +1,17 @@
-# Fórmula X · derechos, marca, patentes y reclamos
+# Punto de Fuga · derechos, marca, patentes y reclamos
 No reemplaza a un abogado. Es lo que se encontró y el orden recomendado.
 
-## 1. El nombre: decidir antes de publicar
-**«Formula X» ya se usa.** Hay un juego con ese nombre en Steam, otro llamado FormulaX para visores Quest y registros de marca FORMULA‑X en Estados Unidos. Además, los dueños de la Fórmula 1 cuidan mucho todo lo que se le parezca.
+## 1. El nombre: Punto de Fuga
+El autor lo decidió el 30‑dic‑2026. El juego se llamaba Fórmula X, un nombre que ya usan otros juegos y marcas y que se acerca demasiado a los de la Fórmula 1. Punto de Fuga es la huida, el punto donde se unen las líneas de un dibujo y la curva nueve. La X sigue siendo el símbolo.
 
-| Camino | A favor | En contra |
-|---|---|---|
-| Seguir con Fórmula X | Es el nombre que quiere el autor | Pueden pedir que se baje de una tienda; es difícil de registrar y de encontrar |
-| **Punto de Fuga** (recomendado) | Es la huida, es el punto donde se unen las líneas de un dibujo y habla de la curva nueve. La X sigue siendo el símbolo | Hay que buscarlo en la SIC y en las tiendas |
-| Fórmula X como nombre del proyecto y otro para la venta | No se pierde nada de lo hecho | Dos nombres que explicar |
-
-El nombre vive en `src/config.js`, el logo, los títulos de los idiomas y el paquete de Android (`com.infinitetree.formulax`). **El paquete no se puede cambiar después de publicar en Google Play.**
+- **Lo que se buscó:** una búsqueda web rápida, el mismo día. No salió ningún juego de carreras con ese nombre; sí un prototipo de escape room en itch.io (https://happygoatling.itch.io/punto-de-fuga). **No es un estudio de marcas:** antes de vender falta buscarlo en la SIC, la USPTO y la EUIPO, clases 9 y 41, y en las tiendas.
+- **En los nueve idiomas se llama igual.**
+- **Lo que conserva el nombre viejo por dentro:** la clave de las partidas (`formulax.v1`), el repositorio, la dirección web y el paquete de Android (`com.infinitetree.formulax`). El paquete se ve en la dirección de Google Play y **no se puede cambiar después de publicar allá**: hay que decidirlo antes. Cambiarlo hace que el teléfono lo tome por otra app, así que la partida se pasa con Ajustes → Exportar.
 
 ## 2. Derecho de autor
 La obra está protegida desde que existe. El registro es la prueba.
 1. **Dirección Nacional de Derecho de Autor**, en línea y gratis. El videojuego terminado se registra como **software (soporte lógico)**.
-2. Se adjunta el programa y una descripción. Sirven `Formulax-TODO.html` y `BIBLIA.md`.
+2. Se adjunta el programa y una descripción. Sirven `PuntoDeFuga-TODO.html` y `BIBLIA.md`.
 3. Aparte se pueden registrar la **historia** (obra literaria: `HISTORIA.md` y `GUION.md`) y los **personajes y el cómic** (obra artística).
 4. Guarda la fecha, el número y la huella de lo enviado: `sha256sum archivo`.
 

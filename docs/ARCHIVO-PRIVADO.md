@@ -1,4 +1,4 @@
-# Fórmula X · el archivo privado
+# Punto de Fuga · el archivo privado
 Qué se guarda aparte cuando el proyecto pase a privado, y cómo hacerlo sin perder nada.
 
 | Queda público | Pasa a privado |

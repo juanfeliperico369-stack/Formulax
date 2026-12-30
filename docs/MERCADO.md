@@ -1,4 +1,4 @@
-# Fórmula X · mercado, futuro y actualidad (28‑dic‑2026)
+# Punto de Fuga · mercado, futuro y actualidad (28‑dic‑2026)
 ## Hoy
 | Dato | Qué significa para nosotros |
 |---|---|

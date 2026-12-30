@@ -1,4 +1,4 @@
-/* Fórmula X · mundo/ciudad.js — la ciudad por manzanas donde se anda a pie, se maneja libre, se entrega y se huye. Cada ciudad
+/* Punto de Fuga · mundo/ciudad.js — la ciudad por manzanas donde se anda a pie, se maneja libre, se entrega y se huye. Cada ciudad
    tiene su cuadra: baja y de colores en San Juan, larga y alta en Nueva York, de ladrillo en Medellín, con chaflanes en Barcelona. */
 import { T, Forma, MAT, instancias } from './arte.js';
 import { azar, lim, TAU } from '../nucleo/util.js';

@@ -1,4 +1,4 @@
-/* Fórmula X · mundo/pista.js — las pistas: de unos pocos puntos salen la vía, sus curvas medidas, el terreno, las barreras y lo de
+/* Punto de Fuga · mundo/pista.js — las pistas: de unos pocos puntos salen la vía, sus curvas medidas, el terreno, las barreras y lo de
    alrededor. Cada curva guarda su radio: con él se calcula la velocidad máxima, v = √(a·r), y dónde frenar (juego/carrera.js). */
 import { T, Forma, MAT, U, instancias } from './arte.js';
 import { azar, lim, mez, suave, TAU } from '../nucleo/util.js';

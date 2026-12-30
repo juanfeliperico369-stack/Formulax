@@ -1,8 +1,8 @@
 ---
 name: formula-x-desarrollo
-description: Trabajar en Fórmula X (repositorio Formulax), el juego de carreras 3D con novela gráfica de One Zero · Infinite Tree. Cubre el mapa del código, la mecánica de la X, los niveles, los textos en nueve idiomas, las ediciones, el arte por código, la simulación, la publicación y el relevo. Úsala antes de cambiar cualquier archivo de ese repositorio.
+description: Trabajar en Punto de Fuga, antes Fórmula X (repositorio Formulax), el juego de carreras 3D con novela gráfica de One Zero · Infinite Tree. Cubre el mapa del código, la mecánica de la X, los niveles, los textos en nueve idiomas, las ediciones, el arte por código, la simulación, la publicación y el relevo. Úsala antes de cambiar cualquier archivo de ese repositorio.
 ---
-# Fórmula X: cómo se trabaja
+# Punto de Fuga: cómo se trabaja
 Módulos de JavaScript sin marco, three.js r170 incluida y esbuild. Todo sale en un solo HTML sin internet.
 
 ## Mapa

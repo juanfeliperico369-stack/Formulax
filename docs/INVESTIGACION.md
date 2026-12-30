@@ -1,4 +1,4 @@
-# Fórmula X · investigación
+# Punto de Fuga · investigación
 Qué se miró, qué se aprendió y qué **no** se tomó. De los juegos de referencia solo se estudian mecánicas; ningún material suyo está en el proyecto.
 
 | Referencia | Lo que enseña | Lo que hicimos |

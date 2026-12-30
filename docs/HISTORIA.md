@@ -1,4 +1,4 @@
-# Fórmula X · la historia
+# Punto de Fuga · la historia
 
 > Para leer de corrido. El guion exacto, con los cien diálogos, está en `GUION.md`.
 > Personajes, nombres y hechos inventados. Tono: drama adulto. Hay deudas, culpa, sabotaje, enfermedad y muertes que se nombran, sin sangre ni violencia en pantalla.
