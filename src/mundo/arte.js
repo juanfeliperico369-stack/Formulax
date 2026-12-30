@@ -154,7 +154,7 @@ export class Forma {
     const P = (a, b, rr) => { const u = Math.cos(a) * rr, v = Math.sin(a) * rr; return eje === 'y' ? [x + u, y + b, z + v] : eje === 'x' ? [x + b, y + v, z + u] : [x + v, y + u, z + b]; };
     for (let i = 0; i < lados; i++) { const a = i / lados * 6.28319, b = (i + 1) / lados * 6.28319; this.quad(P(b, 0, r), P(a, 0, r), P(a, h, r2), P(b, h, r2), col, tipo); if (r2 > 0.01) this.tri(P(b, h, r2), P(a, h, r2), P(0, h, 0), col, tipo); this.tri(P(a, 0, r), P(b, 0, r), P(0, 0, 0), col, tipo); } return this;
   }
-  bola(x, y, z, r, col, ach = 1, tipo = 0) { const N = 14, M = 9, D = (i, j) => { const a = i / N * 6.28319, b = j / M * Math.PI - Math.PI / 2; return [Math.cos(a) * Math.cos(b), Math.sin(b), Math.sin(a) * Math.cos(b)]; }, P = n => [x + n[0] * r, y + n[1] * r * ach, z + n[2] * r]; for (let j = 0; j < M; j++) for (let i = 0; i < N; i++) { const Q = [D(i + 1, j), D(i, j), D(i, j + 1), D(i + 1, j + 1)]; this.pano(...Q.map(P), col, tipo, Q); } return this; }
+  bola(x, y, z, r, col, ach = 1, tipo = 0, N = 14, M = 9) { const D = (i, j) => { const a = i / N * 6.28319, b = j / M * Math.PI - Math.PI / 2; return [Math.cos(a) * Math.cos(b), Math.sin(b), Math.sin(a) * Math.cos(b)]; }, P = n => [x + n[0] * r, y + n[1] * r * ach, z + n[2] * r]; for (let j = 0; j < M; j++) for (let i = 0; i < N; i++) { const Q = [D(i + 1, j), D(i, j), D(i, j + 1), D(i + 1, j + 1)]; this.pano(...Q.map(P), col, tipo, Q); } return this; }
   geo() { const g = new T.BufferGeometry(), f = (a, k) => new T.BufferAttribute(new Float32Array(a), k); g.setAttribute('position', f(this.p, 3)); g.setAttribute('normal', f(this.n, 3)); g.setAttribute('color', f(this.c, 3)); g.setAttribute('tipo', f(this.t, 1)); g.computeBoundingSphere(); return g; }
   malla(m = MAT.todo) { const q = new T.Mesh(this.geo(), m); if (CALCOS.includes(m)) q.layers.set(1); return q; }
 }
@@ -162,6 +162,17 @@ export function instancias(geo, lista, m = MAT.todo) {
   const I = new T.InstancedMesh(geo, m, Math.max(1, lista.length)), o = new T.Object3D(), c = new T.Color(); I.count = lista.length;
   lista.forEach((q, i) => { o.position.set(q.x, q.y || 0, q.z); o.rotation.set(0, q.g || 0, 0); o.scale.set(q.sx ?? q.s ?? 1, q.sy ?? q.s ?? 1, q.sz ?? q.s ?? 1); o.updateMatrix(); I.setMatrixAt(i, o.matrix); const k = hex(q.c ?? 0xffffff); I.setColorAt(i, c.setRGB(k[0], k[1], k[2])); });
   I.frustumCulled = false; if (CALCOS.includes(m)) I.layers.set(1); return I;
+}
+/* el mismo árbol en dos mallas: completo cerca y sencillo lejos. Se vuelve a repartir cada seis metros, nunca en cada cuadro */
+const REPARTOS = new Set(), LEJOS = [30, 48, 75];
+export function instanciasDos(cerca, lejos, lista, m) {
+  const A = instancias(cerca, lista, m), B = instancias(lejos, lista, m), M = A.instanceMatrix.array.slice(), C = A.instanceColor.array.slice(); let x = 1e9, z = 1e9, n = -1;
+  A.userData.reparte = (e, nivel) => {
+    if (nivel === n && (e[12] - x) ** 2 + (e[14] - z) ** 2 < 36) return; x = e[12]; z = e[14]; n = nivel; const d = LEJOS[nivel] ** 2; let a = 0, b = 0;
+    for (let i = 0; i < lista.length; i++) { const c = (M[i * 16 + 12] - x) ** 2 + (M[i * 16 + 14] - z) ** 2 < d, I = c ? A : B, k = c ? a++ : b++; for (let j = 0; j < 16; j++) I.instanceMatrix.array[k * 16 + j] = M[i * 16 + j]; for (let j = 0; j < 3; j++) I.instanceColor.array[k * 3 + j] = C[i * 3 + j]; }
+    for (const [I, k] of [[A, a], [B, b]]) { I.count = k; I.visible = k > 0; I.instanceMatrix.needsUpdate = I.instanceColor.needsUpdate = true; }
+  };
+  REPARTOS.add(A.userData.reparte); return [A, B];
 }
 
 /* ── el cielo ── */
@@ -244,7 +255,7 @@ export class Vista {
   }
   pinta(dt) {
     if (!this.escena) return; const u = this.f.uniforms, E = this.escena, C = this.cam, L = this.luces; u.uT.value += dt; U.uTiempo.value += dt; u.uEstilo.value = this.estilo; u.uCerca.value = C.near; u.uLejosC.value = C.far; U.uTrama.value = this.estilo === 0 ? 1 : 0; U.uReal.value = this.estilo === 5 ? 1 : 0; if (this.cielo.parent !== E) E.add(this.cielo, this.motas);
-    this.reloj(dt); L.cielo(dt); C.updateMatrixWorld(); const m = this.motas.material.uniforms; m.uT.value += dt; m.uCentro.value.set(0, 0, -11).applyMatrix4(C.matrixWorld);
+    this.reloj(dt); L.cielo(dt); C.updateMatrixWorld(); for (const f of REPARTOS) f(C.matrixWorld.elements, this.nivel); const m = this.motas.material.uniforms; m.uT.value += dt; m.uCentro.value.set(0, 0, -11).applyMatrix4(C.matrixWorld);
     if (this.nivel > 0) L.sombrea(E, C); if (this.nivel > 1) { const via = this.suelo && U.uMojado.value > 0.2, y = via ? U.uFoco.value.y : this.agua; if (y != null) L.refleja(E, C, y, via ? 4 : 5); else U.uEspQ.value = 0; }
     this.vp.multiplyMatrices(C.projectionMatrix, C.matrixWorldInverse); u.uIVP.value.copy(this.vp).invert(); if (this.corte > 0) { this.vpa.copy(this.vp); this.corte--; } u.uBarrido.value = this.borron && dt > 0 ? Math.min(1, 0.0085 / dt) : 0;
     this.r.setRenderTarget(this.rt); this.r.render(E, C); if (this.nivel > 0) L.despues(this.rt, C, this.niebla); this.r.setRenderTarget(null); this.r.render(this.eq, this.co); this.vpa.copy(this.vp);
@@ -252,5 +263,5 @@ export class Vista {
   /* la nitidez baja sola si el aparato no alcanza; la velocidad del juego nunca depende de esto */
   regular(dt) { if (!this.auto || document.hidden) return; this.acum += dt; this.n++; if (this.acum < 1.6) return; const m = this.acum / this.n; this.acum = this.n = 0; const e = this.escala; if (m > 1 / 38 && e < 0.8 && this.nivel > 0) { this.grafica(this.nivel - 1); this.escala = 1; this.baja?.(this.nivel); } else if (m > 1 / 38 && e > 0.45) this.escala = Math.max(0.45, e * 0.84); else if (m < 1 / 57 && e < 1) this.escala = Math.min(1, e * 1.06); if (Math.abs(e - this.escala) > 0.01) this.medir(); this.fps = Math.round(1 / m); }
 }
-export function soltar(o) { o?.traverse(q => { if (q.geometry && !q.geometry.fija) q.geometry.dispose(); if (q.isInstancedMesh) q.dispose(); }); }
+export function soltar(o) { o?.traverse(q => { if (q.geometry && !q.geometry.fija) q.geometry.dispose(); if (q.isInstancedMesh) q.dispose(); if (q.userData.reparte) REPARTOS.delete(q.userData.reparte); }); }
 export { T };

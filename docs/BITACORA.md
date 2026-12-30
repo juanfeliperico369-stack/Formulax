@@ -20,3 +20,4 @@
 | 30‑dic‑2026 | La isla abierta: carretera, sierra, lago, salar, Festival Salina, lanchas, avioneta y siete carreras. Comprobado con el piloto de un dedo: todas se terminan; en dificultad normal queda entre primero y tercero sin usar la tiza |
 | 30‑dic‑2026 | 98 vehículos nuevos (136 en total) de 25 fábricas inventadas, cuatro ligas más y arrancones de tres rondas en el festival. Comprobado: las 32 fechas de las ligas nuevas se terminan |
 | 30‑dic‑2026 | Citas del mundo: trece eventos lejanos, uno por especialidad. Rivales medidos con el manejo de un dedo |
+| 30‑dic‑2026 | Más liviano: los árboles se dibujan completos cerca y sencillos lejos. En calidad alta la escena más cargada baja de 1,85 a 0,65 millones de triángulos por cuadro. El derrape ya no suma culebreando en las rectas, y con un dedo suma más |

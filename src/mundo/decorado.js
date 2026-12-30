@@ -1,5 +1,5 @@
 /* Fórmula X · mundo/decorado.js — edificios por ciudad, árboles y los hitos inventados de cada lugar. */
-import { T, Forma, MAT, instancias } from './arte.js';
+import { T, Forma, MAT, instancias, instanciasDos } from './arte.js';
 import { azar } from '../nucleo/util.js';
 const hexa = h => [(h >> 16 & 255) / 255, (h >> 8 & 255) / 255, (h & 255) / 255];
 
@@ -16,10 +16,11 @@ export function edificio(L, barrio, amb, r) {
   }
   return L.length ? [F.malla()] : [];
 }
+let sencillo = false;
 /* follaje: un corazón oscuro y muchas hojas sueltas mirando hacia afuera; el tono sube hacia la luz */
 function follaje(F, x, y, z, R, ach, col, n = 90) {
-  const r = azar('hoja' + n + R), k = hexa(col); F.bola(x, y, z, R * 0.8, k.map(q => q * 0.5), ach, 8);
-  for (let i = 0; i < n; i++) { const b = Math.asin(r.entre(-0.75, 1)), a = r() * 6.283, d = [Math.cos(a) * Math.cos(b), Math.sin(b), Math.sin(a) * Math.cos(b)], e = R * r.entre(0.72, 1.08), c = [x + d[0] * e, y + d[1] * e * ach, z + d[2] * e], t = R * r.entre(0.2, 0.36), u = r.entre(0, 6.283), v = [-d[2], 0, d[0]], w = [-d[1] * d[0], 1 - d[1] * d[1], -d[1] * d[2]], P = (q, m) => [0, 1, 2].map(h => c[h] + (v[h] * Math.cos(u + q) + w[h] * Math.sin(u + q)) * t * m + d[h] * t * (m > 0.9 ? -0.25 : 0.1)), l = 0.72 + 0.34 * d[1] + r.entre(-0.12, 0.14), co = k.map(h => Math.min(1, h * l));
+  const r = azar('hoja' + n + R), k = hexa(col); F.bola(x, y, z, R * 0.8, k.map(q => q * 0.5), ach, 8, sencillo ? 6 : 9, sencillo ? 4 : 6); const paso = sencillo ? 4 : 1;
+  for (let i = 0; i < n; i++) { const b = Math.asin(r.entre(-0.75, 1)), a = r() * 6.283, d = [Math.cos(a) * Math.cos(b), Math.sin(b), Math.sin(a) * Math.cos(b)], e = R * r.entre(0.72, 1.08), c = [x + d[0] * e, y + d[1] * e * ach, z + d[2] * e], t = R * r.entre(0.2, 0.36) * (sencillo ? 1.75 : 1), u = r.entre(0, 6.283), v = [-d[2], 0, d[0]], w = [-d[1] * d[0], 1 - d[1] * d[1], -d[1] * d[2]], P = (q, m) => [0, 1, 2].map(h => c[h] + (v[h] * Math.cos(u + q) + w[h] * Math.sin(u + q)) * t * m + d[h] * t * (m > 0.9 ? -0.25 : 0.1)), l = 0.72 + 0.34 * d[1] + r.entre(-0.12, 0.14), co = k.map(h => Math.min(1, h * l)); if (i % paso) continue;
     F.pano(P(0, 1), P(1.35, 0.72), P(3.1, 0.95), P(4.6, 0.7), co, 8, [d, d, d, d]); }
 }
 export const FLORA = {
@@ -34,10 +35,12 @@ export const FLORA = {
   cipres(F) { F.cilindro(0, 0, 0, 0.25, 1, 0x5a4038, 6); follaje(F, 0, 2.6, 0, 1.0, 1.9, 0x3a6242, 70); follaje(F, 0, 5.4, 0, 0.8, 3.0, 0x44704a, 70); },
 };
 for (const k in FLORA) FLORA[k].doble = 1;
+for (const k of ['copa', 'flamboyan', 'cipres']) FLORA[k].frondoso = 1;
+const arbol = (k, lejos) => { const F = new Forma(); sencillo = lejos; FLORA[k](F); sencillo = false; return F.geo(); };
 /* faroles: el poste, el brazo y la luz */
 export function faroles(L) { const F = new Forma(); F.cilindro(0, 0, 0, 0.13, 6.2, 0x2f3238, 8, 0.07); F.caja(0, 6.1, 0.8, 0.09, 0.09, 1.7, 0x2f3238); F.caja(0, 6.0, 1.55, 0.3, 0.12, 0.62, 0x2f3238); F.caja(0, 5.95, 1.55, 0.24, 0.06, 0.5, 0xffd9a0, 11); return instancias(F.geo(), L); }
 const MEZCLA = { tropico: ['palma', 'flamboyan', 'copa'], copa: ['copa', 'copa', 'pino'], bosque: ['pino', 'copa', 'pino'], nieve: ['pinonieve'], seca: ['cactus', 'penasco', 'seco', 'seco'], medi: ['cipres', 'copa', 'palma'], ciudad: ['copa'], farol: ['copa'] };
-export function arboles(L, flora, r) { const tipos = MEZCLA[flora] || MEZCLA.copa, gr = tipos.map(() => []); L.forEach(q => gr[Math.floor(r() * tipos.length)].push({ ...q, c: r() < 0.5 ? 0xffffff : 0xe4ecd8 })); return tipos.map((t, i) => { if (!gr[i].length) return null; const F = new Forma(); FLORA[t](F); return instancias(F.geo(), gr[i], FLORA[t].doble ? MAT.doble : MAT.todo); }).filter(Boolean); }
+export function arboles(L, flora, r) { const tipos = MEZCLA[flora] || MEZCLA.copa, gr = tipos.map(() => []); L.forEach(q => gr[Math.floor(r() * tipos.length)].push({ ...q, c: r() < 0.5 ? 0xffffff : 0xe4ecd8 })); return tipos.flatMap((t, i) => !gr[i].length ? [] : FLORA[t].frondoso ? instanciasDos(arbol(t), arbol(t, true), gr[i], MAT.doble) : [instancias(arbol(t), gr[i], FLORA[t].doble ? MAT.doble : MAT.todo)]); }
 
 /* hitos: evocan el lugar sin copiar ningún edificio registrado */
 const HITOS = {
