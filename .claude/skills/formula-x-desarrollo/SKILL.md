@@ -19,6 +19,7 @@ Módulos de JavaScript sin marco, three.js r170 incluida y esbuild. Todo sale en
 | `src/juego/promotor.js` · `p-promotor.js` | Creador de eventos: los números y el código `EX…` · sus pantallas |
 | `src/juego/diseno.js` · `p-diseno.js` | Vehículos propios: ficha, código y cupo · la mesa |
 | `src/juego/calle.js` · `vuelo.js` | Ciudad (entrega, fuga, caza, libre) · aire |
+| `src/mundo/isla.js` · `src/juego/rutas.js` | La isla abierta de San Juan · sus carreras por carretera, sal, agua y aire |
 | `src/juego/comic.js` | Caras y viñetas: escoge ilustración, vectorial, píxel o tinta según el estilo |
 | `src/juego/caras.js` · `lugares.js` · `src/mundo/bustos.js` · `src/mundo/esculturas.js` | Generados por `taller/`; no se editan |
 | `taller/` | Python y Blender: `elenco.py` (quién es cada uno), `retratar.py`, `pintar.py`, `bustos.py` (3D liviano), `esculturas.py` (3D de cerca), `lugares.py` |

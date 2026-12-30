@@ -22,7 +22,7 @@ function follaje(F, x, y, z, R, ach, col, n = 90) {
   for (let i = 0; i < n; i++) { const b = Math.asin(r.entre(-0.75, 1)), a = r() * 6.283, d = [Math.cos(a) * Math.cos(b), Math.sin(b), Math.sin(a) * Math.cos(b)], e = R * r.entre(0.72, 1.08), c = [x + d[0] * e, y + d[1] * e * ach, z + d[2] * e], t = R * r.entre(0.2, 0.36), u = r.entre(0, 6.283), v = [-d[2], 0, d[0]], w = [-d[1] * d[0], 1 - d[1] * d[1], -d[1] * d[2]], P = (q, m) => [0, 1, 2].map(h => c[h] + (v[h] * Math.cos(u + q) + w[h] * Math.sin(u + q)) * t * m + d[h] * t * (m > 0.9 ? -0.25 : 0.1)), l = 0.72 + 0.34 * d[1] + r.entre(-0.12, 0.14), co = k.map(h => Math.min(1, h * l));
     F.pano(P(0, 1), P(1.35, 0.72), P(3.1, 0.95), P(4.6, 0.7), co, 8, [d, d, d, d]); }
 }
-const FLORA = {
+export const FLORA = {
   palma(F) { let x = 0; for (let i = 0; i < 6; i++) { F.cilindro(x, i * 1.25, 0, 0.26 - i * 0.02, 1.28, i % 2 ? 0x9a7a58 : 0x8a6a4c, 6); x += 0.07 * i; } for (let i = 0; i < 8; i++) { const a = i / 8 * 6.283, c = Math.cos(a), s = Math.sin(a), Q = (u, h, w) => [x + c * u - s * w, 7.5 + h, s * u + c * w]; for (const l of [1, -1]) { F.tri(Q(0, 0, 0), Q(1.7, 0.75, 0.55 * l), Q(1.7, 0.95, 0), i % 2 ? 0x3f9a5a : 0x2f7f50, 8); F.tri(Q(1.7, 0.75, 0.55 * l), Q(3.5, -0.7, 0), Q(1.7, 0.95, 0), i % 2 ? 0x3f9a5a : 0x2f7f50, 8); } } },
   flamboyan(F) { F.cilindro(0, 0, 0, 0.35, 3, 0x6a4a3c, 6, 0.25); follaje(F, 0, 4.2, 0, 3.1, 0.42, 0x4f7a3a, 90); follaje(F, 0.3, 4.7, 0.2, 2.9, 0.36, 0xc8412c, 110); },
   copa(F) { F.cilindro(0, 0, 0, 0.3, 2.4, 0x6a4a3c, 6, 0.22); follaje(F, 0, 4, 0, 2.1, 0.9, 0x4c7f3e, 120); follaje(F, 0.9, 5.2, 0.5, 1.4, 0.85, 0x6a9a4a, 70); follaje(F, -1, 4.7, -0.6, 1.3, 0.8, 0x557f3c, 60); },

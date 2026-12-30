@@ -27,8 +27,8 @@
 | Veinte técnicas de luz y material, sin perder el arte propio | `ARTE.md`, «La luz» | Completado; falta medir la velocidad en celulares |
 | Modo mánager | «Escudería»: diez ligas, ocho fechas, patrocinio, pilotos, taller y carrera desde el muro o al volante | Completado; faltan sus comentarios |
 | Mánager espectador, como los juegos de referencia | La carrera del muro se ve en 3D y se manda por radio: clasificación, llantas, gasolina, motor, reparar y dilemas | Completado; faltan sus comentarios |
-| Carreteras, desierto, lago y mar fuera de la ciudad, con festival de música electrónica | La isla abierta alrededor de San Juan | En proceso |
-| Lanchas y aviones con sus carreras, y viajar entre ciudades | Con la isla | En proceso |
+| Carreteras, desierto, lago y mar fuera de la ciudad, con festival de música electrónica | La isla abierta alrededor de San Juan: carretera de 9 km, sierra, lago, sur seco y el Festival Salina, con carreras de ida, de vuelta y en la sal | Completado |
+| Lanchas y aviones con sus carreras, y viajar entre ciudades | Dos muelles, aeropuerto y cuatro carreras de agua y aire. Los viajes a Nueva York, Medellín y Barcelona salen del aeropuerto y cargan aparte | Completado |
 | Todos los tipos de auto, marcas y ligas, con nombres propios que recuerden a los reales | Marcas inventadas, más modelos y las ligas que faltan | No completado: va después de la isla |
 | Crear coches para cada liga | «Mesa de diseño»: once clases, tres diseños por clase, con código para compartir | Completado; faltan sus comentarios |
 | Celular acostado | Todos los menús, reorganizados | Completado |

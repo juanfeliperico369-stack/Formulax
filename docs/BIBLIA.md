@@ -114,3 +114,16 @@ Ganar paga 120 + 5 por nivel + 60 por nota + 6 por cada X perfecta (40 % al repe
 
 ## Guiños
 Dieciséis detalles de los otros mundos de la casa, escondidos en las cuatro ciudades. El puente y sus reglas, en `UNIVERSO.md`.
+
+## La isla de San Juan
+Al salir de la ciudad por el oeste o por el sur se entra a una carretera de nueve kilómetros que le da la vuelta a la isla. La geografía recuerda a Puerto Rico, simplificada: norte verde, sierra al centro, sur seco y un salar al suroeste.
+
+| Lugar | Qué se hace |
+|---|---|
+| Peaje de la costa | Correr por la carretera hasta el festival |
+| Festival Salina | Música electrónica, tarima, una X de madera, carros de arte. Cae la noche al llegar. Bajada de la sierra y vueltas en la sal |
+| Muelle norte | Lancha y Copa de la bahía |
+| Lago de la sierra | Lancha y Circuito del lago |
+| Aeropuerto | Avioneta, Aros de la cordillera, Ronda de los cabos y vuelos a otras ciudades |
+
+El festival es un invento propio, con espíritu de encuentro en el desierto: no usa nombres, logos ni la figura de ningún evento real.

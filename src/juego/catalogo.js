@@ -42,6 +42,8 @@ export const VEHICULOS = [
   V('alcatraz', 'avion', 'avion', 0xe0524a, 52, 12, 22, 22, 1.7, 0, 8000, { nombre: 'Alcatraz', pinta: 'cola' }),
   V('cometa', 'avion', 'avion', 0x5a3f8a, 58, 14, 24, 25, 1.85, 0, 18000, { nombre: 'Cometa', pinta: 'llamas' }),
 ];
+/* las lanchas de los muelles */
+export const BOTES = [V('marea', 'lancha', 'lancha', 0xe0524a, 33, 9, 9, 16, 1.15, 0.7, 0, { nombre: 'Marea' }), V('pelicano', 'lancha', 'lancha', 0x5fb8c8, 33, 9, 9, 16, 1.15, 0.7, 0, { nombre: 'Pelícano' }), V('barracuda', 'lancha', 'lancha', 0xf4c534, 34, 9, 9, 16, 1.15, 0.7, 0, { nombre: 'Barracuda' })];
 export const deClase = c => Object.values(DE).filter(v => v.clase === c); /* los de fábrica y los propios */
 export const CLASES = ['calle', 'clasico', 'moto', 'lujo', 'stock', 'formula', 'avion', 'resistencia', 'rally', 'turismo', 'kart']; /* se añade siempre al final: los códigos de diseño guardan la posición */
 export const DE = Object.fromEntries(VEHICULOS.map(v => [v.id, v]));

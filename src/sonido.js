@@ -1,6 +1,6 @@
 /* Fórmula X · sonido.js — todo el sonido se hace en el aparato: motores, golpes y siete temas que se componen solos con semilla.
    Sale del sintetizador de Turno Cero (del mismo autor), con música nueva y las guías de oído para jugar sin mirar. */
-export const EMISORAS = ['plena', 'montuno', 'noche', 'pizarra', 'autopista', 'maquina', 'duelo'];
+export const EMISORAS = ['plena', 'montuno', 'noche', 'pizarra', 'autopista', 'maquina', 'duelo', 'salina'];
 const NOTA = n => 440 * 2 ** ((n - 69) / 12);
 /* tempo, tono, acordes (grados), escala, y qué suena en 16 pasos: b bombo, c caja, h platillo, g güiro */
 const E = {
@@ -11,6 +11,7 @@ const E = {
   autopista: { bpm: 132, tono: 40, esc: [0, 2, 3, 5, 7, 9, 10], ac: [0, 0, 5, 6], b: '1000001010000010', c: '0000100000001000', h: '1010101010101010', bajo: '1011101110111011', onda: 'sawtooth', arp: 0.3, corte: 2300, sucio: 1 },
   maquina: { bpm: 140, tono: 45, esc: [0, 2, 3, 5, 7, 8, 10], ac: [0, 5, 2, 6], b: '1000100010001000', c: '0000100000001000', h: '0010001000100011', bajo: '0111011101110111', onda: 'sawtooth', arp: 0.9, corte: 3000 },
   duelo: { bpm: 118, tono: 38, esc: [0, 1, 4, 5, 7, 8, 10], ac: [0, 1, 0, 6], b: '1001000010010010', c: '0000100001001000', h: '1110111011101110', bajo: '1010010010100100', onda: 'square', arp: 0.65, corte: 2000 },
+  salina: { bpm: 126, tono: 41, esc: [0, 2, 3, 5, 7, 8, 10], ac: [0, 5, 2, 6], b: '1000100010001000', c: '0000100000001000', h: '0010001000100010', bajo: '0010001100100011', onda: 'sawtooth', arp: 0.95, corte: 3600 },
 };
 export function crearSonido() {
   let x = null, fin, cap = null, sal, mus, efe, rui, volS = 0.8, volM = 0.6, motor = null, em = null, paso = 0, sig = 0, reloj = 0, azar = 1, mel = [], tenso = 0, cancion = null, calla = false; const r = () => { azar = (azar * 16807) % 2147483647; return azar / 2147483647; };

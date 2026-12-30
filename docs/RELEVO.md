@@ -52,6 +52,9 @@ Versión 1.0.0 en la rama `claude/cool-fermi-6681fn`, sin publicar. El 30‑dic 
 - **Los códigos de evento** empiezan por EX (las seis ligas y quince pistas de antes) o por EY (las de ahora). Si crecen otra vez las listas, hace falta una letra nueva para no dañar los EY.
 - **Rally:** `q.tramo` separa la salida y cada rival lleva su ventaja en `sal`; el puesto se cuenta sin ella. **Resistencia:** la hora corre sola (`q.hora`, `q.ritmo`) y hay boxes.
 - **No hay modos: hay una ciudad.** `J.mundo()` abre o retoma la calle; `terminar(true)` la guarda en `sus` y `olvida()` la suelta antes de cargar un nivel. Los sitios están en `ponLugares()` de `calle.js` y lo que abre cada uno, en `entra()` de `pantallas.js`. Toda pantalla nueva vuelve con `casa()`.
+- **La isla (solo San Juan, andando libre).** `mundo/isla.js` arma relieve, costa, carretera, lago, salar, festival y aeropuerto; `geografia()` se calcula una vez y `alto(x, z)` es el piso que se dibuja y el que se pisa. +z es el norte y +x el oeste. Los niveles de la historia siguen con la ciudad cerrada (`abierta: false`).
+- **Carreras de la isla:** tabla `RUTAS` en `juego/rutas.js`. Una nueva son puntos, un lugar, un premio y su nombre `r_…` en los nueve idiomas. `Calle.cambia('auto' | 'lancha' | 'avion')` cambia de vehículo; al guardar siempre se queda en tierra (`donde()`).
+- **Lejos de la ciudad** se alarga la vista (`lejanias()`); `terminar()` la devuelve a su sitio. Los árboles pesados tienen una versión liviana desde 300 m.
 - `ciudadDe(n)` en `niveles.js` dice en qué ciudad empieza cada capítulo.
 - La interfaz sobria cuelga de `<html data-arte="real">`. Los otros estilos conservan la suya: si cambias una regla, mira los dos.
 - En el shader, `uReal` separa lo realista de lo dibujado.

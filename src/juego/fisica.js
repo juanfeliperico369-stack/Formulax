@@ -15,7 +15,7 @@ export function mover(c, m, dt, e = {}) {
   /* de lado: freno de mano, o frenar girando fuerte y rápido */
   const quiere = m.mano || (fr > 0.5 && Math.abs(c.dir) > 0.55 && vf > 13 && f.der > 0.25), sigue = c.derrape > 0.35 && Math.abs(vl) > 2.4 && gas > 0; c.derrape = lim(c.derrape + (quiere && vf > 8 ? 5.5 : sigue ? -0.55 * (1.2 - f.der) : -3.2) * dt, 0, 1);
   const k = c.derrape * (0.6 + 0.4 * f.der), tope = a * (1 + k * 1.3) / Math.max(4, Math.abs(vf)), gi = f.giro * lim(Math.abs(vf) / 7, 0, 1) * (1 + k * 0.35), yaw = lim(c.dir * gi, -tope, tope) * (vf < -0.5 ? -1 : 1); c.h += yaw * dt;
-  vf += ac * dt - Math.abs(yaw) * Math.abs(vf) * (0.05 + k * 0.1) * dt; const suelta = mez(9.5, 0.75, k) * gomas * piso; vl *= Math.exp(-suelta * dt);
+  vf += ac * dt - Math.abs(yaw) * Math.abs(vf) * (0.05 + k * 0.1) * dt; const suelta = mez(9.5, 0.75, k) * gomas * piso * (e.resbala ?? 1); vl *= Math.exp(-suelta * dt);
   const s2 = Math.sin(c.h), c2 = Math.cos(c.h); /* la velocidad conserva su rumbo: el carro gira y la inercia lo sigue */
   const wx = sh * vf + ch * vl, wz = ch * vf - sh * vl; let nf = wx * s2 + wz * c2, nl = wx * c2 - wz * s2; nl *= Math.exp(-suelta * dt); const nv = Math.hypot(vf, vl), cor = Math.hypot(nf, nl); if (cor > 0.1 && k < 0.5) { const q = mez(1, nv / cor, 0.9); nf *= q; }
   c.vx = s2 * nf + c2 * nl; c.vz = c2 * nf - s2 * nl; c.x += c.vx * dt; c.z += c.vz * dt; c.v = nf; c.lat = nl; c.angulo = Math.atan2(nl, Math.max(1, Math.abs(nf))); c.ax = yaw * nf; c.ay = ac; c.turbo = Math.max(0, c.turbo - dt); c.pega = Math.max(0, c.pega - dt); c.golpe = Math.max(0, c.golpe - dt * 3); return c;
