@@ -37,6 +37,8 @@ Versión 1.0.0 en la rama `claude/cool-fermi-6681fn`, sin publicar. El 30‑dic 
 | Gestos en los bustos 3D (hoy solo la cara en calma; los gestos están en los retratos) | No completado |
 | Empezar entregas, fugas y alcances sin pantalla de carga, en la misma ciudad | Completado (30‑dic) |
 | Carreras en calles cerradas dentro de cada ciudad (tres circuitos por ciudad, sin carga) | Completado (30‑dic) |
+| Andar por ahí con juego: cadena, radares, retos, barrios y persecución con récord | Completado (30‑dic) |
+| Podio en 3D, derrape en pareja, estación en la carretera y encuentro nocturno (salen de `INVESTIGACION.md`) | No completado |
 | Que los capítulos de carrera de la historia también usen esas calles (hoy abren su propia pista) | No completado |
 | Unir a `main` para que salgan la página y las descargas | Del autor |
 | Abrir el APK en un celular real y medir la velocidad | No completado |
@@ -44,6 +46,7 @@ Versión 1.0.0 en la rama `claude/cool-fermi-6681fn`, sin publicar. El 30‑dic 
 | Traducciones revisadas por nativos | No completado |
 
 ## Lo que cuesta descubrir
+- **Andar por ahí:** `src/juego/paseo.js` solo vive en el mundo abierto. `recoge()` lo deja limpio antes de una carrera, un encargo o un viaje; si agregas algo que quede en la escena, quítalo ahí. Los récords van en `P.mejor`: `p.cadena`, `p.fuga`, `p.retos` y `v.<ciudad>.<n>`.
 - **Calles cerradas:** `src/juego/circuito.js`. Un trazado es una lista de esquinas desde el centro; los muros, el choque, los rivales y el piloto salen solos de ahí. No repitas ni cruces una calle en el mismo trazado. `VER=1 npm run -s revisar` muestra tiempo, puesto y golpes de cada circuito.
 - **Encargos dentro del mundo:** `J.jugar` usa la ciudad abierta si es la misma (`Calle.tarea`) y `terminar` la devuelve (`Calle.vuelve`). Todo lo que un reto empieza de cero va en `alista()`; si agregas un campo que cambie la simulación y lo olvidas ahí, la repetición sale distinta. `revisar` lo comprueba en cuatro niveles.
 - **El elenco sale de `taller/`** (Python con numpy, SciPy, scikit-image, Pillow y Blender como módulo `bpy`). `elenco.py` describe a cada persona; `retratar.py` la esculpe y la ilumina; `pintar.py` saca ilustración, vectorial y píxel a `src/juego/caras.js`; `bustos.py` saca el 3D a `src/mundo/bustos.js`; `esculturas.py` saca los bustos de cerca a `src/mundo/esculturas.js`; `lugares.py` hace las escenas. Esos cuatro archivos no se editan a mano.

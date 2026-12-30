@@ -295,3 +295,13 @@ textarea{width:100%;background:var(--piz2);border:2px solid var(--suave);border-
 @media (orientation:landscape) and (max-height:560px){.charla{top:calc(max(8px,env(safe-area-inset-top)) + 52px);width:min(430px,calc(100% - 330px));padding:8px 10px}.resp{min-height:44px}}
 /* en teléfonos de 360 los mandos se encogen un poco para que ninguno pise a otro */
 @media (max-width:411px) and (orientation:portrait){.tb{--t:calc(82px*var(--tb,1)*.82)}.tb.freno{--t:calc(104px*var(--tb,1)*.82)}.tb.gas{right:calc(max(16px,env(safe-area-inset-right)) + 104px*var(--tb,1)*.82 + 12px)}.tb.poder{bottom:calc(26px + 104px*var(--tb,1)*.82 + 14px + env(safe-area-inset-bottom));--t:calc(74px*var(--tb,1)*.86)}.charla{padding:8px 10px;gap:6px 10px;top:calc(max(10px,env(safe-area-inset-top)) + 172px)}.resp{min-height:44px;padding:4px 10px}}
+
+/* ── andar por ahí: el barrio al que se entra, la cadena y quien viene detrás ── */
+.barrio{position:absolute;right:max(16px,env(safe-area-inset-right));top:43%;font:700 1.5em/1 var(--tit);color:var(--tiza);text-shadow:0 1px 3px #000c,0 0 16px #0009;opacity:0;text-align:right;max-width:60vw}.barrio.ya{animation:barrio 3.4s ease both}@keyframes barrio{0%{opacity:0;transform:translateX(18px)}12%,76%{opacity:1;transform:none}100%{opacity:0}}
+[data-arte=real]:not([data-lengua=hi],[data-lengua=ja],[data-lengua=zh]) .barrio{font-style:italic}
+.tablero .grande.sube{color:var(--sol)}
+.ojos{position:absolute;inset:0}.ojos i{position:absolute;width:38px;height:32px;background:linear-gradient(90deg,#ff2b43 47%,#fff 47% 53%,#2f86ff 53%);clip-path:polygon(50% 0,100% 100%,50% 74%,0 100%)}.ojos i[hidden]{display:none}
+@media (orientation:landscape){.barrio{top:auto;bottom:max(16px,env(safe-area-inset-bottom));right:auto;left:50%;translate:-50% 0;text-align:center}}
+.tablero .aviso.salta{border:0}.tablero .aviso.salta:not(.oro,.mal){color:#fffdf2}[data-arte=real] .tablero .aviso.salta.larga{background:#0c1013d1;padding:7px 12px;border-radius:2px}
+@media (prefers-reduced-motion:reduce){.barrio.ya{animation:barrio 3.4s steps(1,end) both}}
+@media (orientation:landscape) and (max-height:560px){[data-arte=real] .luces{top:112px}}
