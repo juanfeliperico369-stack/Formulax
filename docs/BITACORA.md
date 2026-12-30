@@ -32,3 +32,4 @@
 | 30‑dic‑2026 | Segunda investigación con partidas reales de las referencias. Al mundo abierto entran la cadena de habilidad, los radares, los retos en la vía, los barrios con nombre y la persecución con tiempo y récord. Los avisos largos ya se leen de día y de noche |
 | 30‑dic‑2026 | Podio en 3D sobre la misma pista. Derrape en pareja en las cuatro ciudades. Creador completo: plano que se arrastra y se guarda como lámina, fórmulas de ingeniería con nombre, seis reglajes y piezas visibles para cualquier carro. Partidas y códigos viejos siguen sirviendo |
 | 30‑dic‑2026 | Mandos nuevos: siete volantes según el vehículo, pedales, palanca de mano, X con su carga y una sola leva en los arrancones. Se enseñan solos y dicen su nombre |
+| 30‑dic‑2026 | Reporte completo. Los cien niveles simulados de nuevo: se pasan todos. En vertical, la torre de posiciones espera a que pasen el aviso y el semáforo |

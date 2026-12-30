@@ -3,7 +3,7 @@
 
 | Qué | Cómo se comprobó |
 |---|---|
-| 100 niveles y 60 encargos sin fin | Un piloto automático de un solo dedo pasó todos, salvo el 93, que depende de cuándo se frena y se pasó en otra corrida |
+| 100 niveles y 60 encargos sin fin | Un piloto automático de un solo dedo pasó los cien el 30‑dic, con todo lo nuevo adentro |
 | 9 idiomas con la misma estructura | `npm run revisar`; ruso, hindi, japonés, francés y español vistos en pantalla |
 | Web, Windows, Mac y Linux se compilan en GitHub | La corrida de ensayo |
 | Los dos finales y los créditos | Vistos en pantalla, con una última carrera acortada para la prueba |
@@ -29,9 +29,9 @@
 | Karts, rally, turismos y resistencia | El piloto automático corrió las 32 fechas y terminó todas; gana casi siempre, como en las demás ligas. Vistas en pantalla de día, de noche, acostadas y en vertical |
 | Muro en 3D | Visto en seis ligas, en vertical, acostado y escritorio. Dos carreras completas hasta las cuentas, sin errores y con la memoria devuelta. En 125 primeras temporadas mandando igual, se gana la liga el 33 %, frente al 45 % del muro anterior; no usa la clasificación ni el motor, que ayudan |
 | Códigos de eventos de antes | Se leen igual con las ligas nuevas |
-| Archivo | El HTML pesa 5,1 MB; antes de esta ronda, 3,1. El aumento son los diez bustos 3D |
+| Archivo | El HTML pesa 5,4 MB. Lo que más ocupa son los diez bustos 3D |
 
-Los cien niveles no se volvieron a simular: ni la física ni los rivales de la historia cambiaron en esta ronda.
+Los cien niveles se volvieron a simular al cierre del 30‑dic y todos se pasan. El resumen al día está en `REPORTE.md`.
 
 ## Lo que no se ha comprobado
 - El estilo real en un celular: es más exigente que los dibujados y no se ha medido.

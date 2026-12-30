@@ -18,7 +18,7 @@
 | Juego completo desde cero, nunca demo | 100 niveles, dos finales, sin fin y ciudad libre | Completado; faltan sus comentarios |
 | 3D con estilo 2D y píxel, novela gráfica | Estilo real y cinco estilos dibujados | Completado |
 | Panorámica, cenital, general y tercera | Tercera, cenital, panorámica y cabina | Completado |
-| Carros, motos y aviones | 38 vehículos en once clases | Completado |
+| Carros, motos y aviones | 136 vehículos en diecisiete clases | Completado |
 | Óvalo, monoplazas, calle | Temporadas 6, 8, 9 y el resto | Completado |
 | Mundo abierto con personaje a pie | Cuatro ciudades: bajarse, caminar, cambiar de carro, encargos | Completado; sin interiores |
 | Historia del corredor retirado y su alumno | Diez temporadas de cómic | Completado |
@@ -55,6 +55,7 @@
 | Podio en 3D y derrape en pareja (30‑dic) | `podio.js`, sobre la misma pista y con los mismos carros; `pareja.js`, en las cuatro ciudades | Completado |
 | Crear fórmulas para autos, planos, tuneo: un editor y creador completo (30‑dic) | Tres hojas nuevas en la mesa de diseño, tuneo en todos los carros propios, lámina para guardar. `CREADOR.md` | Completado |
 | Diseño de controles más detallado y original, sumamente intuitivo (30‑dic) | Los mandos son las piezas de cada vehículo, con nombre y enseñanza en el momento. `MANDOS.md` | Completado; falta sentirlos en un teléfono real |
+| Reporte completo y entrega de todo (30‑dic) | `REPORTE.md` | Completado |
 | Todo en un solo HTML | `dist/PuntoDeFuga-TODO.html` | Completado |
 | Compartir la skill | En los repositorios con carpeta de skills | Completado |
 | Pasar a un repositorio privado | Guía en `ARCHIVO-PRIVADO.md` | Del autor: decidir cuándo |
