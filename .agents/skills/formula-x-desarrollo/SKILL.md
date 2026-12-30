@@ -58,3 +58,5 @@ Estados en `docs/PLAN-VIVO.md`, una línea en `docs/BITACORA.md`, `docs/RELEVO.m
 **El rendimiento:** `docs/OPTIMIZACION.md`. Lo repetido y quieto se pone con `plantadas()`, no con `instancias()`. Lo que se mueve en grupo pregunta `SE_VE.f` antes de dibujarse. Las geometrías llevan índice. Lo quieto entra solo a la caché de sombras.
 
 **El movimiento de la gente:** `docs/MOVIMIENTO.md`. Las curvas viven en `src/mundo/movimiento.js` y las usan `andar()` y la multitud (`GENTE_GLSL`). Quien baila lleva `baila: 1` en `crearPersona`.
+
+**El mundo híbrido:** `docs/HIBRIDO.md`. Efectos dibujados en `src/mundo/dibujo.js` (se usan por `Efectos`), señales, tiendas, murales y pantallas en `src/mundo/rotulo.js`, charlas en `src/juego/charla.js` con sus frases en `ch` de cada idioma, siempre agregando al final. Una superficie horizontal enorme se parte en baldosas: con triángulos de kilómetros la profundidad falla.

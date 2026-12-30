@@ -2,7 +2,7 @@
    hoja final que entinta los bordes y cambia el estilo entero: cómic, píxel, pizarra, tinta y plano. */
 import * as T from '../motor/three.module.min.js';
 import { hex } from '../nucleo/util.js';
-import { GENTE_GLSL } from './movimiento.js';
+import { GENTE_GLSL, GESTO } from './movimiento.js';
 import { RUIDO, CIELO, Luces, crearMotas, momento, TONO } from './luz.js';
 T.ColorManagement.enabled = false;
 
@@ -69,6 +69,8 @@ float sombraSol(vec3 n){
 #endif
 }
 /* cáusticas: donde se cruzan dos olas */
+/* luz difusa del cielo. En el cenit el rumbo no existe y una nada de relieve lo hacía saltar de un lado a otro: el piso en sombra salía manchado como agua */
+vec3 cieloD(vec3 v,float l){ v=normalize(v); float k=smoothstep(.86,.97,v.y); vec3 c=k<1.?textureLod(uEnv,aPano(v),l).rgb:vec3(0.); if(k>0.) c=mix(c,.5*(textureLod(uEnv,aPano(vec3(.3,.954,.001)),l).rgb+textureLod(uEnv,aPano(vec3(-.3,.954,.001)),l).rgb),k); return c; }
 float causticas(vec2 p){ float a=texture(uPBR,vec3(p*.13+uTiempo*.021,4.)).a,b=texture(uPBR,vec3(p*.17-uTiempo*.017+.4,4.)).a; return smoothstep(.055,.012,abs(a-b)); }
 void main(){ vec3 c=vC*uTinte; vec3 n=normalize(vN);
 #ifdef DOUBLE_SIDED
@@ -97,11 +99,11 @@ void main(){ vec3 c=vC*uTinte; vec3 n=normalize(vN);
  /* sombra: la penumbra se imprime con puntos que crecen, no se difumina */
  float sol=sombraSol(n); float pen=1.-sol; pen=mix(pen,smoothstep(pen*.78+.05,pen*.78-.05,lp),uTrama*step(.02,pen)*step(pen,.98)*dc);
  float ln=mix(luz,dot(nd,uSol),viva?.5:.62); if(viva) ln=(ln+.4)/1.25; float som=1.-smoothstep(-.02,.06,ln-.12); float media=1.-smoothstep(.0,.05,ln-.5); som=max(som,pen*(.35+.65*uFuerza)); vec3 fria=uSombra*1.25+.12;
- vec3 rell=textureLod(uEnv,aPano(normalize(nd+vec3(0.,.25,0.))),5.).rgb; rell/=max(max(rell.r,max(rell.g,rell.b)),.05); vec3 osc=c*mix(fria*mix(vec3(1.),rell*1.12,.45),vec3(1.),.22); float suave_=t>2.5&&t<5.5?mix(.55,.8,pen):.92;
+ vec3 rell=cieloD(nd+vec3(0.,.25,0.),5.); rell/=max(max(rell.r,max(rell.g,rell.b)),.05); vec3 osc=c*mix(fria*mix(vec3(1.),rell*1.12,.45),vec3(1.),.22); float suave_=t>2.5&&t<5.5?mix(.55,.8,pen):.92;
  float peso=som+(1.-som)*media*punto*.55*uTrama; vec3 col=mix(c*mix(vec3(1.03),uLuzC*1.06,.3*uFuerza),osc,clamp(peso,0.,1.)*(1.-brilla)*suave_); float claro=1.-som;
  if(uReal>.5){ /* luz continua: sol, cielo por arriba, rebote del suelo por abajo */
   float pozo=0.; if(uNoche>.2&&uFarolR.z>0.){ vec4 f=texture2D(uFarol,(vW.xz-uFarolR.xy)*uFarolR.zw); pozo=uNoche*(.2+1.1*f.r*exp(-max(0.,abs(vW.y-uFarolY.x-f.g*uFarolY.y)-3.)*.3)); } else if(uNoche>.2){ vec2 z=abs(fract(vW.xz/26.)-.5)*2.; pozo=uNoche*exp(-max(0.,vW.y-3.)*.22)*(.35+.65*exp(-dot(z,z)*2.2)); }
-  float dif=clamp(viva?ln:dot(nd,uSol),0.,1.)*(1.-pen); vec3 ci=textureLod(uEnv,aPano(normalize(nd+vec3(0.,.35,0.))),6.).rgb; vec3 reb=mix(uBruma,uSombra,.5)*.34; vec3 am=mix(reb,ci,.5+.5*nd.y)*(.86+.1*uNoche)+uSombra*.12; if(uReal>.5) am=mix(vec3(dot(am,vec3(.3,.6,.1))),am,via||marca?.3:.6); col=c*(am+mix(vec3(1.),uLuzC,.55)*dif*(.86*uFuerza+.06)); col+=c*(vec3(1.,.7,.4)*pozo*(.55+.45*abs(n.y))+vec3(.1,.13,.2)*uNoche); col=mix(col,c,brilla); claro=smoothstep(0.,.35,dif); som=1.-claro; }
+  float dif=clamp(viva?ln:dot(nd,uSol),0.,1.)*(1.-pen); vec3 ci=cieloD(nd+vec3(0.,.35,0.),6.); vec3 reb=mix(uBruma,uSombra,.5)*.34; vec3 am=mix(reb,ci,.5+.5*nd.y)*(.86+.1*uNoche)+uSombra*.12; if(uReal>.5) am=mix(vec3(dot(am,vec3(.3,.6,.1))),am,via||marca?.3:.6); col=c*(am+mix(vec3(1.),uLuzC,.55)*dif*(.86*uFuerza+.06)); col+=c*(vec3(1.,.7,.4)*pozo*(.55+.45*abs(n.y))+vec3(.1,.13,.2)*uNoche); col=mix(col,c,brilla); claro=smoothstep(0.,.35,dif); som=1.-claro; }
  /* dispersión subsuperficial: la luz atraviesa hojas, piel y tela cuando el sol está detrás */
  if(viva){ float tr=pow(max(dot(-V,uSol),0.),2.)*(1.-pen)*uFuerza; tr=mix(floor(tr*3.+punto*.6*uTrama+.25)/3.,tr*.7,uReal); col=mix(col,c*c*vec3(1.9,1.7,1.)+c*.42,clamp(tr,0.,1.)*.8*(1.-.6*uNoche)); }
  /* brillo del sol según la rugosidad, y reflejos del cielo panorámico */
@@ -121,6 +123,7 @@ void main(){ vec3 c=vC*uTinte; vec3 n=normalize(vN);
  /* dispersión atmosférica: la bruma se calienta hacia el sol, se enfría al otro lado y se asienta en lo bajo */
  float mie=pow(max(dot(-V,uSol),0.),5.); vec3 bru=mix(uBruma,uBruma*.72+uLuzC*.34,mie*.8*uFuerza); bru=mix(bru,mix(bru,uA_,.16),1.-mie); float br=smoothstep(uLejos*.3,uLejos,vD+max(0.,uFoco.y-vW.y)*4.); br=mix(floor(br*7.+punto*.8*uTrama)/7.,br,uReal); col=mix(col,bru,clamp(br,0.,1.));
  gl_FragColor=vec4(col,mix(id,.05,step(.72,br))); }`.replace('uA_', 'uA').replace('uBano; uniform vec2', 'uBano,uA; uniform vec2');
+export const nivelDe = () => Math.max(0, NIVEL);
 const TODOS = []; let NIVEL = 0; const REALISTA = { cielo: new T.Color(0.2, 0.42, 0.72), bajo: new T.Color(0.74, 0.8, 0.86), frio: new T.Color(0.2, 0.24, 0.34), alta: new T.Color(0.012, 0.02, 0.045), ciudad: new T.Color(0.13, 0.1, 0.095), luna: new T.Color(0.5, 0.58, 0.72) };
 export function material(mas = {}) {
   const m = new T.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, uniforms: { ...U, uTinte: { value: new T.Color(1, 1, 1) } }, side: mas.doble ? T.DoubleSide : T.FrontSide });
@@ -189,10 +192,10 @@ export function instancias(geo, lista, m = MAT.todo) {
 export const SE_VE = { f: () => true }; /* ¿se ve o da sombra?: lo pregunta lo que se mueve antes de pedir dibujo */
 const REPARTOS = new Set(), LEJOS = [30, 48, 75];
 export function instanciasDos(cerca, lejos, lista, m) {
-  const A = instancias(cerca, lista, m), B = instancias(lejos, lista, m), M = A.instanceMatrix.array.slice(), C = A.instanceColor.array.slice(), rad = Math.max(...[cerca, lejos].map(g => (g.boundingSphere || g.computeBoundingSphere(), g.boundingSphere.center.length() + g.boundingSphere.radius))), E = lista.map(q => rad * Math.max(q.sx ?? q.s ?? 1, q.sy ?? q.s ?? 1, q.sz ?? q.s ?? 1)); A.userData.fijo = B.userData.fijo = true;
+  const A = instancias(cerca, lista, m), B = instancias(lejos, lista, m), M = A.instanceMatrix.array.slice(), C = A.instanceColor.array.slice(), rad = Math.max(...[cerca, lejos].map(g => (g.boundingSphere || g.computeBoundingSphere(), g.boundingSphere.center.length() + g.boundingSphere.radius))), E = lista.map(q => rad * Math.max(q.sx ?? q.s ?? 1, q.sy ?? q.s ?? 1, q.sz ?? q.s ?? 1)), S = new Uint8Array(lista.length); A.userData.fijo = B.userData.fijo = true;
   A.userData.reparte = (o, nivel, ve, ex, ez) => {
     const d = LEJOS[nivel] ** 2; let a = 0, b = 0;
-    for (let i = 0; i < lista.length; i++) { const x = M[i * 16 + 12] + o[12], z = M[i * 16 + 14] + o[14]; if (!ve(x, M[i * 16 + 13] + o[13], z, E[i])) continue; if ((x - ex) ** 2 + (z - ez) ** 2 < d) copia(A, a++, M, C, i); else copia(B, b++, M, C, i); }
+    for (let i = 0; i < lista.length; i++) { const x = M[i * 16 + 12] + o[12], z = M[i * 16 + 14] + o[14]; if (!ve(x, M[i * 16 + 13] + o[13], z, E[i])) continue; /* para volver al sencillo hay que alejarse un doce por ciento más: así no parpadea en el borde */ if ((S[i] = (x - ex) ** 2 + (z - ez) ** 2 < d * (S[i] ? 1.25 : 1) ? 1 : 0)) copia(A, a++, M, C, i); else copia(B, b++, M, C, i); }
     sube(A, a); sube(B, b); A.visible = a > 0; B.visible = b > 0;
   };
   A.userData.reparte.de = A; REPARTOS.add(A.userData.reparte); return [A, B];
@@ -277,7 +280,7 @@ export class Vista {
     const g = this.motas.material.uniforms; g.uTipo.value = ll ? 1 : m.noche > 0.5 ? 2 : 0; const k = 1 + U.uHDR.value; ll ? g.uCol.value.setRGB(0.86, 0.92, 0.96) : m.noche > 0.5 ? this.lugar === 'neon' ? g.uCol.value.setRGB(0.4 * k, 1 * k, 0.95 * k) : g.uCol.value.setRGB(1 * k, 0.86 * k, 0.4 * k) : g.uCol.value.setRGB(1, 0.97, 0.86); this.motas.geometry.instanceCount = ll ? (this.nivel ? 420 : 200) : this.nivel ? 130 : 60;
   }
   pinta(dt) {
-    if (!this.escena) { SE_VE.f = () => true; return; } const u = this.f.uniforms, E = this.escena, C = this.cam, L = this.luces; u.uT.value += dt; U.uTiempo.value += dt; u.uEstilo.value = this.estilo; u.uCerca.value = C.near; u.uLejosC.value = C.far; U.uTrama.value = this.estilo === 0 ? 1 : 0; U.uReal.value = this.estilo === 5 ? 1 : 0; if (this.cielo.parent !== E) E.add(this.cielo, this.motas);
+    if (!this.escena) { SE_VE.f = () => true; return; } const u = this.f.uniforms, E = this.escena, C = this.cam, L = this.luces; u.uT.value += dt; U.uTiempo.value += dt; u.uEstilo.value = this.estilo; u.uCerca.value = C.near; u.uLejosC.value = C.far; U.uTrama.value = this.estilo === 0 ? 1 : 0; U.uReal.value = this.estilo === 5 ? 1 : 0; GESTO.doce = this.estilo !== 5; if (this.cielo.parent !== E) E.add(this.cielo, this.motas);
     this.reloj(dt); L.cielo(dt); C.updateMatrixWorld(); E.matrixWorldAutoUpdate = false; E.updateMatrixWorld(); /* una sola vez por cuadro, no una por pasada */ if (E !== this.previa) { this.previa = E; this.alumbra(E); this.rec = null; L.olvida(); } if (this.nivel > 0) L.centra(C); this.recorta(E, C); const m = this.motas.material.uniforms; m.uT.value += dt; m.uCentro.value.set(0, 0, -11).applyMatrix4(C.matrixWorld);
     if (this.nivel > 0) L.sombrea(E); if (this.nivel > 1) { const via = this.suelo && U.uMojado.value > 0.2, y = via ? U.uFoco.value.y : this.agua; if (y != null) L.refleja(E, C, y, via ? 4 : 5); else U.uEspQ.value = 0; }
     this.vp.multiplyMatrices(C.projectionMatrix, C.matrixWorldInverse); u.uIVP.value.copy(this.vp).invert(); if (this.corte > 0) { this.vpa.copy(this.vp); this.corte--; } u.uBarrido.value = this.borron && dt > 0 ? Math.min(1, 0.0085 / dt) : 0;
@@ -301,5 +304,5 @@ export class Vista {
   /* la nitidez baja sola si el aparato no alcanza; la velocidad del juego nunca depende de esto */
   regular(dt) { if (!this.auto || document.hidden) return; this.acum += dt; this.n++; if (this.acum < 1.6) return; const m = this.acum / this.n; this.acum = this.n = 0; const e = this.escala; if (m > 1 / 38 && e < 0.8 && this.nivel > 0) { this.grafica(this.nivel - 1); this.escala = 1; this.baja?.(this.nivel); } else if (m > 1 / 38 && e > 0.45) this.escala = Math.max(0.45, e * 0.84); else if (m < 1 / 57 && e < 1) this.escala = Math.min(1, e * 1.06); if (Math.abs(e - this.escala) > 0.01) this.medir(); this.fps = Math.round(1 / m); }
 }
-export function soltar(o) { o?.traverse(q => { if (q.geometry && !q.geometry.fija) q.geometry.dispose(); if (q.isInstancedMesh) q.dispose(); if (q.userData.reparte) REPARTOS.delete(q.userData.reparte); }); }
+export function soltar(o) { o?.traverse(q => { if (q.geometry && !q.geometry.fija) q.geometry.dispose(); if (q.isInstancedMesh) q.dispose(); q.userData.suelta?.(); if (q.userData.reparte) REPARTOS.delete(q.userData.reparte); }); }
 export { T };

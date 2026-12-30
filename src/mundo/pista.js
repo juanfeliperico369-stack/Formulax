@@ -3,6 +3,7 @@
 import { T, Forma, MAT, U, instancias } from './arte.js';
 import { azar, lim, mez, suave, TAU } from '../nucleo/util.js';
 import { arboles, edificio, hito, matas } from './decorado.js';
+import { Panel } from './rotulo.js';
 
 const PASO = 4;
 /* Trazados propios: puntos en una hoja de 100 × 100 y cuántos metros mide cada unidad. No copian ningún circuito real. */
@@ -104,7 +105,7 @@ export function levantar(p, amb, d = {}) {
   if (!d.pista && !ter) pon(franja(p, -0.12, 0.12, 0.05, 0.05, amb.linea, 9, i => i % 4 < 2), MAT.calco);
   /* la meta, a cuadros */
   const meta = new Forma(), s0 = p.cerrada ? 0 : p.largo - 40; for (let k = 0; k < 2; k++) for (let j = 0; j < 10; j++) { const a = -W + j * W / 5, q = [punto(p, s0 + k, a), punto(p, s0 + k, a + W / 5), punto(p, s0 + k + 1, a + W / 5), punto(p, s0 + k + 1, a)].map(v => [v.x, v.y + 0.07, v.z]); meta.quad(q[0], q[1], q[2], q[3], (j + k) % 2 ? 0x15131c : 0xffffff, 9); } pon(meta, MAT.calco);
-  const arco = new Forma(), m0 = punto(p, s0), ga = Math.atan2(m0.tx, m0.tz); for (const l of [-1, 1]) { const q = punto(p, s0, l * (B + 0.6)); arco.caja(q.x, q.y - 1, q.z, 0.7, 8.5, 0.7, 0x2a2436); } arco.caja(m0.x, m0.y + 6.2, m0.z, B * 2 + 2, 1.7, 0.5, 0xf4c534, 9, ga); for (let i = 0; i < 12; i++) { const q = punto(p, s0, -B + (i + 0.5) * B / 6); arco.caja(q.x, q.y + 6.4 + (i % 2) * 0.65, q.z, B / 6, 0.65, 0.56, 0x1a1624, 9, ga); } pon(arco);
+  const arco = new Forma(), m0 = punto(p, s0), ga = Math.atan2(m0.tx, m0.tz); for (const l of [-1, 1]) { const q = punto(p, s0, l * (B + 0.6)); arco.caja(q.x, q.y - 1, q.z, 0.7, 8.5, 0.7, 0x2a2436); } arco.caja(m0.x, m0.y + 6.2, m0.z, B * 2 + 2, 1.7, 0.5, 0xf4c534, 9, ga); for (let i = 0; i < 12; i++) { const q = punto(p, s0, -B + (i + 0.5) * B / 6); arco.caja(q.x, q.y + 6.4 + (i % 2) * 0.65, q.z, B / 6, 0.65, 0.56, 0x1a1624, 9, ga); } arco.caja(m0.x, m0.y + 7.95, m0.z, 5.2, 1.5, 0.4, 0x15181b, 9, ga); pon(arco); const panel = new Panel(g, [[m0.x - m0.tx * 0.23, m0.y + 8.7, m0.z - m0.tz * 0.23, ga + Math.PI]], 4.9, 1.225, 4);
   /* el terreno: baja la vía y se levanta lejos de ella */
   let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9, ym = 1e9; for (let i = 0; i < p.M; i++) { x0 = Math.min(x0, p.X[i]); x1 = Math.max(x1, p.X[i]); z0 = Math.min(z0, p.Z[i]); z1 = Math.max(z1, p.Z[i]); ym = Math.min(ym, p.Y[i]); }
   const O = 330, NX = 64, NZ = 64, H = new Float32Array((NX + 1) * (NZ + 1)), D = new Float32Array(H.length), px = i => x0 - O + (x1 - x0 + 2 * O) * i / NX, pz = i => z0 - O + (z1 - z0 + 2 * O) * i / NZ, mar = d.mar, cerro = d.cerros ?? 0;
@@ -127,7 +128,7 @@ export function levantar(p, amb, d = {}) {
   const fl = new Forma(); for (const c of p.curvas) for (let k = 0; k < 3; k++) { const q = punto(p, c.sa + (k - 1) * 9, -c.dir * (B + 0.9)), a = Math.atan2(q.tx, q.tz); fl.caja(q.x, q.y - 0.5, q.z, 0.2, 2.6, 0.2, 0x2a2436, 9); fl.caja(q.x, q.y + 1.5, q.z, 2.6, 1.3, 0.16, 0x1f2f2c, 9, a); const e = -c.dir; for (let t = 0; t < 2; t++) { const x = e * (t * 0.9 - 0.7); for (const s of [1, -1]) { const P = (u, v) => [q.x + Math.cos(a) * u - Math.sin(a) * 0.1, q.y + 2.15 + v, q.z - Math.sin(a) * u - Math.cos(a) * 0.1]; const Q = [P(x, 0), P(x + e * 0.3, 0), P(x - e * 0.15, 0.5 * s), P(x - e * 0.45, 0.5 * s)]; fl.quad(Q[0], Q[1], Q[2], Q[3], 0xf7f4e6, 11); fl.quad(Q[3], Q[2], Q[1], Q[0], 0xf7f4e6, 11); } } } if (fl.p.length) pon(fl, dos);
   /* el pasto de la orilla. Usa su propio azar para no mover nada de lo demás */
   const rp = azar('pasto' + (d.semilla ?? 1)), mt = []; for (let i = 0; i < (amb.pelado ? 0 : 1100); i++) { const u = rp(), t = 0.04 + rp() * rp() * 0.4, l = (rp() < 0.5 ? -1 : 1) * (B + 0.4 + t * 9), q = punto(p, rp() * p.largo, l); mt.push({ x: q.x, y: q.y - 7 * t - 0.12, z: q.z, s: 0.6 + u * 0.9, g: u * 40, c: mezcla(amb.suelo2, amb.suelo, rp() * 0.55) }); } if (mt.length) g.add(matas(mt));
-  return { grupo: g, agua: mar ? ym - 5 : null, altura, limites: [x0, x1, z0, z1] };
+  return { grupo: g, panel, agua: mar ? ym - 5 : null, altura, limites: [x0, x1, z0, z1] };
 }
 export const hexa = h => typeof h === 'number' ? [(h >> 16 & 255) / 255, (h >> 8 & 255) / 255, (h & 255) / 255] : h;
 export function mezcla(a, b, t) { const x = hexa(a), y = hexa(b); return x.map((v, i) => mez(v, y[i], t)); }

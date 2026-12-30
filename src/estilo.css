@@ -287,3 +287,11 @@ textarea{width:100%;background:var(--piz2);border:2px solid var(--suave);border-
 @media (orientation:portrait){[data-arte=real] .luces{top:33%}}
 
 .ficha .frase{margin:6px 0 0;text-align:start;font-size:1.15rem;line-height:1.35}
+
+/* la charla: quién habla, lo que dice y dos respuestas, sin tapar el camino ni los mandos */
+.charla{position:absolute;top:calc(max(10px,env(safe-area-inset-top)) + 178px);left:50%;translate:-50%;width:min(470px,calc(100% - 24px));display:grid;grid-template-columns:62px 1fr;gap:8px 12px;padding:10px 12px;border-radius:10px;background:#12151af0;color:#f4f1e6;pointer-events:auto;text-align:start;box-sizing:border-box;-webkit-text-stroke:0;text-shadow:none;border-inline-start:4px solid var(--rojo)}.charla[hidden]{display:none}
+.charla>.retrato{width:62px;height:70px;overflow:hidden;border-radius:6px;background:#2b3138}.charla p{margin:2px 0 0;font:500 1rem/1.35 var(--texto,inherit)}.charla b{font:700 .95rem/1.2 var(--tit);letter-spacing:.03em;color:var(--sol)}.charla div>small{display:block;margin-top:5px;font:600 .95rem/1.3 var(--tit);color:#ffd77a}
+.resp{grid-column:1/-1;display:flex;align-items:center;gap:10px;min-height:46px;padding:6px 12px;border:1px solid #ffffff38;border-radius:8px;background:#ffffff14;color:inherit;font:600 1rem/1.25 var(--texto,inherit);text-align:start;cursor:pointer;box-shadow:none}.resp:hover,.resp:active{background:#ffffff30}.resp i{font:700 .95rem/1.5 var(--tit);width:1.5em;text-align:center;border:1px solid #ffffff66;border-radius:4px;flex:none}.resp span{flex:1}.resp:disabled{opacity:.5}
+@media (orientation:landscape) and (max-height:560px){.charla{top:calc(max(8px,env(safe-area-inset-top)) + 52px);width:min(430px,calc(100% - 330px));padding:8px 10px}.resp{min-height:44px}}
+/* en teléfonos de 360 los mandos se encogen un poco para que ninguno pise a otro */
+@media (max-width:411px) and (orientation:portrait){.tb{--t:calc(82px*var(--tb,1)*.82)}.tb.freno{--t:calc(104px*var(--tb,1)*.82)}.tb.gas{right:calc(max(16px,env(safe-area-inset-right)) + 104px*var(--tb,1)*.82 + 12px)}.tb.poder{bottom:calc(26px + 104px*var(--tb,1)*.82 + 14px + env(safe-area-inset-bottom));--t:calc(74px*var(--tb,1)*.86)}.charla{padding:8px 10px;gap:6px 10px;top:calc(max(10px,env(safe-area-inset-top)) + 172px)}.resp{min-height:44px;padding:4px 10px}}

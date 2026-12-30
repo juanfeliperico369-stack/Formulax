@@ -7,6 +7,7 @@ const CICLO = {
   corre: { cad: [0.2811, 0.1934, -0.5381, 0.0507, 0.0674, -0.0094, 0.0307, -0.0044, -0.0044, -0.0036, -0.0051, -0.0027, 0.0011], rod: [0.9339, -0.5308, -0.2759, 0.0999, 0.1698, -0.0623, 0.1123, -0.0319, -0.0106, 0.0015, -0.0048, 0.0026, -0.0037], pie: [-0.5768, 0.6076, -0.1708, 0.0851, 0.0919, -0.0510, 0.0448, -0.0418, -0.0211, -0.0056, -0.0257, 0.0085, -0.0138], hom: [-0.0015, -0.4322, 0.1700, 0.0134, -0.0036, 0.0021, -0.0022], cod: [1.7544, 0.0089, 0.0369, 0.0699, -0.0385] },
 };
 const TAU = Math.PI * 2, val = (c, f) => { let s = c[0]; for (let h = 1; 2 * h < c.length; h++) s += c[2 * h - 1] * Math.cos(h * f) + c[2 * h] * Math.sin(h * f); return s; };
+export const GESTO = { doce: false };
 const MUSLO = 0.42, CANILLA = 0.37, liso = (a, b, x) => { x = lim((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
 /* dónde queda la planta: lo más bajo entre talón y punta, contado desde la cadera */
 const planta = (h, k, p) => { const y = -MUSLO * Math.cos(h) - CANILLA * Math.cos(h - k), s = Math.sin(p), c = Math.cos(p); return y - 0.065 * c + Math.min(-0.07 * s, 0.15 * s); };
@@ -33,6 +34,8 @@ const paso = 0.62 + 0.38 * lim(s / 1.35, 0, 1.2), tr = lim(0.6 + 0.4 * (s - 2.8)
     const f = u.f + i * Math.PI, h = (mz('cad', f) * ab + 0.16 * (1 - ab)) * corto * and + (i ? 1 : -1) * 0.03 * pe * (1 - and), k = Math.max(0, mz('rod', f) * and * corto + (1 - and) * (0.05 + 0.13 * Math.max(0, i ? pe : -pe))), p = mz('pie', f) * and * corto; u.p[i].rotation.x = -h; u.r_[i].rotation.x = k; u.q[i].rotation.x = -p + h - k; alto = Math.max(alto, -planta(h, k, p));
   }
   const fa = (u.f / TAU % 0.5 + 0.5) % 0.5, vuelo = co * (fa > 0.25 ? Math.sin((fa - 0.25) / 0.25 * Math.PI) * 0.06 : 0); u.c.position.y = alto - 0.86 + vuelo; u.c.position.x = 0.014 * Math.cos(u.f) * and * (1 - co) + 0.016 * pe;
+  /* en los estilos dibujados el gesto va a doce poses por segundo, como en papel; piernas y paso siguen a la velocidad de la pantalla para que el pie no patine */
+  if (GESTO.doce) { u.da = (u.da ?? 1) + dt; if (u.da < 1 / 12) return; dt = Math.min(u.da, 0.1); u.da = 0; }
   /* el tronco: gira contra la pelvis, se inclina al correr y respira al estar quieto */
   const gi = Math.cos(u.f); u.t.rotation.set((0.03 + 0.05 * and + 0.12 * co) * and + 0.006 * br, gi * (0.06 + 0.07 * co) * and, -0.02 * pe - 0.014 * gi * and);
   if (u.cab) { let r = 0; if (mira) { r = (mira.rumbo - g.rotation.y) % TAU; if (r > Math.PI) r -= TAU; if (r < -Math.PI) r += TAU; r = Math.abs(r) > 2.1 ? 0 : lim(r, -1.05, 1.05); } else r = 0.22 * Math.sin(u.r * 0.23 + u.k) * (1 - and); u.gc = (u.gc || 0) + (r - (u.gc || 0)) * Math.min(1, dt * 4); u.t.rotation.y += u.gc * 0.3; u.cab.rotation.set(-u.t.rotation.x * 0.8 + 0.02 * br * (1 - and), u.gc * 0.7 - (and ? gi * 0.05 * and : 0), 0.03 * pe); }

@@ -28,6 +28,7 @@ La luz y el sombreado de la escultura los calcula Blender, que es solo la herram
 - **Nada pintado en el suelo que confunda.** Solo la pista, la X, la tiza de la ruta y el paso de peatones.
 - **En los estilos dibujados** la sombra lleva trama y nunca degradado.
 - **La letra:** Sofia Sans Condensed en lo real; Londrina Solid, Balsamiq Sans, Kalam y Jersey 10 en lo dibujado. Todas OFL. Japonés y chino usan la letra del sistema.
+- **Cada técnica con su oficio:** el 3D ocupa, el dibujo cuenta lo que dura un instante, el vector se lee de lejos, el píxel informa y el texto decide (`HIBRIDO.md`).
 
 ## Cómo está hecho
 Todo es propio. El mundo se dibuja con código al jugar; los retratos y las dieciséis escenas se generan antes, en `taller/`, y viajan comprimidos dentro del HTML.
