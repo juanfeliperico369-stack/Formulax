@@ -10,7 +10,7 @@ const nomP = m => m === 'sierra' ? tr('p_propia') : PISTAS[m], estrellas = n => 
 export function listaEventos(p) {
   p.J.muestra(null); const E = P.eventos, B = (...a) => p.boton(...a), ent = el('input', { type: 'text', maxlength: 20, placeholder: 'EX…', 'aria-label': tr('p_codigo'), autocapitalize: 'characters' });
   const trae = () => { const q = leerCodigo(ent.value); if (!q) return p.dice(tr('p_malcod')); E.plan = q; guardar(); mesaEvento(p); };
-  p.pone('equipo.eventos', tr('eventos'), () => p.director(), el('div.estado', {}, el('span', {}, tr('caja') + ' ', el('b', {}, plata(E.caja))), el('span', {}, tr('p_fama') + ' ', el('b', {}, E.fama + '/100'))), el('p.suave', {}, tr('p_txt')),
+  p.pone('equipo.eventos', tr('eventos'), () => p.casa(), el('div.estado', {}, el('span', {}, tr('caja') + ' ', el('b', {}, plata(E.caja))), el('span', {}, tr('p_fama') + ' ', el('b', {}, E.fama + '/100'))), el('p.suave', {}, tr('p_txt')),
     el('div.fila', {}, B(E.plan ? tr('p_seguir') : tr('p_nuevo'), () => { E.plan ||= plan0(); guardar(); mesaEvento(p); }, '.fuerte.grande', { autofocus: true })), el('div.fila', {}, el('label', {}, tr('p_codigo') + ' ', ent), B(tr('p_traer'), trae)),
     E.hist.length ? el('section', {}, el('h2', {}, tr('hechos')), el('ol.agenda', {}, ...E.hist.map(h => el('li', {}, el('div', {}, el('b', {}, nomP(h.m)), el('small', {}, `${tr('c_' + h.c)} · ${h.asis.toLocaleString(lengua())} ${tr('p_personas')}`)), el('span', { 'aria-label': h.gusto + '/5' }, estrellas(h.gusto)), el('b' + (h.deja < 0 ? '.rojo' : ''), {}, plata(h.deja)), h.cod ? B(tr('repetir'), () => { E.plan = leerCodigo(h.cod); guardar(); mesaEvento(p); }) : null)))) : null).querySelector('.bolsa')?.remove();
 }

@@ -20,7 +20,7 @@
 ## Lo nuevo del 30‑dic
 | Qué | Cómo se comprobó |
 |---|---|
-| Tres modos, elenco y ciudades | Vistos en vertical y acostado; sin errores |
+| Mundo único, elenco y ciudades | Vistos en vertical y acostado; sin errores |
 | Escudería nueva | Recorrida en español y ruso. 360 temporadas simuladas por manera de jugar: sin trabajar se queda de quinto o último; un jugador normal gana cerca del 31 % la primera y del 65 % en la segunda y la tercera; en la cuarta aprieta, cerca del 22 %. La simulación no usa la sede ni la puesta a punto, que ayudan |
 | Creador de eventos | Uno celebrado de punta a punta y repetido al volante. Los códigos de todas las pistas y categorías van y vuelven iguales. Sesenta eventos seguidos, con dos maneras de jugar |
 | Estilo real | Cuatro ciudades y varias pistas, de día y de noche. Los otros cinco estilos siguen vivos |

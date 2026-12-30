@@ -13,3 +13,4 @@
 | 30‑dic‑2026 | La IA central recibe el proyecto. Tres modos en la portada, estilo realista, diez personajes esculpidos con sesenta retratos y dieciséis escenas |
 | 30‑dic‑2026 | Historia adulta en nueve idiomas, puente entre universos y dieciséis guiños (`UNIVERSO.md`) |
 | 30‑dic‑2026 | Escudería con puesta a punto, sede, asuntos y carro de seguridad. Creador de eventos. Rivales y cuentas reequilibrados con simulaciones |
+| 30‑dic‑2026 | Fuera los modos: la historia, la escudería, los eventos, el garaje, los encargos y los viajes son sitios de la misma ciudad, con ruta y mapa. Bustos 3D nuevos, sacados de la escultura del retrato |

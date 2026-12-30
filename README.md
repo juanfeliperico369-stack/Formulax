@@ -1,7 +1,7 @@
 # Fórmula X
 Un profesor de matemáticas que dejó de correr. El alumno que robó un carro. Cien niveles alrededor del mundo y una sola pregunta: **¿dónde frenas tú?**
 
-- **Tres modos:** la carrera, con cien niveles y una historia adulta; el director, que lleva una escudería y organiza eventos; y cuatro ciudades libres, a pie o manejando.
+- **Un solo mundo:** cuatro ciudades abiertas donde está todo. Se maneja o se camina hasta el próximo capítulo de una historia adulta de cien, hasta la escudería propia, el autódromo para montar carreras, el garaje o un encargo.
 - **Mundo realista o dibujado:** un estilo real y cinco de cómic, píxel y tinta.
 - **La X:** la marca que dice dónde frenar se calcula en vivo con la física de verdad.
 - **Sin internet, sin cuentas y sin recoger datos.** En nueve idiomas.

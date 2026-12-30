@@ -25,7 +25,7 @@ Continúas **Fórmula X**, un juego de carreras con historia. Repositorio `juanf
 ---
 
 ## Dónde vamos
-Versión 1.0.0 en la rama `claude/cool-fermi-6681fn`, sin publicar. El 30‑dic entraron los tres modos, el estilo realista, el elenco esculpido, el creador de eventos y la historia adulta. El detalle, en `ACTUALIDAD.md`.
+Versión 1.0.0 en la rama `claude/cool-fermi-6681fn`, sin publicar. El 30‑dic entraron el mundo único (el autor no quiere modos separados), el estilo realista, el elenco esculpido, el creador de eventos y la historia adulta. El detalle, en `ACTUALIDAD.md`.
 
 ## Lo que sigue
 | Qué | Estado |
@@ -33,15 +33,19 @@ Versión 1.0.0 en la rama `claude/cool-fermi-6681fn`, sin publicar. El 30‑dic 
 | Corregir lo que diga el autor al jugar | Del autor |
 | Decir si las caras y el mundo realista van por donde quiere | Del autor |
 | Decidir el nombre | Del autor |
-| Más detalle en los bustos 3D: ojos, pelo por mechones y gestos | No completado |
+| Gestos en los bustos 3D (hoy solo la cara en calma; los gestos están en los retratos) | No completado |
+| Empezar entregas, fugas y alcances sin pantalla de carga, en la misma ciudad | No completado |
 | Unir a `main` para que salgan la página y las descargas | Del autor |
 | Abrir el APK en un celular real y medir la velocidad | No completado |
 | Compra y anuncios reales en Android (`LLAVES.md`) | No completado |
 | Traducciones revisadas por nativos | No completado |
 
 ## Lo que cuesta descubrir
-- **El elenco sale de `taller/`** (Python con numpy, SciPy, scikit-image, Pillow y Blender como módulo `bpy`). `elenco.py` describe a cada persona; `retratar.py` la esculpe y la ilumina; `pintar.py` saca ilustración, vectorial y píxel a `src/juego/caras.js`; `bustos.py` saca el 3D a `src/mundo/bustos.js`; `lugares.py` hace las escenas. Esos tres archivos no se editan a mano.
+- **El elenco sale de `taller/`** (Python con numpy, SciPy, scikit-image, Pillow y Blender como módulo `bpy`). `elenco.py` describe a cada persona; `retratar.py` la esculpe y la ilumina; `pintar.py` saca ilustración, vectorial y píxel a `src/juego/caras.js`; `bustos.py` saca el 3D a `src/mundo/bustos.js`; `esculturas.py` saca los bustos de cerca a `src/mundo/esculturas.js`; `lugares.py` hace las escenas. Esos cuatro archivos no se editan a mano.
 - El orden real es escultura → ilustración, vectorial, píxel y 3D. Así las cuatro versiones son la misma cara.
+- **Los bustos de cerca** (`mundo/retrato3d.js`) son la escultura del retrato simplificada, con color y relieve horneados. `python taller/esculturas.py <carpeta> E` hace uno (un minuto); `--une <carpeta> src/mundo/esculturas.js` los junta. Pide `fast-simplification`. Solo salen en el estilo real: los dibujados y la gente de la calle usan `bustos.js`.
+- **No hay modos: hay una ciudad.** `J.mundo()` abre o retoma la calle; `terminar(true)` la guarda en `sus` y `olvida()` la suelta antes de cargar un nivel. Los sitios están en `ponLugares()` de `calle.js` y lo que abre cada uno, en `entra()` de `pantallas.js`. Toda pantalla nueva vuelve con `casa()`.
+- `ciudadDe(n)` en `niveles.js` dice en qué ciudad empieza cada capítulo.
 - La interfaz sobria cuelga de `<html data-arte="real">`. Los otros estilos conservan la suya: si cambias una regla, mira los dos.
 - En el shader, `uReal` separa lo realista de lo dibujado.
 - El promotor (`promotor.js`) son números puros con semilla. Si tocas costos, simula sesenta eventos seguidos: con prudencia se crece despacio; sin seguridad se estanca.

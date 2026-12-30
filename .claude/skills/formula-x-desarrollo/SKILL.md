@@ -19,8 +19,9 @@ Módulos de JavaScript sin marco, three.js r170 incluida y esbuild. Todo sale en
 | `src/juego/diseno.js` · `p-diseno.js` | Vehículos propios: ficha, código y cupo · la mesa |
 | `src/juego/calle.js` · `vuelo.js` | Ciudad (entrega, fuga, caza, libre) · aire |
 | `src/juego/comic.js` | Caras y viñetas: escoge ilustración, vectorial, píxel o tinta según el estilo |
-| `src/juego/caras.js` · `lugares.js` · `src/mundo/bustos.js` | Generados por `taller/`; no se editan |
-| `taller/` | Python y Blender: `elenco.py` (quién es cada uno), `retratar.py`, `pintar.py`, `bustos.py`, `lugares.py` |
+| `src/juego/caras.js` · `lugares.js` · `src/mundo/bustos.js` · `src/mundo/esculturas.js` | Generados por `taller/`; no se editan |
+| `taller/` | Python y Blender: `elenco.py` (quién es cada uno), `retratar.py`, `pintar.py`, `bustos.py` (3D liviano), `esculturas.py` (3D de cerca), `lugares.py` |
+| `J.mundo()` en `principal.js` · `ponLugares()` en `calle.js` · `mapa()` y `entra()` en `pantallas.js` | El mundo único: no hay modos, todo es un sitio de la ciudad. Las pantallas vuelven con `casa()` |
 | `src/juego/pantallas.js` · `tablero.js` | Menús · lo que se ve al correr |
 | `src/juego/catalogo.js` · `negocio.js` | Vehículos y cosméticos · anuncios y compra |
 | `src/mundo/` | Material único (`arte.js`), luz y pasadas (`luz.js`), pistas, decorado, ciudad y autos |

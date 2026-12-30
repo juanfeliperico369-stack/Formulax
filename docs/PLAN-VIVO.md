@@ -1,11 +1,12 @@
 # Fórmula X · cada pedido y su estado
 | Pedido del autor | Cómo quedó | Estado |
 |---|---|---|
-| Tres modos claros: carrera, director y mundo libre | Portada nueva con los tres. **Carrera:** historia, temporadas y sin fin. **Director:** escudería y eventos. **Libre:** las cuatro ciudades | Completado; faltan sus comentarios |
+| Nada de modos separados: todo junto en la historia libre (30‑dic) | Una sola entrada. La historia, la escudería, los eventos, el garaje, los encargos y los viajes son sitios de la misma ciudad, con ruta, mapa y alguien esperando en la esquina | Completado; faltan sus comentarios |
+| Mejorar los bustos 3D | Hechos de nuevo con la escultura del retrato: piel con poros, arrugas y barba, ojos que siguen a quien mira y pelo hebra por hebra | Completado; faltan sus comentarios |
 | Director de equipo inspirado en los juegos de gerencia | Se sumaron puesta a punto por pista, sede con cinco obras, asuntos con dilema, honra, sanciones, química entre piloto y mecánico y carro de seguridad | Completado |
 | Creador de eventos de automovilismo | «Eventos»: pista, categoría, formato, hora, cielo, premio, aforo, boleto, publicidad y seguridad. Se ve desde la torre o se corre, y se comparte con un código | Completado |
 | Mundo más realista | Estilo «Real», ahora el de entrada: materiales, luz, noche, fachadas, gente y carros nuevos. Los cinco estilos dibujados siguen | En proceso: faltan sus comentarios y medirlo en celulares |
-| Personajes con cara y personalidad | Diez personajes esculpidos, con cinco gestos cada uno, en ilustración, vectorial, píxel, tinta y 3D | En proceso: faltan sus comentarios. El busto 3D es más sencillo que la ilustración |
+| Personajes con cara y personalidad | Diez personajes esculpidos, con cinco gestos cada uno, en ilustración, vectorial, píxel, tinta y 3D | En proceso: faltan sus comentarios |
 | Historia madura y seria | Reescritos los cien niveles, las cincuenta páginas y los dos finales, en nueve idiomas | Completado; falta que la lean nativos |
 | Puente entre universos y guiños | `UNIVERSO.md`: la deuda como puente y dieciséis guiños | Completado; los otros repositorios no se tocaron |
 | Juego completo desde cero, nunca demo | 100 niveles, dos finales, sin fin y ciudad libre | Completado; faltan sus comentarios |

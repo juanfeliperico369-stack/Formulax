@@ -32,6 +32,10 @@ const TABLA = [
 ];
 const BARRIO = { sanjuan: 'casa', sanjuan_noche: 'casa', nuevayork: 'rascacielos', medellin: 'ladrillo', barcelona: 'ensanche', costa: 'ensanche', neon: 'rascacielos', ovalo: 'casa', bosque: 'casa', lluvia: 'casa' }, FLORA = { sanjuan: 'tropico', sanjuan_noche: 'tropico', barcelona: 'medi', costa: 'medi', bosque: 'bosque', lluvia: 'bosque', ovalo: 'bosque' };
 export const EN_CIUDAD = ['entrega', 'fuga', 'caza', 'libre'];
+/* el mundo es uno solo: cada capítulo empieza en una esquina de alguna de las cuatro ciudades */
+export const CIUDADES4 = [['sanjuan', 1, 0], ['nuevayork', 21, 2], ['medellin', 31, 3], ['barcelona', 41, 4]];
+const CASA = ['sanjuan', 'sanjuan', 'nuevayork', 'medellin', 'barcelona', 'nuevayork', 'barcelona', 'medellin', 'nuevayork', 'sanjuan'];
+export const ciudadDe = n => CASA[lim(Math.floor((n - 1) / 10), 0, 9)];
 /* un nivel listo para jugarse; n va de 1 a 100 */
 export function vestir(q, n) { const T = Math.floor((n - 1) / 10), t = TEMPORADAS[lim(T, 0, 9)], a = q.a || t.a, formal = ['stock', 'formula'].includes(q.c || t.c); return { q: 'e', c: t.c, tema: t.tema, semilla: n * 13, ...q, v: q.final ? 5 : q.v ? Math.max(1, Math.min(4, Math.round(q.v * 0.68))) : undefined, a, n, temp: T, trazado: q.m, barrio: BARRIO[a], flora: FLORA[a] || 'copa', pista: formal, urbano: formal ? (a === 'bosque' || a === 'ovalo' || a === 'lluvia' ? 0.12 : 0.55) : a === 'nuevayork' || a === 'neon' ? 0.95 : q.m === 'sierra' ? 0.35 : 0.72, cerros: { medellin: 90, costa: 45, bosque: 24, sanjuan: 16, sanjuan_noche: 16 }[a] ?? 8, alto: q.m === 'ovalo' || q.m === 'triovalo' ? 0.5 : { medellin: 12, costa: 11, barcelona: 8, bosque: 7, nuevayork: 2 }[a] ?? 5, baja: 70, angosta: q.m === 'sierra', ancho: q.ancho ?? (q.m === 'sierra' ? 5.2 : formal ? undefined : 6.6) }; }
 export const nivel = n => vestir(TABLA[n - 1], n);

@@ -10,12 +10,21 @@ Un profesor de matemáticas que dejó de correr y el alumno que robó un carro c
 3. **Dariel aprende de ti.** Cuando manejas a Elías, el juego mide tu precisión, tu riesgo y tu limpieza. Cuando Dariel es rival, corre con eso. Tu último contrincante lo entrenaste tú.
 4. **Un drama que se maneja.** Mundo realista y sobrio, caras propias y una historia adulta contada en páginas y a dos voces. Quien prefiera el dibujo tiene cinco estilos más: cómic, píxel, pizarra, tinta y plano.
 
-## Los tres modos
-| Modo | Qué trae |
+## Un solo mundo
+No hay modos. Se abre el juego y se está en la calle, en una de cuatro ciudades. Todo lo demás son sitios de esa ciudad:
+
+| Sitio | Qué pasa allí |
 |---|---|
-| **Carrera** | La historia en cien niveles, volver a cualquier temporada, sin fin y el encargo de la semana |
-| **Director** | La escudería y el creador de eventos |
-| **Mundo libre** | Cuatro ciudades abiertas, en carro o a pie |
+| **El capítulo que sigue** (dorado) | La historia. En la esquina espera quien da el encargo; la ruta de tiza lleva hasta allá |
+| Garaje | Meca: vehículos, mejoras, pintura y mesa de diseño |
+| Escudería | Tomás: el equipo y sus ligas |
+| Eventos | Octavia: montar una carrera propia |
+| Encargo y encargo de la semana | Trabajos que no se acaban |
+| Viajar | Las otras ciudades. Si el capítulo está en otra, la ruta lleva aquí |
+
+- El mapa sale con la pausa. Cada sitio tiene dos botones: marcar la ruta o entrar de una vez.
+- La ciudad queda en pausa al entrar a un sitio y se retoma donde iba. Al terminar un capítulo se vuelve a la calle.
+- Se maneja lo que se escoja en el garaje: calle, clásico, moto o lujo.
 
 ## Qué se hace
 | Tipo | Dónde | Qué pide |
@@ -23,11 +32,11 @@ Un profesor de matemáticas que dejó de correr y el alumno que robó un carro c
 | Carrera, duelo, eliminación, contra el reloj, derrape, lección | Pista | Ganar, bajar el tiempo, sumar o despejar X |
 | Entrega, fuga, alcance | Ciudad | Llegar sano, escapar de las patrullas, no dejar ir a la presa |
 | Vuelo | Aire | Pasar los aros |
-| Ciudad libre | Cuatro ciudades | Manejar, bajarse, caminar, tomar otro carro, encargos y pistas escondidas |
+| La ciudad | Cuatro ciudades | Manejar, bajarse, caminar, tomar otro carro, llegar a los sitios y hallar marcas escondidas |
 | Sin fin | Todo | Encargos con número: el mismo número da siempre el mismo encargo |
 | Escudería | Todas menos aviones | Se lleva un equipo de dos pilotos durante ocho fechas |
 | Eventos | Todas las pistas | Se organiza una carrera: que se llene, que no pierda plata y que nadie salga herido |
-| Mesa de diseño | Las siete | Se crea un vehículo propio y se usa en cualquier modo |
+| Mesa de diseño | Las siete | Se crea un vehículo propio y se usa en todo el juego |
 
 Vistas: tercera persona, cenital, panorámica y cabina.
 
