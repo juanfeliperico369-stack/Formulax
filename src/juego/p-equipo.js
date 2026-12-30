@@ -4,7 +4,7 @@ import { deClase, PRIMERO } from './catalogo.js';
 import { LIGAS, FECHAS, EQUIPOS, PISTAS, DEV, X_GOMA, VUELTAS, Muro, empezar, patrocinios, firmar, mercado, fichar, precioFicha, trabajar, costo, autoDe, nivelAuto, ASUNTOS, SEDE, PIDE, pendientes, resolver, construir, costoSede, probar, regular, quien, equipoDe, fechaDe, retoDe, cerrar, tablaE, tablaP } from './manager.js';
 import { nuevo, POR_LIGA } from './diseno.js';
 import { trazar, punto } from '../mundo/pista.js';
-import { retrato } from './comic.js';
+import { retrato, lugar } from './comic.js';
 import { el, lim, css } from '../nucleo/util.js';
 import { I, tr } from '../idiomas/indice.js';
 
@@ -16,7 +16,7 @@ export function croquis(F) { const p = trazar({ trazado: F.m, semilla: F.semilla
 export const plano = (C, x = '') => el('div.plano', { svg: `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="${C.ruta}" class="p1"/><path d="${C.ruta}" class="p2"/><path d="M${C.en(0).map((n, i) => n - (i ? 4 : 0)).join(' ')}v8" class="p3"/>${x}</svg>` });
 
 export function listaEquipo(p) {
-  p.J.muestra(null); p.pone('equipo', tr('escuderia'), () => p.director(), el('p.suave', {}, tr('equipotxt')), el('div.rejilla.ligas', {}, ...LIGAS.map((c, i) => { const L = P.ligas[c], falta = !L && !abierto() && P.prestigio < PIDE[c]; return el('button.tarjeta', { type: 'button', autofocus: !i, disabled: falta, estilo: `--col:${css([0xff8a76, 0x7ad86a, 0x5dc9c0, 0xf4b92c, 0xc99be0, 0x8ab8e8][i])}`, al: () => { p.J.son.efecto('toca'); if (!L) { P.ligas[c] = empezar(c, 1 + Math.floor(Math.random() * 999999)); guardar(); } liga(p, c); } }, el('b', {}, tr('c_' + c)), el('small', {}, L ? `${tr('temporada')} ${L.temp} · ${L.fase === 'fin' ? tr('puesto') + ' ' + L.puesto : L.fecha + '/' + FECHAS}` : falta ? tr('pideprest', PIDE[c]) : tr('empezar')), L && pendientes(L) ? el('small', {}, tr('asuntos', 1)) : null, L?.copas ? el('small', {}, `${tr('titulos')}: ${L.copas}`) : null); })));
+  p.J.muestra(null); p.pone('equipo', tr('escuderia'), () => p.director(), el('p.suave', {}, tr('equipotxt')), el('div.rejilla.ligas', {}, ...LIGAS.map((c, i) => { const L = P.ligas[c], falta = !L && !abierto() && P.prestigio < PIDE[c]; return el('button.tarjeta', { type: 'button', autofocus: !i, disabled: falta, estilo: `--col:${css([0xff8a76, 0x7ad86a, 0x5dc9c0, 0xf4b92c, 0xc99be0, 0x8ab8e8][i])};--img:${lugar(['parqueo', 'montana', 'playa', 'ovalo', 'subasta', 'boxes'][i])}`, al: () => { p.J.son.efecto('toca'); if (!L) { P.ligas[c] = empezar(c, 1 + Math.floor(Math.random() * 999999)); guardar(); } liga(p, c); } }, el('b', {}, tr('c_' + c)), el('small', {}, L ? `${tr('temporada')} ${L.temp} · ${L.fase === 'fin' ? tr('puesto') + ' ' + L.puesto : L.fecha + '/' + FECHAS}` : falta ? tr('pideprest', PIDE[c]) : tr('empezar')), L && pendientes(L) ? el('small', {}, tr('asuntos', 1)) : null, L?.copas ? el('small', {}, `${tr('titulos')}: ${L.copas}`) : null); })));
 }
 
 export function liga(p, clase, hoja = 'fecha') {

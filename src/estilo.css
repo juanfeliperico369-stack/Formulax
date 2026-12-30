@@ -209,7 +209,8 @@ textarea{width:100%;background:var(--piz2);border:2px solid var(--suave);border-
 @font-face{font-family:'Sofia Sans Condensed';font-weight:700;src:url(fuentes/sofia-sans-condensed-latin-700-normal.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Sofia Sans Condensed';font-weight:900;src:url(fuentes/sofia-sans-condensed-latin-800-normal.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Sofia Sans Condensed';font-weight:400;src:url(fuentes/sofia-sans-condensed-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap}
-@font-face{font-family:'Sofia Sans Condensed';font-weight:700 900;src:url(fuentes/sofia-sans-condensed-cyrillic-700-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap}
+@font-face{font-family:'Sofia Sans Condensed';font-weight:700;src:url(fuentes/sofia-sans-condensed-cyrillic-700-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap}
+@font-face{font-family:'Sofia Sans Condensed';font-weight:900;src:url(fuentes/sofia-sans-condensed-cyrillic-800-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap}
 [data-arte=real]{--tinta:#0c0f12;--piz:#1a2126;--piz2:#0f1418;--tiza:#f1f2ee;--suave:#a9b4b8;--sol:#f0b63a;--papel:#e6e4dc;--mar:#5fa9b4;--tit:'Sofia Sans Condensed','Noto Sans Devanagari','Noto Sans CJK JP','Noto Sans CJK SC','Hiragino Sans','PingFang SC','Microsoft YaHei',sans-serif;--cue:var(--tit);--num:var(--tit);font-size:calc(18px*var(--letra))}
 [data-arte=real] body{font-size:inherit}[data-arte=real] :is(h1,h2,h3){letter-spacing:0}
 [data-arte=real] :is(.boton,.tarjeta,.cosa,.ficha,.persona,.modo,.aviso,.punto){border:1px solid #ffffff24;border-radius:4px;box-shadow:none;transform:none}
@@ -218,3 +219,17 @@ textarea{width:100%;background:var(--piz2);border:2px solid var(--suave);border-
 [data-arte=real] :is(.voz .retrato,.quien .retrato){border:0;border-radius:4px}[data-arte=real] .cuadro{border:0;transform:none;border-radius:3px;box-shadow:0 0 0 1px #ffffff1f}[data-arte=real] .cuadro:not(.ya){box-shadow:0 0 0 1px #ffffff40}
 [data-arte=real] :is(.globo,.cartel){background:#0b0e11d9;color:#f1f2ee;border:0;border-left:3px solid var(--sol);border-radius:2px}[data-arte=real] .globo b{color:var(--sol)}
 [data-arte=real] .bolsa{font-weight:700}
+[data-arte=real] .garaje header h1{-webkit-text-stroke:0}[data-arte=real] .garaje .nombre h2{-webkit-text-stroke:0}[data-arte=real] .garaje .bolsa{background:none;padding:0}[data-arte=real] :is(.taller,.medidas,.garaje .estado){border:1px solid #ffffff1c;border-radius:4px;background:#0f1418e6}
+[data-arte=real] .logo svg :is([stroke-width='16'],[stroke-width='50']){stroke:none}[data-arte=real] .logo svg [stroke-width='16']{fill:none}[data-arte=real] .logo svg [stroke-width='3']{display:none}[data-arte=real] .logo svg [stroke-width='32']{stroke-width:17;stroke-linecap:butt;stroke:#d23a2e}[data-arte=real] .logo svg [stroke-width='32']+[stroke-width='32']{stroke:#e9e7df}[data-arte=real] .logo text{font-family:var(--tit)}
+.elenco .nombre{display:none}
+@media (orientation:portrait){.inicio>.pie{display:grid;grid-template-columns:1fr 1fr}}
+.inicio>.pie .boton{flex:1}
+[data-arte=real] :is(.ciudades,.ligas) .tarjeta{color:#fff;border-left:4px solid var(--col);background:linear-gradient(180deg,#0000 10%,#060809e0 90%),var(--img) center/cover;display:flex;flex-direction:column;justify-content:flex-end;min-height:128px}[data-arte=real] .ligas .tarjeta b,[data-arte=real] .ciudades .tarjeta b{font-size:1.6em}
+[data-arte=real] :is(.velo .aviso,.dicho){border:0;border-radius:4px}
+[data-arte=real] .crear{background:#3b1f1c;color:#ffb3a8;border-color:#d23a2e}
+.asunto .tarjeta{color:var(--tinta)}[data-arte=real] .asunto .tarjeta{background:#d5d1c4;border-color:#0003;color:#14110a}.asunto p{margin-bottom:12px}
+.cartelera{align-items:flex-start;text-align:left}.cartelera h1{font:700 1.7em/1.2 var(--tit);letter-spacing:3px;color:var(--sol)}.cartelera small{font-size:1.2em;font-weight:700}.resultado.noche .cronica{text-align:left}.resultado.noche .fila{position:static}
+[data-arte=real] .tablero :is(.grande,.num,.uni),[data-arte=real] :is(.chico,.cuentax,.aviso.salta){-webkit-text-stroke:0;text-shadow:0 1px 2px #000c,0 0 12px #0008}
+[data-arte=real] .letrero{-webkit-text-stroke:0;font:700 4.2em/1 var(--tit);letter-spacing:.04em;text-shadow:0 2px 24px #000a}[data-arte=real] .letrero.ya{color:var(--sol)}[data-arte=real] .flecha{-webkit-text-stroke:0;text-shadow:0 1px 8px #000c}
+[data-arte=real] .resultado .nota{-webkit-text-stroke:0;transform:none;font-weight:700;text-shadow:0 2px 30px #0008}
+[data-arte=real] .boton:not(.fuerte,.va,.fino,.crear,.peligro){background-color:#262e34}
