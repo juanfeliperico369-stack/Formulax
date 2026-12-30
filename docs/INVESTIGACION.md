@@ -13,6 +13,20 @@ Qué se miró, qué se aprendió y qué **no** se tomó. De los juegos de refere
 | Forza | Ayudas para manejar sin ver bien | Guía por oído y frenado asistido |
 | HexGL (licencia MIT) | Una carrera 3D seria cabe en el navegador | Confirmó el camino; no se usó su código |
 
+## Los juegos de gerencia (30‑dic)
+El autor señaló cuatro juegos de la serie Motorsport Manager. Sus fichas de Google Play no se pudieron leer desde aquí: se usaron reseñas y la enciclopedia. Solo se tomaron ideas de mecánica.
+
+| Lo que se vio | Qué se hizo aquí |
+|---|---|
+| Dos pilotos, paradas y estrategia desde el muro | Ya estaba; se sumó el carro de seguridad |
+| Prácticas para encontrar el ajuste del carro | Puesta a punto con pruebas que dicen hacia dónde falta |
+| Sede que se construye y dura años | Cinco obras |
+| Decisiones con consecuencias entre carreras | Asuntos con dilema y honra, atados al tema de la deuda |
+| Patrocinadores y mercado de pilotos | Ya estaba |
+| Casi ninguno deja hacer tu propio evento | El promotor: aforo, boleto, publicidad y seguridad |
+
+Fuentes: [Wikipedia](https://en.wikipedia.org/wiki/Motorsport_Manager) · [RaceFans, móvil 3](https://racefans.net/2018/08/05/motorsport-manager-mobile-3-f1-game-reviewed/) · [Pocket Gamer, móvil 3](https://www.pocketgamer.com/motorsport-manager-3/review/) · [Multiplayer.it, Online](https://multiplayer.it/recensioni/motorsport-manager-online-la-recensione.html)
+
 ## Decisiones técnicas
 | Decisión | Por qué |
 |---|---|

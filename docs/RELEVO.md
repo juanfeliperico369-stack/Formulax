@@ -1,5 +1,5 @@
 # Fórmula X · relevo
-> **IA central: empieza por `ENTREGA-IA-CENTRAL.md`** (29‑dic): lo hecho, lo comprobado, los defectos y lo que falta.
+> La entrega de la IA de apoyo (29‑dic) quedó recibida e integrada: `ENTREGA-IA-CENTRAL.md` es historia. Manda este archivo.
 
 ## Prompt maestro
 Cópialo completo en la IA que siga.
@@ -19,25 +19,33 @@ Continúas **Fórmula X**, un juego de carreras con historia. Repositorio `juanf
 - Si algo falta o pide más esfuerzo, dilo.
 - Al cerrar: estados en `PLAN-VIVO.md`, una línea en `BITACORA.md` y este archivo al día.
 
-**Lo que no se negocia:** nadie sube directo a `main` (rama y PR cuando el autor lo pida); nunca se fuerza un push; ninguna llave ni dato personal; ninguna marca ni carro real; un solo HTML sin internet; no romper las partidas guardadas (`formulax.v1`); todo público.
+**Lo que no se negocia:** nadie sube directo a `main` (rama y PR cuando el autor lo pida); nunca se fuerza un push; ninguna llave ni dato personal; ninguna marca ni carro real; un solo HTML sin internet; no romper las partidas guardadas (`formulax.v1`); historia adulta sin sangre ni violencia en pantalla; cada universo de la casa se entiende solo (`UNIVERSO.md`).
 
 **Empieza por** la primera línea sin terminar de «Lo que sigue».
 ---
 
 ## Dónde vamos
-Versión 1.0.0 completa en la rama `claude/cool-fermi-6681fn`. Sin publicar. El detalle, en `ACTUALIDAD.md`.
+Versión 1.0.0 en la rama `claude/cool-fermi-6681fn`, sin publicar. El 30‑dic entraron los tres modos, el estilo realista, el elenco esculpido, el creador de eventos y la historia adulta. El detalle, en `ACTUALIDAD.md`.
 
 ## Lo que sigue
 | Qué | Estado |
 |---|---|
 | Corregir lo que diga el autor al jugar | Del autor |
+| Decir si las caras y el mundo realista van por donde quiere | Del autor |
 | Decidir el nombre | Del autor |
+| Más detalle en los bustos 3D: ojos, pelo por mechones y gestos | No completado |
 | Unir a `main` para que salgan la página y las descargas | Del autor |
 | Abrir el APK en un celular real y medir la velocidad | No completado |
 | Compra y anuncios reales en Android (`LLAVES.md`) | No completado |
 | Traducciones revisadas por nativos | No completado |
 
 ## Lo que cuesta descubrir
+- **El elenco sale de `taller/`** (Python con numpy, SciPy, scikit-image, Pillow y Blender como módulo `bpy`). `elenco.py` describe a cada persona; `retratar.py` la esculpe y la ilumina; `pintar.py` saca ilustración, vectorial y píxel a `src/juego/caras.js`; `bustos.py` saca el 3D a `src/mundo/bustos.js`; `lugares.py` hace las escenas. Esos tres archivos no se editan a mano.
+- El orden real es escultura → ilustración, vectorial, píxel y 3D. Así las cuatro versiones son la misma cara.
+- La interfaz sobria cuelga de `<html data-arte="real">`. Los otros estilos conservan la suya: si cambias una regla, mira los dos.
+- En el shader, `uReal` separa lo realista de lo dibujado.
+- El promotor (`promotor.js`) son números puros con semilla. Si tocas costos, simula sesenta eventos seguidos: con prudencia se crece despacio; sin seguridad se estanca.
+- El código de un evento empieza por `EX` y el de un diseño, por `FX`.
 - La luz vive en `mundo/luz.js` (pasadas y texturas) y `mundo/arte.js` (material y hoja final). Un error en un sombreador no lo ve `npm run revisar`: el objeto solo desaparece. Abre el juego y mira la consola.
 - Cada vértice lleva un `tipo` (pintura, vidrio, hoja, agua…): la lista está encima de `FRAG`. El alfa del dibujo guarda la línea de tinta; no lo uses para transparencias.
 - Lo que no deba dar sombra ni reflejarse va en la capa 1; el cielo, en la 2.

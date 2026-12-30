@@ -12,3 +12,5 @@ Mientras contestas, se siguió con lo decidido en la última columna.
 | 7 | ¿Cuándo pasa a repositorio privado? | Público |
 | 8 | ¿Los dos finales valen igual o hay uno verdadero? | Valen igual |
 | 9 | ¿Quieres música grabada? | Sintetizada, sin derechos ajenos |
+| 10 | ¿Las caras y el mundo realista van por donde quieres? ¿Quién no convence? | Los diez como están |
+| 11 | ¿Quieres la frase de vuelta en Turno Cero, Run City, Run Scooter, El Metro y EnCicla? (`UNIVERSO.md`) | No se tocaron |

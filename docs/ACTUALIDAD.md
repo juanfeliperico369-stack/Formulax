@@ -1,4 +1,4 @@
-# Fórmula X · cómo está hoy (29‑dic‑2026)
+# Fórmula X · cómo está hoy (30‑dic‑2026)
 **Versión 1.0.0, en la rama de trabajo. Se juega completa; no está publicada.**
 
 | Qué | Cómo se comprobó |
@@ -17,7 +17,20 @@
 | Repetición | Veinte retos de los siete tipos salieron idénticos. Un video vertical y uno horizontal, de unos 10 segundos, con sonido |
 | APK | Se arma sin errores, con firma de prueba |
 
+## Lo nuevo del 30‑dic
+| Qué | Cómo se comprobó |
+|---|---|
+| Tres modos, elenco y ciudades | Vistos en vertical y acostado; sin errores |
+| Escudería nueva | Recorrida en español y ruso. 360 temporadas simuladas por manera de jugar: sin trabajar se queda de quinto o último; un jugador normal gana cerca del 31 % la primera y del 65 % en la segunda y la tercera; en la cuarta aprieta, cerca del 22 %. La simulación no usa la sede ni la puesta a punto, que ayudan |
+| Creador de eventos | Uno celebrado de punta a punta y repetido al volante. Los códigos de todas las pistas y categorías van y vuelven iguales. Sesenta eventos seguidos, con dos maneras de jugar |
+| Estilo real | Cuatro ciudades y varias pistas, de día y de noche. Los otros cinco estilos siguen vivos |
+| Partidas y ligas de antes | Abren |
+| Archivo | El HTML pesa 3,1 MB; antes, 1,7. Los retratos y las escenas son casi todo el aumento |
+
+Los cien niveles no se volvieron a simular: la física y los rivales de pista no cambiaron en esta ronda.
+
 ## Lo que no se ha comprobado
+- El estilo real en un celular: es más exigente que los dibujados y no se ha medido.
 - Nadie lo ha jugado en un celular real. El APK no se ha abierto en ninguno.
 - Guardar y compartir el video desde el APK: compila, pero nadie lo ha usado. Pide Android 10 o más.
 - El video en iPhone.

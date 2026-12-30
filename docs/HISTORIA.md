@@ -1,107 +1,115 @@
 # Fórmula X · la historia
 
-> Para leer de corrido. El guion exacto del juego, con los cien diálogos, está en `GUION.md`.
-> Los personajes, los nombres y los hechos son inventados.
+> Para leer de corrido. El guion exacto, con los cien diálogos, está en `GUION.md`.
+> Personajes, nombres y hechos inventados. Tono: drama adulto. Hay deudas, culpa, sabotaje, enfermedad y muertes que se nombran, sin sangre ni violencia en pantalla.
 
 ## 1. El robo
-Elías Montalvo enseña matemáticas de noche en San Juan. Tiene cuarenta y cinco años, gafas de pasta y una costumbre rara: antes de borrar la pizarra, deja siempre una X en la esquina.
+Hace veinte años, en la curva nueve, dos amigos salieron de la pista. Tomás Lanza no volvió a caminar. Elías Montalvo no volvió a llamar.
 
-Hace veinte años corría. En la curva nueve, dos amigos salieron de la pista. Tomás Lanza no volvió a caminar. Elías no volvió a correr. Desde entonces repasa aquel día como quien repasa un problema: la velocidad, el radio, el agarre. Todo le cuadra menos una cosa. Siempre le queda una X.
+Elías enseña ahora matemáticas de noche en San Juan. Ha repetido la cuenta de aquel día miles de veces: velocidad, radio, agarre. Siempre le queda una X, y siempre la deja escrita en una esquina de la pizarra.
 
-Una noche, su alumno Dariel Rosado entra al salón sin aire. Tiene una abuela a punto de perder la casa. Robó un carro para salvarla y lo dejó en el puesto del profesor. El carro es del Concesionario, una casa de subastas que vende autos de lujo por delante y deudas por detrás.
+Una noche su alumno Dariel Rosado, de diecinueve años, entra sin aire. Le iban a quitar la casa a su abuela. Robó un carro y lo dejó en el puesto del profesor porque no supo a dónde más llevarlo. El carro es del Concesionario, una casa que compra deudas y las cobra en carreras.
 
-Ya vienen por él. Elías tiene las llaves en la mano. Se sube.
+Ya vienen. Elías tiene las llaves en la mano. Sus manos no olvidaron nada, y eso es lo que le da miedo.
 
-Veinte años sin tocar un volante, y las manos se acuerdan de todo.
+Devuelven el carro entero. No sirve: nunca se trató del carro. Octavia Ferrán, la dueña, vio cómo manejaba. Son diez carreras. El muchacho es la garantía.
 
 ## 2. La deuda
-El carro vuelve a su dueña más rápido de lo que se fue, y eso es justo lo que Octavia nota. Heredó el Concesionario de su padre. No grita ni amenaza: ofrece. Ofrece un contrato que dice «el profesor y su aprendiz». Su abogado, Bruno, lo subraya dos veces y pide perdón en voz baja.
+El contrato dice «el profesor y su aprendiz, o quien los sobreviva». Lo redactó Bruno Salas, abogado, que desde entonces no duerme.
 
-Para correr hace falta un carro, y para el carro hace falta Meca, la mejor mecánica de la isla, a quien Elías lleva veinte años sin llamar. Ella le lanza el regaño antes que la llave.
+Hace falta un carro y para el carro hace falta Meca. Ella perdió dos amigos el mismo día y ninguno se murió. Enterró a su madre y le guardó una silla a Elías. Le pide la llave sin saludarlo.
 
-Doña Luz, la abuela de Dariel, sirve la mesa. «Al que me cuida al nieto, yo le cuido el estómago».
+Doña Luz, la abuela, sirve la mesa. A su hijo también le enseñaron a correr. Nadie le enseñó a parar.
 
-Elías empieza a enseñarle a correr a Dariel como le enseña álgebra. La X es donde hay que frenar. Ni antes ni después. Y de noche se pregunta si enseñar es prestarle a alguien el miedo para que no tenga que comprarlo, o si solo le está pasando el miedo.
+Elías enseña: al doble de velocidad se frena en cuatro veces más metros. Y se pregunta si enseñar es prestarle a alguien tu miedo para que no tenga que comprar el suyo, o si solo se lo está contagiando.
+
+Cuando la gente deja de apostar contra ellos, Octavia pierde dinero. No los suelta. Los vende en otra ciudad.
 
 ## 3. El Concesionario
-Octavia cambia de ciudad. En Nueva York todo se vende dos veces: primero el carro y después quien lo maneja. A Dariel le brillan los ojos. A Elías le brillaban igual, y nadie le avisó.
+En Nueva York todo se vende dos veces: primero el carro y después quien lo maneja. Nadie sabe de dónde viene Dariel, y por primera vez no le pesa. Elías reconoce ese brillo y no sabe cómo avisarle.
 
-Bruno, que solo piensa en voz alta, deja caer que la señora quiere contratar al muchacho. Dariel se entera de que Elías lo sabía. «Usted no es mi papá», le dice. Es la primera grieta.
+En los libros de Octavia hay nombres de tres ciudades y una firma que compra deudas en Medellín: Nonplus.
+
+Bruno, «pensando en voz alta», le cuenta a Elías que la señora le va a ofrecer un sueldo al muchacho. Elías se lo calla. Dariel se entera. «Usted no es mi papá. Mi papá al menos se fue sin mentirme».
 
 ## 4. La montaña
-En Medellín, las calles suben como si debieran algo. Allí aparece Vera Lanza, piloto, la hija de Tomás. Tiene una sola pregunta: por qué Elías nunca fue al hospital.
+En Medellín les prestan un taller que abre cuando los demás cierran y no pregunta nombres. Meca arregla unos frenos para un señor que baja flores de noche y no tiene con qué pagarlos. A las cuatro de la mañana todas las emisoras del valle se callan un minuto. Nadie sabe explicar por qué.
 
-Sí fue. Se quedó tres noches en el parqueadero. Nunca supo subir ese ascensor.
+Allí corre Vera Lanza, la hija de Tomás. Creció contando visitas que no llegaban. «Lo esperó en el hospital cuarenta días».
 
-«O sea que el Profe también se vuela las tareas», dice Dariel, y no lo dice con rabia. Vera los reta en la ladera. Si pierde, les dará la dirección de su padre. Si gana, también. Solo quería verlo correr.
+Elías fue tres noches. Se quedó en el parqueadero. Nunca supo subir ese ascensor.
+
+Dariel lo mira distinto: «O sea que usted también huye. Yo le estaba copiando lo otro».
 
 ## 5. Los clásicos
-Tres horas frente a una puerta en Barcelona. Al fin, el timbre.
+Barcelona. Tres horas frente a una puerta. Elías ha dado clase con fiebre y ha enterrado gente, y no es capaz de tocar un timbre.
 
-Tomás abre a gritos: el arroz no espera a los cobardes. No le perdona el accidente, porque no hay nada que perdonar. Los veinte años sin venir, esos sí se los debe.
+Tomás lo hace subir. La rampa la construyó él, así que no hay excusa. El accidente se lo perdonó el primer año. Los otros diecinueve no fueron un accidente.
 
-Tomás diseña pistas. Desde su silla dibuja curvas que nadie se atreve a tomar. Durante una carrera de carros viejos vuelve a hablarle a Elías por la radio, como antes. Ninguno deja hablar al otro, como antes.
+Vuelven a trabajar juntos, uno en la radio y otro al volante. Veinte años son seiscientos treinta millones de segundos. Tomás los contó.
 
-Esa noche Bruno trae algo más. Alguien pagó aquel año para que un carro no frenara. Tiene el recibo. «Léalo sentado, profesor».
+Entonces llega una carta de Bruno: aquel año alguien pagó para que un carro no frenara. Tiene el recibo. «Léalo sentado, profesor».
 
 ## 6. El óvalo
-Tres curvas iguales y ninguna excusa. La fama llega con aire acondicionado. A Dariel le ponen la cara en un termo. Doña Luz pregunta si el termo sirve.
+Doscientas vueltas a un palmo del muro. La gente viene a ver quién gana. Casi toda.
 
-Corren en equipos distintos. Elías lo ve crecer por el retrovisor y le gusta, pero no se lo dice a nadie. Octavia deja que suban: cuanto más famosos sean, más caro les sale irse.
+Hay contratos de verdad: médico, sueldo, seguro de vida. Elías y Dariel corren en equipos distintos. Elías lo ve crecer por el retrovisor y siente orgullo; después siente que lo alcanza. Ya no llegan juntos a comer, y doña Luz sabe que por ahí se rompe una casa.
 
-Cuando Elías anuncia que se acabó, que no corren más para ella, Octavia responde sin levantar la voz: «Usted no. Él todavía no ha contestado».
+Elías le dice a Octavia que se acabó. «Usted no. Él todavía no ha contestado».
 
 ## 7. Cartas marcadas
-En la costa, entre champaña y motores, Bruno entrega el recibo. Freno saboteado. Pagó el padre de Octavia. Abajo está la firma de quien lo permitió: Rafael Montalvo, el padre de Elías. Debía dinero. Le dijeron que su hijo solo iba a perder una carrera.
+En la Costa nadie pregunta de dónde sale el dinero. Bruno entrega el recibo: freno saboteado. Pagó el padre de Octavia. Abajo está quien abrió la puerta del taller: Rafael Montalvo, el padre de Elías. Debía la casa. Le juraron que su hijo solo iba a perder la carrera.
 
 Veinte años buscando su error, y el error tenía la letra de su padre.
 
-Elías no quiere hablar. Dariel corre por él esa noche y, sin decírselo, apuesta algo suyo. Bruno, obligado a competir contra Elías, lo deja claro antes de salir: firmó que iba a correr, no que iba a ganar.
+Rafael vive en un hogar, en Ponce. Está perdiendo la memoria. Pregunta por su hijo los jueves.
+
+Esa noche Dariel corre por Elías sin decírselo. Si gana, el Profe queda libre. Ese es el trato, y nadie le explica qué está firmando.
 
 ## 8. La escuela
-Tomás los quiere a los dos en su equipo de monoplazas. Pero Dariel firma con Octavia y pide que no lo llamen. Elías borra la pizarra entera por primera vez.
+Tomás los quiere a los dos en su equipo de monoplazas. Dariel firma con Octavia y pide que no lo llamen: «Si me llama, no voy a poder».
 
-Es Meca quien lee la letra pequeña. El muchacho vendió tres años de su vida para que rompieran la deuda del profesor.
+Gana y se siente mal, porque nadie lo estaba esperando. No sabe que en la fila nueve había unas gafas de pasta que se fueron antes de que las viera.
 
-—Usted habría hecho lo mismo —dice Dariel.
+Meca encuentra la letra pequeña. Dariel vendió tres años de su vida para que rompieran la deuda del profesor.
 
-—Por eso estoy bravo.
+—Usted habría hecho lo mismo.
+
+—Sí. Y también habría estado mal.
 
 ## 9. La vuelta al mundo
-Medio planeta despierto y, en la misma fila, el maestro y el alumno. Elías reacciona en veinticinco centésimas; Dariel, en diecinueve. Seis centésimas es todo lo que Elías tiene de viejo.
+El maestro y el alumno llevan cuatro meses sin hablarse y salen en la misma fila. Elías reacciona en veinticinco centésimas; Dariel, en diecinueve. Seis centésimas es todo lo que Elías tiene de viejo.
 
-Dariel no quiere ganarle a Octavia ni al mundo. Quiere ganarle a él, porque él le enseñó a quererlo.
+Dariel no quiere ganarle a Octavia ni al mundo. Quiere ganarle a él, que le enseñó a quererlo y después se calló.
 
-Bruno entrega los contratos al juez. Todos, también los que llevan su nombre. Dice que duerme muy bien. A Octavia le congelan las cuentas, no el orgullo.
+Bruno entrega los contratos al juez, también los que llevan su nombre. Le dan una celda con ventana. Duerme. Octavia pierde las cuentas y se va por el túnel con el libro mayor. No llega al aeropuerto.
 
-Quedan empatados en puntos. La última carrera es en San Juan. En la casa.
+Empate en puntos. La última carrera es en San Juan. En la casa.
 
 ## 10. La última carrera
-Tomás diseñó la pista y puso allí la curva nueve, igualita, porque alguien tenía que ponerla en un sitio bonito.
+Hay velas en la curva nueve. Alguien puso dos sillas. Tomás diseñó la pista y la curva es la misma, metro por metro. «Esta vez los frenos los revisé yo».
 
-También trae la telemetría de aquel día, por fin completa. Con el freno perdido, Elías se abrió para no darle a Tomás. Y Tomás se abrió para no darle a Elías. Los dos cedieron hacia el mismo lado.
+Un jueves, Elías lleva a su padre a un mirador. No lo reconoce. Reconoce el motor. «¿Lo perdonó?», pregunta Dariel. «Estoy aprendiendo a restar».
 
-Ahí estaba la X. Una ecuación con dos personas tiene dos incógnitas, y él solo había escrito una.
+Y aparece la telemetría completa. Sin freno, Tomás se abrió para no darle a Elías. Elías se abrió para dejarlo pasar. Los dos cedieron, hacia el mismo lado.
 
-—Mira la X —dice Elías en la salida.
+Una ecuación con dos personas tiene dos incógnitas. Por eso nunca le dio: solo había escrito la suya.
 
-—Ni antes ni después —responde Dariel.
+—Mira la X.
+
+—Ni antes ni después.
 
 ### Si gana el maestro
-En la curva nueve, Elías frena donde debía. A su derecha no hay un fantasma: hay un alumno, bien puesto. Gana por medio carro. Dariel lo aplaude de pie, y eso es lo que más le duele.
-
-El lunes hay clase y nadie falta. La X sigue en la pizarra. No es lo que falta. Es donde cabe el otro.
+En la curva nueve Elías frena donde debía. A su derecha no hay un fantasma: hay un hombre joven, bien puesto. Gana por medio carro. El lunes hay clase, y en la última fila se sienta un anciano que a ratos sabe quién es él. No borra la X. Una X no es lo que falta. Es donde cabe el otro.
 
 ### Si gana el alumno
-Dariel lo pasa por fuera en la curva nueve, limpio, sin tocarlo. Elías se pone de pie dentro del carro, que es dificilísimo. Doña Luz felicita el trofeo y pregunta si el profe viene a comer o no.
-
-El lunes la clase la da Dariel. Elías se sienta atrás y levanta la mano para preguntar una bobada, por ayudarlo. Dariel le pone un diez. «Eso no se califica», lo corrige Elías. Dejan la X donde está.
-
-## Lo que sigue
-Después de la última carrera el teléfono del taller no para: una florista con prisa, un relojero que siempre llega tarde, dos hermanas que no se hablan. Cada encargo sin fin tiene quién llama, por qué, qué lo complica y lo que queda. No cambian el final; muestran la vida que siguió.
+Dariel lo pasa por fuera en la curva nueve, limpio, sin tocarlo. Elías llevaba veinte años esperando ver a alguien salir entero de ahí. El lunes la clase la da Dariel. Cuando se queda sin palabras, alguien levanta la mano atrás. Dejan la X en la pizarra. Hay cuentas que no se cierran. Se acompañan.
 
 ## De qué habla
-- **La culpa** hace cuentas con un solo lado de la ecuación.
-- **Enseñar** es aceptar que un día te ganen, y aplaudir de pie.
-- **Las deudas** se pagan una vez; los favores, muchas.
-- Nadie es malo por gusto. Octavia compra porque nunca le regalaron nada. Bruno cobra hasta que lee lo que firma.
+- **La culpa** hace la cuenta con un solo lado de la ecuación.
+- **Una deuda** es una forma de ser dueño de alguien. Nadie en esta historia cobra solo dinero.
+- **El silencio** para proteger a otro hace el mismo daño que la mentira. Elías lo aprende tarde, y Dariel lo copia.
+- **Perdonar** no es olvidar la cuenta: es dejar de cobrarla.
+- Nadie es malo por gusto. Octavia heredó el negocio y el crimen. Bruno escribía bien. Rafael quería salvar su casa.
+
+Los hilos que tocan los otros mundos de la casa están en `UNIVERSO.md`.

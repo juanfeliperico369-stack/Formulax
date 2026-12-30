@@ -1,7 +1,8 @@
 # Fórmula X
 Un profesor de matemáticas que dejó de correr. El alumno que robó un carro. Cien niveles alrededor del mundo y una sola pregunta: **¿dónde frenas tú?**
 
-- **Carreras en 3D dibujadas como un cómic:** calle, motos, clásicos, óvalo, monoplazas, aviones y cuatro ciudades para recorrer a pie o manejando.
+- **Tres modos:** la carrera, con cien niveles y una historia adulta; el director, que lleva una escudería y organiza eventos; y cuatro ciudades libres, a pie o manejando.
+- **Mundo realista o dibujado:** un estilo real y cinco de cómic, píxel y tinta.
 - **La X:** la marca que dice dónde frenar se calcula en vivo con la física de verdad.
 - **Sin internet, sin cuentas y sin recoger datos.** En nueve idiomas.
 
@@ -11,7 +12,7 @@ La página y las descargas salen cuando la rama se una a `main`. Mientras tanto:
 ## Leer
 | Quiero… | Abro |
 |---|---|
-| Leer la historia | `docs/HISTORIA.md` · guion: `docs/GUION.md` |
+| Leer la historia | `docs/HISTORIA.md` · guion: `docs/GUION.md` · el puente entre mundos: `docs/UNIVERSO.md` |
 | Entender el juego | `docs/BIBLIA.md` · `docs/DATOS.md` · `docs/ARTE.md` · `docs/ACCESIBILIDAD.md` |
 | Saber cómo va | `docs/ACTUALIDAD.md` · `docs/PLAN-FASES.md` · `docs/PLAN-VIVO.md` · `docs/BITACORA.md` |
 | Decidir | `docs/PREGUNTAS-PENDIENTES.md` · `docs/PROPUESTAS.md` |

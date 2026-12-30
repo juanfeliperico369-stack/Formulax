@@ -15,9 +15,12 @@ Módulos de JavaScript sin marco, three.js r170 incluida y esbuild. Todo sale en
 | `src/juego/carrera.js` | Pista: la X, rivales, rebufo, tiza, `guia()` y `carril()` |
 | `src/juego/repeticion.js` | Repetición: guarda los mandos, vuelve a correr el reto y arma el video |
 | `src/juego/manager.js` · `p-equipo.js` | Modo mánager: los números · sus pantallas |
+| `src/juego/promotor.js` · `p-promotor.js` | Creador de eventos: los números y el código `EX…` · sus pantallas |
 | `src/juego/diseno.js` · `p-diseno.js` | Vehículos propios: ficha, código y cupo · la mesa |
 | `src/juego/calle.js` · `vuelo.js` | Ciudad (entrega, fuga, caza, libre) · aire |
-| `src/juego/comic.js` | Caras y viñetas en SVG |
+| `src/juego/comic.js` | Caras y viñetas: escoge ilustración, vectorial, píxel o tinta según el estilo |
+| `src/juego/caras.js` · `lugares.js` · `src/mundo/bustos.js` | Generados por `taller/`; no se editan |
+| `taller/` | Python y Blender: `elenco.py` (quién es cada uno), `retratar.py`, `pintar.py`, `bustos.py`, `lugares.py` |
 | `src/juego/pantallas.js` · `tablero.js` | Menús · lo que se ve al correr |
 | `src/juego/catalogo.js` · `negocio.js` | Vehículos y cosméticos · anuncios y compra |
 | `src/mundo/` | Material único (`arte.js`), luz y pasadas (`luz.js`), pistas, decorado, ciudad y autos |
@@ -25,6 +28,8 @@ Módulos de JavaScript sin marco, three.js r170 incluida y esbuild. Todo sale en
 | `src/nucleo/guardado.js` | La partida (`formulax.v1`) y `sanear()` |
 
 ## Reglas
+- Historia adulta y sobria, sin sangre. Los guiños a otros mundos siguen `docs/UNIVERSO.md`.
+- La interfaz realista cuelga de `<html data-arte="real">`; mira siempre también un estilo dibujado.
 - La X es matemática: `d = (v² − u²) / 2b`. Nunca la pongas a mano.
 - Mánager: solo números en `manager.js`, con semilla. Diseños: `inscribir()` los mete en `DE`; las listas de siluetas y cosméticos crecen por el final, porque los códigos guardan la posición.
 - Nada se crea por cuadro: reutiliza vectores y geometrías. Todo material sale de `MAT`.

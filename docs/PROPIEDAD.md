@@ -41,7 +41,8 @@ Se leyeron resúmenes de las reclamaciones, no el texto completo. Antes de vende
 | Qué | Licencia | Qué exige |
 |---|---|---|
 | three.js | MIT | Conservar el aviso |
-| Londrina Solid, Balsamiq Sans, Kalam, Jersey 10 | OFL 1.1 | Incluir la licencia: está en `src/fuentes/` |
+| Sofia Sans Condensed, Londrina Solid, Balsamiq Sans, Kalam, Jersey 10 | OFL 1.1 | Incluir la licencia: está en `src/fuentes/` |
+| Blender, solo como herramienta en `taller/` | GPL | Nada: no viaja en el juego y las imágenes que produce son de quien las hace |
 | Electron (solo escritorio) | MIT | Conservar el aviso |
 
 ## 6. Si alguien copia el juego

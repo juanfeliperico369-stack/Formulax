@@ -1,20 +1,38 @@
 # Fórmula X · arte
 ## La idea
-**Un profesor dibujó este mundo.** Tinta, papel, trama de imprenta y tiza. Es rudo en las sombras y tierno en las caras.
+**Una película de carreras contada de noche.** Color contenido, luz con motivo y caras con años encima. La X roja es lo único que grita.
+
+## Estilos
+| Estilo | Cómo se ve | De dónde sale |
+|---|---|---|
+| **Real** (de entrada) | Materiales, sombra y reflejo físicos; interfaz oscura y sobria | Sin trama ni línea de tinta |
+| Cómic · Píxel · Pizarra · Tinta · Plano | Tres tonos, trama y línea | Se cambian en el garaje |
+
+## El elenco
+Cada persona se esculpe con fórmulas en `taller/`: cráneo, piel, arrugas, pelo hebra por hebra y ropa. De esa escultura salen las demás versiones, y por eso son la misma cara:
+
+| Versión | Uso |
+|---|---|
+| Ilustración, con cinco gestos | Diálogos, páginas y escudería |
+| Vectorial y píxel | Los estilos que las piden |
+| 3D liviano | Galería del elenco |
+| Tinta | Cómic clásico, en SVG |
+
+La luz y el sombreado de la escultura los calcula Blender, que es solo la herramienta: no se usó ningún modelo, foto ni material ajeno.
 
 ## Reglas
-- **Tres tonos por objeto:** luz, sombra y tinta. La sombra lleva trama de puntos, nunca degradado.
-- **Dos colores mandan en cada temporada.** El rojo y el amarillo de la X se cuidan para que la marca siempre resalte.
+- **Caras con historia, no caricaturas.** Asimetría, edad y cansancio. Nadie es bonito porque sí.
+- **Una seña por persona:** las gafas de Elías, el pañuelo de Meca, el blazer de Octavia, los audífonos de Kiko.
 - **La X nunca es adorno.** Si aparece, algo hay que frenar, cerrar o despejar.
-- **Las caras son formas simples** con una sola marca: las gafas cuadradas de Elías, el pañuelo de Meca, el mechón de Octavia, los audífonos de Kiko.
 - **Nada pintado en el suelo que confunda.** Solo la pista, la X, la tiza de la ruta y el paso de peatones.
-- **La letra** va grande y corta. Títulos en Londrina Solid, texto en Balsamiq Sans (también en ruso), Kalam para el hindi y Jersey 10 para el estilo píxel; japonés y chino usan la letra del sistema. Todas con licencia OFL.
+- **En los estilos dibujados** la sombra lleva trama y nunca degradado.
+- **La letra:** Sofia Sans Condensed en lo real; Londrina Solid, Balsamiq Sans, Kalam y Jersey 10 en lo dibujado. Todas OFL. Japonés y chino usan la letra del sistema.
 
 ## Cómo está hecho
-Todo se dibuja con código: en el juego no hay fotos, modelos ni imágenes ajenas. Un solo material para el mundo entero, con luz por escalones y trama. Un paso final aplica la línea de tinta y el estilo elegido. Los personajes y el cómic son SVG.
+Todo es propio. El mundo se dibuja con código al jugar; los retratos y las dieciséis escenas se generan antes, en `taller/`, y viajan comprimidos dentro del HTML.
 
 ## La luz
-La luz se calcula con las técnicas de un juego grande, pero llega al papel por escalones, trama y tinta. Todo sale de código, en `src/mundo/luz.js` y `src/mundo/arte.js`.
+La luz se calcula con las técnicas de un juego grande. En el estilo real llega continua; en los dibujados, por escalones, trama y tinta, que es lo que describe la tabla. Todo sale de código, en `src/mundo/luz.js` y `src/mundo/arte.js`.
 
 | Técnica | Cómo se ve aquí | Desde el nivel |
 |---|---|---|

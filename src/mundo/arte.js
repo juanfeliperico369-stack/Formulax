@@ -87,8 +87,8 @@ void main(){ vec3 c=vC*uTinte; vec3 n=normalize(vN);
    float r=h2(k+floor(vC.xy*31.)); vec3 vid=mix(uSombra*.7+.08,mix(uBruma,vec3(1.),.3),step(.62,r)*.55); float pr=step(1.-uNoche*.55,r); vid=mix(vid,mix(vec3(1.,.82,.42),vec3(.6,.95,1.),step(.93,fract(r*7.))),pr); brilla=m*pr*uNoche; c=mix(c,vid,m*cerca); id=mix(id,.92,m*cerca*.8); if(m*cerca>.5&&brilla<.1){ vidrio=true; rug=.08; nd=normalize(n+vec3(r-.5,.0,fract(r*9.)-.5)*.05); }
    c*=1.-.12*step(.94,f.y)*cerca; if(uReal>.5&&vW.y>3.1){ float mx=step(.2,f.x)*step(f.x,.8); c*=1.+(.3*step(.2,f.y)*step(f.y,.26)*mx-.35*step(.12,f.y)*step(f.y,.2)*mx-.55*smoothstep(.66,.8,f.y)*m-.4*m*(step(f.x,.275)+step(.725,f.x)+step(abs(f.x-.5),.012)))*cerca; } }
  if(t>1.5&&t<2.5) brilla=1.;
- if(suelo){ float r=vn(vW.xz*.09)+.5*vn(vW.xz*.45); c*=.9+.16*step(.8,r)-.1*step(r,.45)*cerca; id=.2; }
- if(via){ c*=.96+.08*step(.62,vn(vW.xz*vec2(.7,.7)))*cerca; id=.3; }
+ if(suelo){ float r=vn(vW.xz*.09)+.5*vn(vW.xz*.45); c*=.9+mix(.16*step(.8,r)-.1*step(r,.45),.14*(r-.7),uReal)*cerca; id=.2; }
+ if(via){ { float r=vn(vW.xz*.7); c*=.96+mix(.08,.045,uReal)*mix(step(.62,r),smoothstep(.2,.95,r),uReal)*cerca; } id=.3; }
  if(agua){ float o=sin(vW.x*.18+uTiempo*.9+3.*vn(vW.xz*.05+uTiempo*.1))*sin(vW.z*.22-uTiempo*.6); c=mix(c,vec3(1.),step(.78,o)*.5); c*=1.-.14*step(o,-.35); id=.25; }
  /* sombra: la penumbra se imprime con puntos que crecen, no se difumina */
  float sol=sombraSol(n); float pen=1.-sol; pen=mix(pen,smoothstep(pen*.78+.05,pen*.78-.05,lp),uTrama*step(.02,pen)*step(pen,.98)*dc);
@@ -109,7 +109,7 @@ void main(){ vec3 c=vC*uTinte; vec3 n=normalize(vN);
   float k=pintura?mix(.1+.55*fre,.07+.6*fre,uReal):vidrio?.34+.5*fre:esp; col=mix(col,escal(min(e,vec3(3.)),.5+punto*.5*uTrama),clamp(k,0.,.92)*(pintura?cerca:1.)); }
  if(!marca||uMojado>.1) col+=uLuzC*mix(step(.5,bl),bl*1.5,uReal)*(1.-pen)*(1.-som)*uFuerza*(1.-rug)*(pintura||vidrio?.85:agua?1.1:.2+charco)*(1.+uHDR*.5)*(1.-brilla);
  /* cáusticas en el agua, en la orilla y en los charcos */
- if(agua||(uMojado>.3&&charco>.3)||(suelo&&uEspQ>4.5&&vW.y<uEspY+1.6)){ float k=causticas(vW.xz*(agua?1.:2.4))*(1.-smoothstep(25.,130.,vD))*claro*uFuerza; col+=uLuzC*k*(agua?.3:.16); }
+ if(agua||(uMojado>.3&&charco>.3)||(suelo&&uEspQ>4.5&&vW.y<uEspY+1.6)){ float k=causticas(vW.xz*(agua?1.:2.4))*(1.-smoothstep(25.,130.,vD))*claro*uFuerza; col+=uLuzC*k*(agua?.3:.16*(1.-uReal)); }
  /* luz de borde (fresnel): recorta lo que está de pie contra el fondo */
  if(!suelo&&!via&&!agua&&!marca&&brilla<.5){ float b=mix(step(.62,pow(1.-max(dot(n,V),0.),1.6)),pow(1.-max(dot(n,V),0.),4.)*.6,uReal)*smoothstep(-.35,.25,dot(n,uSol)+.25)*(1.-smoothstep(30.,110.,vD)); col=mix(col,col+mix(uLuzC,rell,.4)*.3,b*(viva||pintura?1.:.55)); }
  vec3 pf=vW-uFoco; float fr=dot(pf.xz,uRumbo), la=abs(dot(pf.xz,vec2(-uRumbo.y,uRumbo.x))); float faro=uNoche*smoothstep(46.,4.,fr)*smoothstep(.5,7.,fr+punto*2.5)*smoothstep(fr*.36+1.6,fr*.3+.8,la)*step(pf.y,5.);

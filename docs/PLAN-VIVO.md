@@ -1,8 +1,15 @@
 # Fórmula X · cada pedido y su estado
 | Pedido del autor | Cómo quedó | Estado |
 |---|---|---|
+| Tres modos claros: carrera, director y mundo libre | Portada nueva con los tres. **Carrera:** historia, temporadas y sin fin. **Director:** escudería y eventos. **Libre:** las cuatro ciudades | Completado; faltan sus comentarios |
+| Director de equipo inspirado en los juegos de gerencia | Se sumaron puesta a punto por pista, sede con cinco obras, asuntos con dilema, honra, sanciones, química entre piloto y mecánico y carro de seguridad | Completado |
+| Creador de eventos de automovilismo | «Eventos»: pista, categoría, formato, hora, cielo, premio, aforo, boleto, publicidad y seguridad. Se ve desde la torre o se corre, y se comparte con un código | Completado |
+| Mundo más realista | Estilo «Real», ahora el de entrada: materiales, luz, noche, fachadas, gente y carros nuevos. Los cinco estilos dibujados siguen | En proceso: faltan sus comentarios y medirlo en celulares |
+| Personajes con cara y personalidad | Diez personajes esculpidos, con cinco gestos cada uno, en ilustración, vectorial, píxel, tinta y 3D | En proceso: faltan sus comentarios. El busto 3D es más sencillo que la ilustración |
+| Historia madura y seria | Reescritos los cien niveles, las cincuenta páginas y los dos finales, en nueve idiomas | Completado; falta que la lean nativos |
+| Puente entre universos y guiños | `UNIVERSO.md`: la deuda como puente y dieciséis guiños | Completado; los otros repositorios no se tocaron |
 | Juego completo desde cero, nunca demo | 100 niveles, dos finales, sin fin y ciudad libre | Completado; faltan sus comentarios |
-| 3D con estilo 2D y píxel, novela gráfica | Tinta, trama y cinco estilos | Completado |
+| 3D con estilo 2D y píxel, novela gráfica | Estilo real y cinco estilos dibujados | Completado |
 | Panorámica, cenital, general y tercera | Tercera, cenital, panorámica y cabina | Completado |
 | Carros, motos y aviones | 26 vehículos en siete clases | Completado |
 | Óvalo, monoplazas, calle | Temporadas 6, 8, 9 y el resto | Completado |
@@ -17,7 +24,7 @@
 | Crear coches para cada liga | «Mesa de diseño»: siete clases, tres diseños por clase, con código para compartir | Completado; faltan sus comentarios |
 | Celular acostado | Todos los menús, reorganizados | Completado |
 | Valor educativo | Diez lecciones con la física del juego | Completado |
-| Cosméticos atados a la historia, ganables | 89, todos se ganan | Completado |
+| Cosméticos atados a la historia, ganables | 90, todos se ganan | Completado |
 | Desbloquear todo por unos US$ 5 | La pantalla y el puente están | En proceso: falta la compra real de cada tienda |
 | Un anuncio por nivel avanzado | Funciona con anuncios propios | En proceso: falta la red de anuncios en la app |
 | Donación | Botón listo | Del autor: falta la dirección |

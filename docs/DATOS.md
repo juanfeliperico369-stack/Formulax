@@ -13,55 +13,55 @@
 | 6 | La primera clase | Lección | Dariel | salon | Calle |
 | 7 | Domingo en la caleta | Carrera | Elías | caleta | Calle |
 | 8 | Piso mojado | Derrape | Elías | garita | Calle |
-| 9 | La compra de doña Luz | Entrega | Dariel | sanjuan | Calle |
+| 9 | La casa de Luz | Entrega | Dariel | sanjuan | Calle |
 | 10 | Una de diez | Carrera | Elías | garita | Calle |
 | 11 | Vuelve Meca | Carrera | Elías | muelle | Calle |
-| 12 | Tarea para la casa | Lección | Dariel | terraza | Calle |
+| 12 | El cuadrado | Lección | Dariel | terraza | Calle |
 | 13 | La calle no perdona | Fuga | Elías | sanjuan | Calle |
 | 14 | El último se va | Eliminación | Elías | salon | Calle |
 | 15 | Repuestos de madrugada | Entrega | Elías | sanjuan | Calle |
-| 16 | Contra el Profe | Duelo | Dariel | garita | Calle |
+| 16 | Contra el maestro | Duelo | Dariel | garita | Calle |
 | 17 | El carro negro | Alcance | Elías | sanjuan | Calle |
 | 18 | La costa de noche | Derrape | Elías | corniche | Calle |
 | 19 | El tiempo de Rafa | Contra el reloj | Dariel | muelle | Calle |
 | 20 | El puente | Carrera | Elías | puente | Calle |
-| 21 | Taxi amarillo | Entrega | Elías | nuevayork | Calle |
+| 21 | Turno de noche | Entrega | Elías | nuevayork | Calle |
 | 22 | La avenida | Carrera | Elías | avenida | Calle |
 | 23 | Seis sirenas | Fuga | Dariel | nuevayork | Calle |
 | 24 | La viga | Duelo | Elías | puente | Calle |
-| 25 | Diez X seguidas | Lección | Dariel | muelle | Calle |
-| 26 | La maleta equivocada | Alcance | Elías | nuevayork | Calle |
-| 27 | Silla musical | Eliminación | Elías | avenida | Calle |
+| 25 | Diez seguidas | Lección | Dariel | muelle | Calle |
+| 26 | El libro de cuentas | Alcance | Elías | nuevayork | Calle |
+| 27 | Uno menos | Eliminación | Elías | avenida | Calle |
 | 28 | Desde arriba | Vuelo | Dariel | nuevayork | Calle |
 | 29 | La primera de Dariel | Carrera | Dariel | muelle | Calle |
 | 30 | La oferta | Duelo | Elías | avenida | Calle |
 | 31 | Dos ruedas | Carrera | Dariel | sierra | Motos |
-| 32 | Arepas para todos | Entrega | Elías | medellin | Motos |
+| 32 | Frenos para la madrugada | Entrega | Elías | medellin | Motos |
 | 33 | Neblina | Derrape | Elías | sierra | Calle |
 | 34 | La hija de Tomás | Duelo | Dariel | sierra | Motos |
 | 35 | La loma cerrada | Fuga | Elías | medellin | Motos |
 | 36 | Clase en la ladera | Lección | Elías | terraza | Calle |
 | 37 | La terraza | Carrera | Dariel | terraza | Motos |
-| 38 | El mensajero | Alcance | Elías | medellin | Motos |
-| 39 | Bajada contra uno mismo | Contra el reloj | Elías | sierra | Calle |
+| 38 | La carta | Alcance | Elías | medellin | Motos |
+| 39 | Contra uno mismo | Contra el reloj | Elías | sierra | Calle |
 | 40 | La curva de Vera | Duelo | Elías | sierra | Motos |
 | 41 | El carro del abuelo | Carrera | Elías | corniche | Clásicos |
-| 42 | Pan con tomate | Entrega | Elías | barcelona | Clásicos |
+| 42 | Cuatro puertas | Entrega | Elías | barcelona | Clásicos |
 | 43 | Sin computador | Lección | Dariel | ribera | Clásicos |
 | 44 | El más viejo gana | Eliminación | Elías | corniche | Clásicos |
-| 45 | Las calles con esquina cortada | Fuga | Dariel | barcelona | Clásicos |
+| 45 | Esquinas cortadas | Fuga | Dariel | barcelona | Clásicos |
 | 46 | Dos amigos | Duelo | Elías | terraza | Clásicos |
-| 47 | La libertad de resbalar | Derrape | Dariel | caleta | Clásicos |
+| 47 | Resbalar | Derrape | Dariel | caleta | Clásicos |
 | 48 | El tiempo que falta | Contra el reloj | Elías | ribera | Clásicos |
 | 49 | La carta que no llegó | Alcance | Dariel | barcelona | Clásicos |
-| 50 | La firma del padre | Carrera | Elías | ribera | Clásicos |
+| 50 | La firma | Carrera | Elías | ribera | Clásicos |
 | 51 | Girar a la izquierda | Carrera | Elías | ovalo | Óvalo |
 | 52 | Detrás del viento | Eliminación | Dariel | triovalo | Óvalo |
-| 53 | Frenar en un circuito largo | Lección | Elías | herradura | Óvalo |
-| 54 | Once cocos | Carrera | Elías | triovalo | Óvalo |
+| 53 | Lo que pesa | Lección | Elías | herradura | Óvalo |
+| 54 | Once carros | Carrera | Elías | triovalo | Óvalo |
 | 55 | Alumno contra maestro | Duelo | Dariel | ovalo | Óvalo |
 | 56 | El que vende datos | Alcance | Elías | nuevayork | Calle |
-| 57 | Sola contra la pared | Contra el reloj | Elías | triovalo | Óvalo |
+| 57 | Contra la pared | Contra el reloj | Elías | triovalo | Óvalo |
 | 58 | El patrocinador | Carrera | Dariel | parque | Óvalo |
 | 59 | Queda uno | Eliminación | Elías | ovalo | Óvalo |
 | 60 | La gran noche | Carrera | Elías | triovalo | Óvalo |
@@ -80,7 +80,7 @@
 | 73 | El primero en años | Carrera | Elías | parque | Monoplazas |
 | 74 | El color equivocado | Carrera | Dariel | herradura | Monoplazas |
 | 75 | La hija del amigo | Duelo | Elías | ribera | Monoplazas |
-| 76 | Lluvia en la clase | Lección | Elías | ribera | Monoplazas |
+| 76 | Lluvia | Lección | Elías | ribera | Monoplazas |
 | 77 | Vuelo de reconocimiento | Vuelo | Dariel | bosque | Monoplazas |
 | 78 | Doce contra la lluvia | Eliminación | Elías | herradura | Monoplazas |
 | 79 | Dariel solo | Carrera | Dariel | parque | Monoplazas |
@@ -98,9 +98,9 @@
 | 91 | El primer carro | Entrega | Elías | sanjuan | Monoplazas |
 | 92 | Veinte X | Lección | Dariel | caleta | Monoplazas |
 | 93 | Por gusto | Derrape | Elías | garita | Calle |
-| 94 | San Juan desde el cielo | Vuelo | Elías | sanjuan | Monoplazas |
+| 94 | Jueves | Vuelo | Elías | sanjuan | Monoplazas |
 | 95 | En paz | Duelo | Elías | terraza | Monoplazas |
-| 96 | El último escándalo | Fuga | Elías | sanjuan | Calle |
+| 96 | El último cobro | Fuga | Elías | sanjuan | Calle |
 | 97 | La vuelta del alumno | Contra el reloj | Dariel | ultima | Monoplazas |
 | 98 | Doce y el mar | Eliminación | Elías | muelle | Monoplazas |
 | 99 | La clasificación | Carrera | Elías | ultima | Monoplazas |
@@ -138,7 +138,7 @@ Todos son inventados.
 | Alcatraz | Aviones | 187 km/h | 12 | 22 | 22 | 8000 |
 | Cometa | Aviones | 209 km/h | 14 | 24 | 25 | 18000 |
 
-## Los 89 cosméticos
+## Los 90 cosméticos
 | Qué | Tipo | Cómo se gana | Chavos |
 |---|---|---|---|
 | Coral | Pintura | De entrada | 150 |
@@ -220,6 +220,7 @@ Todos son inventados.
 | Doble | Pito | Con chavos | 500 |
 | Campana | Pito | Gratis al terminar la temporada 5 | 700 |
 | Cohete | Pito | Gratis al terminar la temporada 8 | 900 |
+| Realista | Estilo del mundo | De entrada | 0 |
 | Cómic | Estilo del mundo | De entrada | 0 |
 | Píxel | Estilo del mundo | Gratis al terminar la temporada 1 | 1500 |
 | Pizarra | Estilo del mundo | Gratis al terminar la temporada 2 | 2000 |

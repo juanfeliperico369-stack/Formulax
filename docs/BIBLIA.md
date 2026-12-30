@@ -8,7 +8,14 @@ Un profesor de matemáticas que dejó de correr y el alumno que robó un carro c
 1. **La X.** En cada curva hay una marca en el suelo y en el aire. Es donde hay que frenar. No es fija: se calcula en vivo con tu velocidad, el radio de la curva y el agarre. Frenar encima la «despeja» y sales más rápido. Es la mecánica, el logo y el tema.
 2. **La Pizarra.** Despejar X llena la tiza. Con tiza, el mundo se vuelve pizarra, el tiempo se frena y ves la línea buena.
 3. **Dariel aprende de ti.** Cuando manejas a Elías, el juego mide tu precisión, tu riesgo y tu limpieza. Cuando Dariel es rival, corre con eso. Tu último contrincante lo entrenaste tú.
-4. **Cómic que se juega.** Tinta, trama de puntos y color plano sobre un mundo 3D. Otros estilos: píxel, pizarra, tinta y plano.
+4. **Un drama que se maneja.** Mundo realista y sobrio, caras propias y una historia adulta contada en páginas y a dos voces. Quien prefiera el dibujo tiene cinco estilos más: cómic, píxel, pizarra, tinta y plano.
+
+## Los tres modos
+| Modo | Qué trae |
+|---|---|
+| **Carrera** | La historia en cien niveles, volver a cualquier temporada, sin fin y el encargo de la semana |
+| **Director** | La escudería y el creador de eventos |
+| **Mundo libre** | Cuatro ciudades abiertas, en carro o a pie |
 
 ## Qué se hace
 | Tipo | Dónde | Qué pide |
@@ -19,6 +26,7 @@ Un profesor de matemáticas que dejó de correr y el alumno que robó un carro c
 | Ciudad libre | Cuatro ciudades | Manejar, bajarse, caminar, tomar otro carro, encargos y pistas escondidas |
 | Sin fin | Todo | Encargos con número: el mismo número da siempre el mismo encargo |
 | Escudería | Todas menos aviones | Se lleva un equipo de dos pilotos durante ocho fechas |
+| Eventos | Todas las pistas | Se organiza una carrera: que se llene, que no pierda plata y que nadie salga herido |
 | Mesa de diseño | Las siete | Se crea un vehículo propio y se usa en cualquier modo |
 
 Vistas: tercera persona, cenital, panorámica y cabina.
@@ -27,7 +35,7 @@ Vistas: tercera persona, cenital, panorámica y cabina.
 1. **La historia primero:** cada nivel tiene un motivo y un diálogo de dos líneas.
 2. **Todo se gana jugando.** Pagar solo quita anuncios y espera. Nada que se venda da ventaja.
 3. **Sin internet y sin datos.** El progreso vive en el equipo de la persona, que puede exportarlo y borrarlo.
-4. **Todo público:** nadie muere, no hay sangre ni armas en uso. Correr en la calle trae consecuencias.
+4. **Historia adulta, sin espectáculo de la violencia.** Hay deudas, sabotaje, demencia, cárcel y muertes que se nombran. No hay sangre ni armas en uso, y correr en la calle trae consecuencias. Al publicar, la edad la fija el cuestionario de cada tienda.
 5. **Ninguna marca ni carro real.** Los vehículos son invención propia; `npm run revisar` lo vigila.
 6. **Toda ventaja de accesibilidad es completa:** con un solo dedo se puede terminar la historia.
 7. **Lo que enseña es cierto.** Las diez lecciones usan la misma física del juego.
@@ -43,9 +51,19 @@ Vistas: tercera persona, cenital, panorámica y cabina.
 | En la fecha | Dirigir desde el muro (ritmo, parada, llantas, Pizarra) o correr en el puesto de un piloto |
 | Al terminar | Quedan la caja, los pilotos y la mitad de las mejoras; los rivales también mejoran |
 
+- **Puesta a punto:** ala y suspensión. Cada pista pide un ajuste; una jornada de pruebas dice hacia dónde falta.
+- **Sede:** túnel de viento, equipo de boxes, simulador, escuela y prensa, de cero a cinco. Se queda de una temporada a otra.
+- **Asuntos:** entre fechas llega un problema con dos salidas y ninguna gratis. Mueve la caja, el ánimo, el taller y la **honra**.
+- **Carro de seguridad:** junta a todos y abarata parar.
 - La caja del equipo y los chavos son cosas aparte. Los chavos llegan al cerrar la temporada, según el puesto.
 - Vera busca equipo desde la segunda temporada.
 - El vehículo pesa un tercio y el trabajo del taller, dos: ningún carro comprado gana solo.
+
+## Los eventos
+Se decide pista, categoría, formato, vueltas, hora, cielo, parrilla, premio, aforo, boleto, publicidad y seguridad. La mesa muestra cuánta gente se espera, cuánto cuesta, cuánto deja y el riesgo de accidente.
+- La **seguridad** es lo primero que dan ganas de recortar. Un accidente grave quita dinero y reputación.
+- La reputación abre plazas más grandes. Un evento prudente deja poco al comienzo y crece.
+- Se ve desde la torre o se corre. Cada evento tiene un código para que otra persona haga el mismo.
 
 ## La mesa de diseño
 - Se escoge silueta, medidas, alerón, dos colores, diseño, aros y número. La forma cambia cómo corre.
@@ -55,19 +73,19 @@ Vistas: tercera persona, cenital, panorámica y cabina.
 ## Personajes
 | Quién | Qué quiere | Cómo habla |
 |---|---|---|
-| **Elías Montalvo**, 45 | Saber si fue su culpa | Corto, exacto, con humor seco. Trata de usted a los mayores y de tú a Dariel |
-| **Dariel Rosado**, alumno | Una casa para su abuela; después, que Elías lo vea | Rápido, exagera, trata de usted al Profe |
-| **Meca** | Que no la vuelvan a dejar 20 años | Regaña con cariño; oye los motores |
-| **Doña Luz** | La mesa completa | Pregunta lo único que importa |
-| **Octavia** | Ser dueña de algo que no se compre | Amable y fría; todo es negocio |
-| **Bruno, el Notario** | Dormir bien | Formal, se le escapa la verdad |
-| **Vera Lanza** | Que alguien le explique | Directa |
-| **Tomás Lanza** | Recuperar a su amigo | A gritos y con comida |
-| **Kiko** | Narrar | Todo es la mejor carrera de la historia |
-| **Don Rafa** | Perdón | Solo por carta |
+| **Elías Montalvo**, 45 | Que la cuenta le dé, y no haber abandonado a nadie | Corto y exacto. Calla lo que más importa |
+| **Dariel Rosado**, 19 | Una casa para su abuela; después, que Elías se quede | Directo, de usted. Copia hasta los defectos |
+| **Carmen «Meca» Rivas**, 43 | Que no vuelvan a dejarla | Seca. Oye los motores y a la gente |
+| **Luz Rosado**, 71 | La mesa completa | Pregunta lo único que importa |
+| **Octavia Ferrán**, 50 | Ser dueña de lo que no se compra | Amable y fría |
+| **Bruno Salas**, 56 | Volver a dormir | Formal; se le escapa la verdad a propósito |
+| **Vera Lanza**, 27 | Que alguien le explique cuarenta días | Sin rodeos |
+| **Tomás Lanza**, 47 | Recuperar a su amigo | Humor de quien ya perdonó |
+| **Rafael Montalvo**, 74 | Que lo perdonen antes de olvidarlo todo | Por carta y a pedazos |
+| **Kiko Duarte**, 33 | Nombrar a los que nadie nombra | Narrador; se le quiebra la voz |
 
 ## Economía
 Ganar paga 120 + 5 por nivel + 60 por nota + 6 por cada X perfecta (40 % al repetir). Perder paga 40. La historia entera, con nota media de 3, deja unos 55.000 chavos.
 
 ## Guiños
-Un libro, un tocadiscos, un reloj a las doce y una bicicleta sin candado: los otros proyectos de la casa, escondidos en las cuatro ciudades.
+Dieciséis detalles de los otros mundos de la casa, escondidos en las cuatro ciudades. El puente y sus reglas, en `UNIVERSO.md`.
