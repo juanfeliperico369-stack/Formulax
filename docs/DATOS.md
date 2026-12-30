@@ -106,7 +106,7 @@
 | 99 | La clasificación | Carrera | Elías | ultima | Monoplazas |
 | 100 | La última carrera | Carrera | Elías | ultima | Monoplazas |
 
-## Los 38 vehículos
+## Los 136 vehículos
 Todos son inventados.
 
 | Nombre | Clase | Velocidad | Aceleración | Freno | Agarre | Chavos |
@@ -149,6 +149,104 @@ Todos son inventados.
 | Gaviota | Aviones | 166 km/h | 10 | 20 | 20 | 0 |
 | Alcatraz | Aviones | 187 km/h | 12 | 22 | 22 | 8000 |
 | Cometa | Aviones | 209 km/h | 14 | 24 | 25 | 18000 |
+| Promesa | Ascenso | 223 km/h | 17 | 31 | 27 | 0 |
+| Ascua | Ascenso | 259 km/h | 21 | 36.5 | 30.5 | 19000 |
+| Voltio | Eléctrica | 216 km/h | 21 | 31 | 26 | 0 |
+| Silencio | Eléctrica | 256 km/h | 26 | 37 | 29.5 | 24000 |
+| Mulo | Camiones | 158 km/h | 8.5 | 19 | 18 | 0 |
+| Locomotora | Camiones | 180 km/h | 11.5 | 23.5 | 21 | 17000 |
+| Beduina | Desierto | 173 km/h | 13 | 22 | 22 | 0 |
+| Camaleón | Desierto | 205 km/h | 17.5 | 26.5 | 25.5 | 19500 |
+| Cerilla | Arrancones | 281 km/h | 22 | 24 | 20 | 0 |
+| Cohetera | Arrancones | 425 km/h | 38 | 30 | 25 | 32000 |
+| Marea | Lanchas | 119 km/h | 9 | 9 | 16 | 0 |
+| Aguja | Lanchas | 148 km/h | 12.5 | 11 | 19 | 21000 |
+| Polca | Calle | 152 km/h | 10.2 | 21.4 | 19.9 | 900 |
+| Nube | Calle | 152 km/h | 11.8 | 22.1 | 19.9 | 1900 |
+| Caipora | Calle | 161 km/h | 11.3 | 22.3 | 20.4 | 2200 |
+| Peregrina | Calle | 148 km/h | 11 | 22 | 19.8 | 1700 |
+| Sendero | Calle | 162 km/h | 12.3 | 23.1 | 20.7 | 3600 |
+| Haneul | Calle | 167 km/h | 11.9 | 22.9 | 20.5 | 3300 |
+| Pastora | Calle | 171 km/h | 12.3 | 24.5 | 20.8 | 4000 |
+| Duende | Calle | 164 km/h | 12.8 | 24 | 22.1 | 4400 |
+| Halden | Calle | 178 km/h | 13.5 | 24 | 21.4 | 5500 |
+| Kanzler | Calle | 188 km/h | 13 | 24.3 | 21.2 | 6200 |
+| Bisonte | Calle | 176 km/h | 13.6 | 23.8 | 20.4 | 5100 |
+| Mostrenco | Calle | 191 km/h | 14.6 | 24.2 | 21.2 | 7600 |
+| Hachi | Calle | 170 km/h | 12.9 | 23.9 | 22.2 | 5300 |
+| Shiranui | Calle | 186 km/h | 14.8 | 25.2 | 22.8 | 8300 |
+| Scherzo | Calle | 192 km/h | 14.4 | 25.9 | 22.5 | 8800 |
+| Arashi | Calle | 198 km/h | 15 | 26 | 23 | 10400 |
+| Butaca | Clásicos | 150 km/h | 10.6 | 19.1 | 18.3 | 800 |
+| Topillo | Clásicos | 148 km/h | 10.8 | 19.2 | 18.7 | 1000 |
+| Jíbaro | Clásicos | 166 km/h | 11.4 | 19.6 | 17.6 | 2300 |
+| Flamenca | Clásicos | 174 km/h | 11.6 | 19 | 17.4 | 3500 |
+| Serenata | Clásicos | 174 km/h | 11.8 | 20 | 18.8 | 4500 |
+| Marquesa | Clásicos | 176 km/h | 11.8 | 20.8 | 18.4 | 5500 |
+| Alba | Clásicos | 187 km/h | 12.7 | 20.8 | 18.8 | 8500 |
+| Torera | Clásicos | 187 km/h | 13 | 21 | 19 | 10000 |
+| Vayú | Motos | 159 km/h | 13.5 | 21.3 | 20.3 | 1000 |
+| Errante | Motos | 175 km/h | 14.8 | 21.5 | 20.4 | 3100 |
+| Kaminari | Motos | 164 km/h | 16.4 | 22.4 | 21.9 | 3700 |
+| Bóreas | Motos | 187 km/h | 16.6 | 24.3 | 22.4 | 6900 |
+| Kitsune | Motos | 199 km/h | 18.3 | 24.3 | 23.3 | 10200 |
+| Fulmine | Motos | 209 km/h | 19 | 25 | 24 | 13100 |
+| Avenida | Lujo | 221 km/h | 16.1 | 29.2 | 24.1 | 900 |
+| Arzobispo | Lujo | 226 km/h | 17.8 | 29.8 | 25.7 | 3600 |
+| Kurve | Lujo | 224 km/h | 19.2 | 31.7 | 27 | 7100 |
+| Novillo | Lujo | 233 km/h | 18.7 | 30.7 | 26.5 | 8700 |
+| Fiamma | Lujo | 236 km/h | 19 | 31 | 27.3 | 10800 |
+| Tsuki | Lujo | 232 km/h | 19.2 | 31.8 | 27.4 | 11900 |
+| Xaloc | Lujo | 239 km/h | 19.8 | 31.4 | 27.1 | 13600 |
+| Relente | Lujo | 234 km/h | 21 | 31.7 | 27.4 | 16000 |
+| Astado | Lujo | 248 km/h | 20 | 32 | 27.6 | 17900 |
+| Papaya | Lujo | 246 km/h | 20.6 | 33 | 28.4 | 19800 |
+| Emperatriz | Lujo | 252 km/h | 20.6 | 32.6 | 27.6 | 23200 |
+| Corsara | Lujo | 250 km/h | 20.7 | 32.7 | 28.5 | 24200 |
+| Sturm | Lujo | 246 km/h | 20.8 | 33 | 28.5 | 25200 |
+| Boreal | Lujo | 252 km/h | 21 | 33 | 28.5 | 26600 |
+| Potrillo | Óvalo | 273 km/h | 13.6 | 22.6 | 23.6 | 4900 |
+| Bravío | Óvalo | 279 km/h | 14.4 | 23.2 | 24.2 | 11100 |
+| Ronin | Óvalo | 284 km/h | 14.6 | 23.6 | 25 | 17400 |
+| Conjetura | Monoplazas | 284 km/h | 23.1 | 39.4 | 32.1 | 6700 |
+| Integral | Monoplazas | 288 km/h | 23.8 | 40.2 | 32.8 | 11800 |
+| Corolario | Monoplazas | 292 km/h | 24.3 | 40.9 | 33.3 | 16900 |
+| Lema | Monoplazas | 296 km/h | 25 | 41.7 | 34.6 | 23200 |
+| Postulado | Monoplazas | 302 km/h | 25.4 | 42.3 | 34.4 | 28300 |
+| Paradoja | Monoplazas | 302 km/h | 25.9 | 42.9 | 34.9 | 33200 |
+| Tijereta | Aviones | 164 km/h | 10.8 | 20.8 | 22.7 | 2600 |
+| Rabihorcado | Aviones | 192 km/h | 12.4 | 22.4 | 23 | 9600 |
+| Vencejo | Aviones | 208 km/h | 13.6 | 23.6 | 24.5 | 16200 |
+| Lechuza | Resistencia | 286 km/h | 18.6 | 33.8 | 28.9 | 2700 |
+| Trasnocho | Resistencia | 281 km/h | 19 | 35.1 | 29.9 | 4700 |
+| Búho | Resistencia | 278 km/h | 19.4 | 36 | 31.2 | 7100 |
+| Sereno | Resistencia | 300 km/h | 21.6 | 38 | 32.2 | 23700 |
+| Centinela | Resistencia | 305 km/h | 22.3 | 39 | 33.5 | 30000 |
+| Insomnio | Resistencia | 310 km/h | 22.8 | 39.7 | 33.3 | 34200 |
+| Escarcha | Rally | 194 km/h | 15.9 | 24.9 | 24.4 | 4100 |
+| Liebre | Rally | 196 km/h | 16.6 | 25.3 | 24.3 | 6200 |
+| Lupino | Rally | 201 km/h | 16.9 | 25.9 | 25.6 | 10000 |
+| Kodama | Rally | 205 km/h | 17.5 | 26.5 | 25.5 | 14400 |
+| Tábano | Rally | 207 km/h | 18 | 26.8 | 25.8 | 17200 |
+| Vendaval | Turismos | 226 km/h | 15.5 | 28 | 26.4 | 5300 |
+| Hansu | Turismos | 234 km/h | 15.5 | 28.6 | 26.3 | 8900 |
+| Sajonia | Turismos | 239 km/h | 16 | 29.2 | 27.4 | 13900 |
+| Relevo | Turismos | 245 km/h | 16.3 | 29.7 | 27.3 | 17900 |
+| Pulga | Karts | 107 km/h | 10.2 | 17.6 | 21.2 | 2700 |
+| Chispa | Karts | 121 km/h | 11.4 | 19.2 | 21.4 | 5900 |
+| Peldaño | Ascenso | 235 km/h | 18.4 | 32.9 | 28.2 | 5000 |
+| Debut | Ascenso | 248 km/h | 19.7 | 34.7 | 29.4 | 11900 |
+| Calambre | Eléctrica | 230 km/h | 22.8 | 33.2 | 27.3 | 6600 |
+| Dínamo | Eléctrica | 244 km/h | 24.6 | 35.3 | 28.5 | 16000 |
+| Buey | Camiones | 166 km/h | 9.6 | 20.6 | 19.1 | 4900 |
+| Mastodonte | Camiones | 174 km/h | 10.7 | 22.2 | 20.2 | 11500 |
+| Alacrán | Desierto | 189 km/h | 14.7 | 23.7 | 22.9 | 5900 |
+| Harmatán | Desierto | 196 km/h | 16.2 | 25.2 | 25 | 13100 |
+| Fósforo | Arrancones | 338 km/h | 28.4 | 26.4 | 22 | 9900 |
+| Pólvora | Arrancones | 387 km/h | 33.8 | 28.4 | 23.7 | 21900 |
+| Pelícano | Lanchas | 123 km/h | 9.6 | 9.3 | 16.5 | 2400 |
+| Picúa | Lanchas | 130 km/h | 10.3 | 9.8 | 17.1 | 6300 |
+| Tiburona | Lanchas | 139 km/h | 11.5 | 10.4 | 18.1 | 13600 |
 
 ## Los 90 cosméticos
 | Qué | Tipo | Cómo se gana | Chavos |
