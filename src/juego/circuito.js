@@ -9,6 +9,7 @@ export const CALLES = {
   centro: [[-1, -1], [2, -1], [2, 1], [1, 1], [1, 2], [-1, 2]],
   avenidas: [[-3, -2], [3, -2], [3, 1], [1, 1], [1, 3], [-3, 3]],
   esquinas: [[-2, -3], [0, -3], [0, -2], [2, -2], [2, 0], [3, 0], [3, 2], [1, 2], [1, 3], [-1, 3], [-1, 1], [-2, 1]],
+  pareja: [[-2, -1], [0, -1], [0, 0], [2, 0], [2, 2], [0, 2], [0, 1], [-2, 1]],
 };
 const hechos = new Map();
 /* el eje de la calle, y a cada paso cuánto hay hasta el muro de un lado y del otro */

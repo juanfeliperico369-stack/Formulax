@@ -18,6 +18,8 @@ Módulos de JavaScript sin marco, three.js r170 incluida y esbuild. Todo sale en
 | `src/juego/p-muro.js` · `transmision.js` | La carrera del muro: órdenes por radio · la pista en 3D con sus cámaras |
 | `src/juego/promotor.js` · `p-promotor.js` | Creador de eventos: los números y el código `EX…` · sus pantallas |
 | `src/juego/diseno.js` · `p-diseno.js` | Vehículos propios: ficha, código y cupo · la mesa |
+| `src/juego/banco.js` · `p-taller.js` · `src/mundo/plano.js` · `src/mundo/kit.js` | Fórmula, reglajes y plano (datos y cuentas) · sus hojas · el dibujo del plano desde la malla · las piezas del tuneo. Una pieza nueva va al final de `PIEZAS`: el código Z depende del orden |
+| `src/mundo/podio.js` · `src/juego/pareja.js` | La ceremonia (no toca la simulación) · el derrape en pareja |
 | `src/juego/calle.js` · `vuelo.js` | Ciudad (entrega, fuga, caza, libre) · aire |
 | `src/mundo/isla.js` · `src/juego/rutas.js` · `src/juego/circuito.js` (calles cerradas) · `src/juego/paseo.js` (cadena, radares, retos, barrios) · `src/juego/arrancada.js` · `src/juego/citas.js` | La isla abierta de San Juan · sus carreras por carretera, sal, agua y aire · los arrancones · los eventos lejanos |
 | `src/juego/comic.js` | Caras y viñetas: escoge ilustración, vectorial, píxel o tinta según el estilo |

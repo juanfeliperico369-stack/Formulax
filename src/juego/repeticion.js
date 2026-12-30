@@ -6,7 +6,7 @@ import { PASO } from './fisica.js';
 import { lim } from '../nucleo/util.js';
 import { tr } from '../idiomas/indice.js';
 
-const COSAS_DE_P = ['aj', 'estiloD', 'mejoras', 'puesto', 'tesoros'];
+const COSAS_DE_P = ['aj', 'estiloD', 'mejoras', 'puesto', 'tesoros', 'tuneo'];
 /* corre f con la partida como estaba en ese momento y la deja como la encontró */
 function como(foto, f) { const hoy = {}; for (const k in foto) { hoy[k] = P[k]; P[k] = foto[k]; } try { return f(); } finally { Object.assign(P, hoy); } }
 const VALE = { xperfecta: d => 5 + Math.min(5, d.combo * 0.6), xbuena: () => 1.5, derrape: d => Math.min(9, d / 160), choque: d => d * 1.2, eliminado: () => 3, entrega: () => 4, aro: () => 1.2, pizarra: () => 1.5, fin: d => d.nota ? 3 : 0 };

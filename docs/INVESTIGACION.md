@@ -42,8 +42,8 @@ Se miraron 198 fotogramas públicos de 66 videos de YouTube, buscados como parti
 | San Andreas, Need for Speed Unbound | El nombre del barrio aparece al entrar | Cinco barrios inventados por ciudad y los sitios de la isla | Completado |
 | PAKO Forever | Al caer: el tiempo en grande, el récord y los carros regados | La persecución se cronometra, guarda récord y paga por aguantar | Completado |
 | Missiles! | Lo que viene de afuera se marca en el borde | Flechas rojas y azules para las patrullas que vienen detrás | Completado |
-| Motorsport Manager Online y 4 | Podio con los tres carros; escena de la parada en ventana propia | Llevarlo al muro en 3D | No completado |
-| FR Legends | Dos carros pegados en derrape y puntaje por zona | Derrape en pareja | No completado |
+| Motorsport Manager Online y 4 | Podio con los tres carros; escena de la parada en ventana propia | Llevarlo al muro en 3D | Podio completado; la parada en el muro, no completado |
+| FR Legends | Dos carros pegados en derrape y puntaje por zona | Derrape en pareja | Completado |
 | #DRIVE | Gasolina y taller sin bajarse, junto a la vía | Estación en la carretera de la isla | No completado |
 | APEX Racer | Encuentro de carros que se recorre a pie | Encuentro nocturno en la ciudad | No completado |
 | Chinatown Wars, Super Arcade Racing | Diálogos cortos en viñetas de dos caras | Ya estaba: las charlas y las viñetas | Completado |

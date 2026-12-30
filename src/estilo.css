@@ -13,7 +13,7 @@
 [hidden]{display:none!important}
 html,body{height:100%;overflow:hidden;background:var(--piz);color:var(--tiza);font:400 calc(17px*var(--letra))/1.4 var(--cue);-webkit-text-size-adjust:none;text-size-adjust:none;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
 #lienzo,#mando,#capa{position:fixed;inset:0;width:100%;height:100%}
-#lienzo{visibility:hidden}.jugando #lienzo,.en-garaje #lienzo,.en-muro #lienzo{visibility:visible}
+#lienzo{visibility:hidden}.jugando #lienzo,.en-podio #lienzo,.en-garaje #lienzo,.en-muro #lienzo{visibility:visible}
 #mando{visibility:hidden;touch-action:none}.jugando #mando{visibility:visible}
 #capa{pointer-events:none}#capa>*{pointer-events:auto}
 h1,h2,h3{font-family:var(--tit);font-weight:900;line-height:1.05;letter-spacing:.01em;text-wrap:balance}
@@ -305,3 +305,13 @@ textarea{width:100%;background:var(--piz2);border:2px solid var(--suave);border-
 .tablero .aviso.salta{border:0}.tablero .aviso.salta:not(.oro,.mal){color:#fffdf2}[data-arte=real] .tablero .aviso.salta.larga{background:#0c1013d1;padding:7px 12px;border-radius:2px}
 @media (prefers-reduced-motion:reduce){.barrio.ya{animation:barrio 3.4s steps(1,end) both}}
 @media (orientation:landscape) and (max-height:560px){[data-arte=real] .luces{top:112px}}
+/* ── el plano, la fórmula y el tuneo ── */
+.plano{position:relative;width:100%;min-height:300px;border:2px solid var(--tinta);border-radius:8px;overflow:hidden;background:#1d3a4f}.plano canvas{display:block;width:100%;height:100%}.puntos{position:absolute;inset:0}
+.tira{position:absolute;left:0;top:0;width:36px;height:44px;margin:-10px 0 0 -18px;padding:0;background:none;border:0;touch-action:none;cursor:grab}.tira.t{margin-top:-36px}.tira.w{margin-top:-34px}.tira::after{content:"";position:absolute;left:12px;top:4px;width:12px;height:12px;border-radius:50%;background:#e8a13a;border:2px solid #101a20;box-sizing:border-box}.tira.t::after,.tira.w::after{top:28px}.tira.t::after{background:#eef3ec;border-radius:2px;transform:rotate(45deg)}.tira:active::after,.tira:focus-visible::after{box-shadow:0 0 0 3px #fff}
+.cuentas{display:grid;grid-template-columns:1fr auto;gap:3px 14px;margin:0;max-width:none}.cuentas dt,.cuentas dd{margin:0;padding:3px 0;border-bottom:1px solid #ffffff1f}.cuentas dd{text-align:right;font-family:var(--num);color:var(--sol)}
+.ecuacion{font:400 1.05em/1.35 var(--num);background:var(--tinta);color:var(--tiza);border-radius:8px;padding:10px 12px;text-align:center;overflow-wrap:anywhere}.recetas{flex-wrap:wrap}.hoja h3{margin:8px 0 0}.codigo{overflow-wrap:anywhere;min-width:0}
+/* ── la ceremonia ── */
+.pantalla.ceremonia{background:none!important;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:10px;padding-bottom:max(18px,env(safe-area-inset-bottom));pointer-events:none}.ceremonia .boton{pointer-events:auto}.ceremonia ol{list-style:none;margin:0;padding:0;display:grid;gap:4px;max-width:420px}.ceremonia li{display:grid;grid-template-columns:1.4em 14px 1fr;gap:10px;align-items:center;background:#14191ddb;color:#f4f3ec;padding:7px 14px;border-radius:4px;text-align:left}.ceremonia li b{font:400 1.35em/1 var(--num)}.ceremonia li.yo{background:#f1f0ea;color:#14191d}
+@media (orientation:landscape){.pantalla.ceremonia{align-items:flex-end}.ceremonia ol,.ceremonia .boton{width:min(28vw,300px)}}
+.recetas b{align-self:center}.garaje.mesa.afina .muestra>.boton{min-height:44px}
+@media (orientation:portrait){.garaje.afina>.pasos,.garaje.afina .muestra>.boton{display:none}}

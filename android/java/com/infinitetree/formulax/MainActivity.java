@@ -38,14 +38,15 @@ public class MainActivity extends Activity {
         /** Guarda el video en la galería (Android 10 o más: sin pedir permisos) y abre el menú de compartir. */
         @JavascriptInterface
         public boolean video(String b64, String tipo) {
-            if (Build.VERSION.SDK_INT < 29 || b64 == null || !("video/mp4".equals(tipo) || "video/webm".equals(tipo))) return false;
+            boolean foto = "image/png".equals(tipo);
+            if (Build.VERSION.SDK_INT < 29 || b64 == null || !(foto || "video/mp4".equals(tipo) || "video/webm".equals(tipo))) return false;
             Uri u = null;
             try {
                 ContentValues c = new ContentValues();
-                c.put(MediaStore.MediaColumns.DISPLAY_NAME, "punto-de-fuga-" + System.currentTimeMillis() + (tipo.endsWith("mp4") ? ".mp4" : ".webm"));
+                c.put(MediaStore.MediaColumns.DISPLAY_NAME, "punto-de-fuga-" + System.currentTimeMillis() + (foto ? ".png" : tipo.endsWith("mp4") ? ".mp4" : ".webm"));
                 c.put(MediaStore.MediaColumns.MIME_TYPE, tipo);
-                c.put(MediaStore.MediaColumns.RELATIVE_PATH, "Movies/Punto de Fuga");
-                u = getContentResolver().insert(MediaStore.Video.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY), c);
+                c.put(MediaStore.MediaColumns.RELATIVE_PATH, foto ? "Pictures/Punto de Fuga" : "Movies/Punto de Fuga");
+                u = getContentResolver().insert(foto ? MediaStore.Images.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY) : MediaStore.Video.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY), c);
                 try (OutputStream o = getContentResolver().openOutputStream(u)) { o.write(Base64.decode(b64, Base64.DEFAULT)); }
                 Intent i = new Intent(Intent.ACTION_SEND).setType(tipo).putExtra(Intent.EXTRA_STREAM, u).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
                 runOnUiThread(() -> { try { startActivity(Intent.createChooser(i, null)); } catch (Exception e) { } });

@@ -52,6 +52,8 @@
 | La revolución híbrida: 3D, dibujo, vector, píxel y texto en el mismo juego (30‑dic) | `docs/HIBRIDO.md`. Efectos dibujados, señales, tiendas, murales, pantallas y trece charlas con consecuencias. Los árboles en tarjeta se midieron y se descartaron | Completado; falta medir en teléfonos reales y la revisión de hablantes nativos |
 | Encargos de calle dentro del mundo, sin pantalla de carga (30‑dic) | Entregas, fugas, alcances y tres circuitos de calles cerradas en las cuatro ciudades. Los capítulos de carrera todavía cargan su pista | En proceso |
 | Volver a las referencias con partidas reales y adaptar lo mejor (30‑dic) | Seis ideas dentro del mundo abierto; cuatro más anotadas en `INVESTIGACION.md` | En proceso |
+| Podio en 3D y derrape en pareja (30‑dic) | `podio.js`, sobre la misma pista y con los mismos carros; `pareja.js`, en las cuatro ciudades | Completado |
+| Crear fórmulas para autos, planos, tuneo: un editor y creador completo (30‑dic) | Tres hojas nuevas en la mesa de diseño, tuneo en todos los carros propios, lámina para guardar. `CREADOR.md` | Completado |
 | Todo en un solo HTML | `dist/PuntoDeFuga-TODO.html` | Completado |
 | Compartir la skill | En los repositorios con carpeta de skills | Completado |
 | Pasar a un repositorio privado | Guía en `ARCHIVO-PRIVADO.md` | Del autor: decidir cuándo |

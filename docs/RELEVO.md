@@ -38,7 +38,10 @@ Versión 1.0.0 en la rama `claude/cool-fermi-6681fn`, sin publicar. El 30‑dic 
 | Empezar entregas, fugas y alcances sin pantalla de carga, en la misma ciudad | Completado (30‑dic) |
 | Carreras en calles cerradas dentro de cada ciudad (tres circuitos por ciudad, sin carga) | Completado (30‑dic) |
 | Andar por ahí con juego: cadena, radares, retos, barrios y persecución con récord | Completado (30‑dic) |
-| Podio en 3D, derrape en pareja, estación en la carretera y encuentro nocturno (salen de `INVESTIGACION.md`) | No completado |
+| Podio en 3D al terminar carreras, ligas y circuitos de calle | Completado (30‑dic) |
+| Derrape en pareja: circuito propio en las cuatro ciudades, una vuelta persiguiendo y otra adelante | Completado (30‑dic); falta sentir la dificultad con una persona |
+| Creador de carros: plano que se dibuja, fórmulas y tuneo (`CREADOR.md`) | Completado (30‑dic) |
+| Estación en la carretera y encuentro nocturno (salen de `INVESTIGACION.md`) | No completado |
 | Que los capítulos de carrera de la historia también usen esas calles (hoy abren su propia pista) | No completado |
 | Unir a `main` para que salgan la página y las descargas | Del autor |
 | Abrir el APK en un celular real y medir la velocidad | No completado |

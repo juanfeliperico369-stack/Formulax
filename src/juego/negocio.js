@@ -24,7 +24,7 @@ export const abre = u => { if (/^https:\/\//.test(u)) { if (puente()?.abrir) pue
 /* el video de la repetición: menú de compartir del aparato, puente de Android o descarga. Nada pasa por un servidor */
 export const puedeVideo = () => edicion() !== 'movil' || !!puente()?.video || !!navigator.canShare;
 export async function mandaVideo(v) {
-  const n = 'punto-de-fuga.' + (v.type.includes('mp4') ? 'mp4' : 'webm'), p = puente(); if (p?.video) { const d = await new Promise(ok => { const r = new FileReader(); r.onload = () => ok(String(r.result)); r.onerror = () => ok(''); r.readAsDataURL(v); }); return d && p.video(d.slice(d.indexOf(',') + 1), v.type) ? null : 'novideo'; }
+  const n = 'punto-de-fuga.' + (v.type === 'image/png' ? 'png' : v.type.includes('mp4') ? 'mp4' : 'webm'), p = puente(); if (p?.video) { const d = await new Promise(ok => { const r = new FileReader(); r.onload = () => ok(String(r.result)); r.onerror = () => ok(''); r.readAsDataURL(v); }); return d && p.video(d.slice(d.indexOf(',') + 1), v.type) ? null : 'novideo'; }
   const f = new File([v], n, { type: v.type }); if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [f] })) { try { await navigator.share({ files: [f] }); return null; } catch (e) { if (e.name === 'AbortError') return null; } }
   const u = URL.createObjectURL(v), a = el('a', { href: u, download: n }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); return 'guardado';
 }

@@ -4,12 +4,15 @@ import { crearAuto, animarAuto } from '../mundo/autos.js';
 import { Dibujos, FILAS } from '../mundo/dibujo.js';
 import { P } from '../nucleo/guardado.js';
 import { COSA, DE, PRIMERO, ficha } from './catalogo.js';
+import { conTuneo } from './banco.js';
 import { lim, mez, amort, dif, hex, suave } from '../nucleo/util.js';
 
 export const VISTAS = ['tercera', 'cenital', 'panoramica', 'cabina'];
-export function pielPropia(v, q = 'e') { const p = P.puesto, d = k => p[k] && COSA[p[k]]?.dato; if (v.mio) return { ...v.piel, ropa: q === 'd' ? 0xe98a3c : d('ropa'), equis: true }; return { c1: q === 'd' && !p.color ? v.color : d('color') ?? v.color, c2: d('segundo'), c3: 0xf4c534, pinta: p.pinta ? p.pinta.slice(6) : v.pinta || 'lisa', aro: p.aro?.slice(4), ropa: q === 'd' ? 0xe98a3c : d('ropa'), equis: true }; }
+/* lo tuneado viaja con el diseño si el carro es propio; si es del catálogo, se guarda por carro */
+export const tuneoDe = v => (v.mio ? v.tuneo : P.tuneo[v.id]) || null;
+export function pielPropia(v, q = 'e') { const p = P.puesto, d = k => p[k] && COSA[p[k]]?.dato; if (v.mio) return { ...v.piel, kit: v.tuneo, ropa: q === 'd' ? 0xe98a3c : d('ropa'), equis: true }; return { kit: tuneoDe(v), c1: q === 'd' && !p.color ? v.color : d('color') ?? v.color, c2: d('segundo'), c3: 0xf4c534, pinta: p.pinta ? p.pinta.slice(6) : v.pinta || 'lisa', aro: p.aro?.slice(4), ropa: q === 'd' ? 0xe98a3c : d('ropa'), equis: true }; }
 export const vehiculoDe = q => DE[q.vh] || DE[P.puesto.clase[q.c]] || DE[PRIMERO[q.c] || 'coqui'];
-export const fichaDe = (v, q) => ficha(v, q?.mejoras ? q.mejoras : q?.semana ? {} : P.mejoras[v.id]); /* en el encargo de la semana todos corren sin mejoras */
+export const fichaDe = (v, q) => { const f = ficha(v, q?.mejoras ? q.mejoras : q?.semana ? {} : P.mejoras[v.id]); return q?.semana ? f : conTuneo(f, v, tuneoDe(v)); }; /* en el encargo de la semana todos corren sin mejoras */
 export const colorTiza = () => COSA[P.puesto.tiza]?.dato ?? 0xfffdf2;
 
 export class Efectos {
