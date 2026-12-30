@@ -57,6 +57,8 @@ export class Ciudad {
   }
   /* quién anda por la calle. Con la misma semilla sale siempre lo mismo: por eso un encargo dentro del mundo se puede repetir en video */
   siembra(r, gente, trafico) { const n = this.n; this.r = r; this.trafico = []; for (let i = 0; i < trafico; i++) this.trafico.push(this.nuevoCarro()); this.gente = []; for (let i = 0; i < gente; i++) { const p = { eje: r() < 0.5, k: r.ent(0, n - 1), l: r.ent(0, n - 1), lado: r() < 0.5 ? -1 : 1, t: r(), v: r.entre(0.9, 1.8) * (r() < 0.5 ? -1 : 1), c: r.de([0x8a3a34, 0x3f5a6e, 0xd8d2c6, 0x2c3036, 0x6a7a58, 0xb08a4a, 0x5a4660, 0x9aa4ac]), salto: 0, dx: 0, dz: 0, x: 0, z: 0 }; this.gente.push(p); this.col.setRGB((p.c >> 16 & 255) / 255, (p.c >> 8 & 255) / 255, (p.c & 255) / 255); this.mGente[i % 6].setColorAt(i / 6 | 0, this.col); } for (const m of this.mGente) if (m.instanceColor) m.instanceColor.needsUpdate = true; }
+  /* se acaba la carrera y vuelve el tráfico, pero nadie aparece encima de quien juega */
+  reabre(o) { this.cerrada = false; this.trafico.forEach((c, i) => { for (let k = 0; k < 20 && Math.hypot(c.i * this.px - o.x, c.j * this.pz - o.z) < 130; k++) c = this.trafico[i] = this.nuevoCarro(); }); }
   nuevoCarro() { const r = this.r, i = r.ent(0, this.n), j = r.ent(0, this.n), c = { i, j, di: 0, dj: 0, t: r(), v: 8, vm: r.entre(8, 13), m: r.ent(0, 3), c: r.de([0xf4c534, 0xe0524a, 0x4f8fb0, 0xf3ead6, 0x6a7a8a, 0x5fa06a, 0xd98452]), x: 0, z: 0, h: 0, fuera: 0, ox: 0, oz: 0 }; if (this.id === 'nuevayork' && c.m === 1) c.c = 0xf4c534; this.elige(c); return c; }
   elige(c) { const op = [[1, 0], [-1, 0], [0, 1], [0, -1]].filter(([a, b]) => c.i + a >= 0 && c.i + a <= this.n && c.j + b >= 0 && c.j + b <= this.n && !(a === -c.di && b === -c.dj && (a || b))); const recto = op.find(([a, b]) => a === c.di && b === c.dj), q = recto && this.r() < 0.55 ? recto : op[Math.floor(this.r() * op.length)]; c.di = q[0]; c.dj = q[1]; }
   /* empuja un círculo fuera de los edificios; devuelve la normal del golpe o null */
@@ -73,7 +75,7 @@ export class Ciudad {
   /* un paso: tráfico y gente. `j` es quien juega: {x,z,v,r} */
   paso(dt, j, sucesos) {
     const o = this.o, cu = [0, 0, 0, 0], C = this.d.calle, en = this.modelos[0].matrixWorld.elements, ve = (x, z) => SE_VE.f(x + en[12], en[13], z + en[14], 9), ng = this.mGente.map(() => 0);
-    for (const c of this.trafico) {
+    if (!this.cerrada) for (const c of this.trafico) {
       const L = c.di ? this.px : this.pz, q = c.i * this.px, w = c.j * this.pz, ca = C * 0.24; let m = c.vm; const x = q + c.di * L * c.t + c.dj * -ca, z = w + c.dj * L * c.t + c.di * ca, dx = j.x - x - c.ox, dz = j.z - z - c.oz, fr = dx * c.di + dz * c.dj, la = Math.abs(dx * c.dj - dz * c.di); if (fr > 0 && fr < 13 && la < 2.6) m = 0; for (const e of this.trafico) if (e !== c) { const a = e.x - c.x, b = e.z - c.z, u = a * c.di + b * c.dj; if (u > 0.5 && u < 9 && Math.abs(a * c.dj - b * c.di) < 1.8) { m = 0; break; } } if (c.t > 0.85) m = Math.min(m, 7);
       c.atasco = m === 0 && c.v < 0.5 ? (c.atasco || 0) + dt : 0; if (c.atasco > 6) { m = 5; } c.v += lim(m - c.v, -16 * dt, 6 * dt); c.t += c.v * dt / L; if (c.t >= 1) { c.t = 0; c.i += c.di; c.j += c.dj; this.elige(c); }
       c.ox *= 1 - 0.7 * dt; c.oz *= 1 - 0.7 * dt; const h = Math.atan2(c.di, c.dj); let dh = h - c.h; while (dh > Math.PI) dh -= TAU; while (dh < -Math.PI) dh += TAU; c.h += dh * Math.min(1, dt * 5); c.x += (x + c.ox - c.x) * Math.min(1, dt * 7); c.z += (z + c.oz - c.z) * Math.min(1, dt * 7); if (Math.hypot(x - c.x, z - c.z) > 30) { c.x = x; c.z = z; c.h = h; }

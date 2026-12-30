@@ -50,7 +50,7 @@
 | Optimización de fps según el video del autor, y la lista para otros proyectos | `docs/OPTIMIZACION.md`. Falta medir en un celular real | Completado |
 | Movimientos reales para los personajes, sacados de videos de personas | `docs/MOVIMIENTO.md`. Caminar, correr, poses y gestos | Completado |
 | La revolución híbrida: 3D, dibujo, vector, píxel y texto en el mismo juego (30‑dic) | `docs/HIBRIDO.md`. Efectos dibujados, señales, tiendas, murales, pantallas y trece charlas con consecuencias. Los árboles en tarjeta se midieron y se descartaron | Completado; falta medir en teléfonos reales y la revisión de hablantes nativos |
-| Encargos de calle dentro del mundo, sin pantalla de carga (30‑dic) | Entregas, fugas y alcances en las cuatro ciudades. Las carreras todavía cargan su pista | En proceso |
+| Encargos de calle dentro del mundo, sin pantalla de carga (30‑dic) | Entregas, fugas, alcances y tres circuitos de calles cerradas en las cuatro ciudades. Los capítulos de carrera todavía cargan su pista | En proceso |
 | Todo en un solo HTML | `dist/PuntoDeFuga-TODO.html` | Completado |
 | Compartir la skill | En los repositorios con carpeta de skills | Completado |
 | Pasar a un repositorio privado | Guía en `ARCHIVO-PRIVADO.md` | Del autor: decidir cuándo |

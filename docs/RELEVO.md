@@ -36,13 +36,15 @@ Versión 1.0.0 en la rama `claude/cool-fermi-6681fn`, sin publicar. El 30‑dic 
 | Más charlas encadenadas (hoy trece) | En proceso |
 | Gestos en los bustos 3D (hoy solo la cara en calma; los gestos están en los retratos) | No completado |
 | Empezar entregas, fugas y alcances sin pantalla de carga, en la misma ciudad | Completado (30‑dic) |
-| Lo mismo para las carreras: que arranquen en calles cerradas de la ciudad | No completado |
+| Carreras en calles cerradas dentro de cada ciudad (tres circuitos por ciudad, sin carga) | Completado (30‑dic) |
+| Que los capítulos de carrera de la historia también usen esas calles (hoy abren su propia pista) | No completado |
 | Unir a `main` para que salgan la página y las descargas | Del autor |
 | Abrir el APK en un celular real y medir la velocidad | No completado |
 | Compra y anuncios reales en Android (`LLAVES.md`) | No completado |
 | Traducciones revisadas por nativos | No completado |
 
 ## Lo que cuesta descubrir
+- **Calles cerradas:** `src/juego/circuito.js`. Un trazado es una lista de esquinas desde el centro; los muros, el choque, los rivales y el piloto salen solos de ahí. No repitas ni cruces una calle en el mismo trazado. `VER=1 npm run -s revisar` muestra tiempo, puesto y golpes de cada circuito.
 - **Encargos dentro del mundo:** `J.jugar` usa la ciudad abierta si es la misma (`Calle.tarea`) y `terminar` la devuelve (`Calle.vuelve`). Todo lo que un reto empieza de cero va en `alista()`; si agregas un campo que cambie la simulación y lo olvidas ahí, la repetición sale distinta. `revisar` lo comprueba en cuatro niveles.
 - **El elenco sale de `taller/`** (Python con numpy, SciPy, scikit-image, Pillow y Blender como módulo `bpy`). `elenco.py` describe a cada persona; `retratar.py` la esculpe y la ilumina; `pintar.py` saca ilustración, vectorial y píxel a `src/juego/caras.js`; `bustos.py` saca el 3D a `src/mundo/bustos.js`; `esculturas.py` saca los bustos de cerca a `src/mundo/esculturas.js`; `lugares.py` hace las escenas. Esos cuatro archivos no se editan a mano.
 - El orden real es escultura → ilustración, vectorial, píxel y 3D. Así las cuatro versiones son la misma cara.

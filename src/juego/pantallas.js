@@ -11,14 +11,14 @@ import { listaEventos, cierraEvento } from './p-promotor.js';
 import { pendientes, PISTAS } from './manager.js';
 import { VISTAS } from './comun.js';
 import { CITAS, abiertaCita, notaCita, podios, retoCita } from './citas.js';
-import { RUTAS } from './rutas.js';
+import { RUTAS, marcaDe } from './rutas.js';
 import { tierra } from './tablero.js';
 import { el, lim, css, tiempo, azar } from '../nucleo/util.js';
 import { I, tr, cosa, letra, LENGUAS, lengua } from '../idiomas/indice.js';
 import { NOMBRE, CONFIG } from '../config.js';
 import { edicion, conCompra, comprarTodo, restaurar, abre, hayTienda, puedeVideo, mandaVideo } from './negocio.js';
 
-const SITIOS = { peaje: null, festival: null, muelle: 'lancha', laguna: 'lancha', aeropuerto: 'avion' }, k_ = k => k in SITIOS;
+const SITIOS = { circuito: null, peaje: null, festival: null, muelle: 'lancha', laguna: 'lancha', aeropuerto: 'avion' }, k_ = k => k in SITIOS && k !== 'circuito';
 const LETRA = ['', 'C', 'B', 'A', 'A+'];
 /* cada temporada es una función; sus diez niveles son puntos de la curva (0 a 1 en los dos ejes) */
 export const CURVAS = [['y = x', x => x], ['y = x²', x => x * x], ['y = sen x', x => 0.5 + 0.42 * Math.sin(x * 9.4)], ['y = x³ − x', x => { const t = x * 2.5 - 1.25; return 0.5 + (t ** 3 - t) * 0.62; }], ['y = |x|', x => Math.abs(x * 2 - 1) * 0.86 + 0.06], ['x² + y² = r²', null], ['y = e⁻ˣ · cos x', x => 0.5 + 0.48 * Math.exp(-x * 2.2) * Math.cos(x * 15)], ['y = √x', x => Math.sqrt(x)], ['y = sen x + sen 2x', x => 0.5 + 0.25 * (Math.sin(x * 9.4) + Math.sin(x * 18.8))], ['x = ?', null]];
@@ -47,7 +47,7 @@ export class Pantallas {
   entra(k) { const W = semana(); return { historia: () => this.capitulo(), garaje: () => this.garaje(), escuderia: () => this.equipo(), eventos: () => this.eventos(), viajar: () => this.viajar(), encargo: () => this.sinfin(), semana: () => this.sinfin(W.s) }[k]?.() ?? (k in SITIOS ? this.sitio(k) : 0); }
   /* los sitios de la isla: sus carreras y, según el sitio, zarpar, despegar o viajar */
   sitio(k) {
-    const J = this.J, R = Object.entries(RUTAS).filter(([, q]) => q.lugar === k), modo = SITIOS[k]; this.pone('mapaciudad', tr(k), () => this.casa(), el('p.suave', {}, tr('s_' + k)), el('div.lugares', {}, ...R.map(([id, q], i) => { const m = P.mejor['r.' + id]; return el('div.lugar', { estilo: `--col:${css({ auto: 0xe98a3c, lancha: 0x4fb8d8, avion: 0xc8d4da }[q.modo])}` }, el('div', {}, el('b', {}, tr('r_' + id)), el('small', {}, `¢ ${q.premio}${m ? ` · ${tr('mejor')} ${tiempo(m)}` : ''}`)), el('span'), this.boton(tr('correr'), () => J.hace(j => j.corre(id, k)), i ? '' : '.fuerte')); })),
+    const J = this.J, R = Object.entries(RUTAS).filter(([, q]) => q.lugar === k), modo = SITIOS[k]; this.pone('mapaciudad', tr(k), () => this.casa(), el('p.suave', {}, tr('s_' + k)), el('div.lugares', {}, ...R.map(([id, q], i) => { const m = P.mejor[marcaDe(id, J.ciudad)]; return el('div.lugar', { estilo: `--col:${css({ auto: 0xe98a3c, lancha: 0x4fb8d8, avion: 0xc8d4da }[q.modo])}` }, el('div', {}, el('b', {}, tr('r_' + id)), el('small', {}, `¢ ${q.premio}${m ? ` · ${tr('mejor')} ${tiempo(m)}` : ''}`)), el('span'), this.boton(tr('correr'), () => J.hace(j => j.corre(id, k)), i ? '' : '.fuerte')); })),
       el('div.fila', {}, modo ? this.boton(tr(modo === 'avion' ? 'volar' : 'navegar'), () => J.hace(j => j.cambia(modo, k))) : null, k === 'aeropuerto' ? this.boton(tr('viajar'), () => this.viajar()) : null, this.boton(tr('volver'), () => this.casa())));
   }
   /* la isla completa, con cada sitio y quien juega */

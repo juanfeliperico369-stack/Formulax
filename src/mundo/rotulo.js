@@ -89,7 +89,7 @@ const DIB = {
   tesoro: ['............', '.ww......ww.', '.www....www.', '..www..www..', '...wwwwww...', '....wwww....', '....wwww....', '...wwwwww...', '..www..www..', '.www....www.', '.ww......ww.', '............'],
   luces: ['............', '.rr......rr.', 'rrrr....rrrr', 'rrrr....rrrr', '.rr......rr.', '............', '............', '.rr......rr.', 'rrrr....rrrr', 'rrrr....rrrr', '.rr......rr.', '............'], de: ['..........w.', '.........ww.', '.........w..', '........ww..', '.......ww...', '......ww....', '.....ww.....', '....ww......', '...ww.......', '...w........', '..ww........', '..w.........'],
 };
-DIB.aeropuerto = DIB.viajar; DIB.laguna = DIB.gota; DIB.izquierda = DIB.arriba.map((_, i) => DIB.arriba.map(q => q[i]).join('')); DIB.derecha = DIB.izquierda.map(q => [...q].reverse().join(''));
+DIB.circuito = ['............', '..oooooooo..', '.oowwwwwwoo.', '.ow......wo.', '.ow..ooooo..', '.ow..owwww..', '.ow..ow.....', '.ow..ooooo..', '.ow......wo.', '.oowwwwwwoo.', '..oooooooo..', '............']; DIB.aeropuerto = DIB.viajar; DIB.laguna = DIB.gota; DIB.izquierda = DIB.arriba.map((_, i) => DIB.arriba.map(q => q[i]).join('')); DIB.derecha = DIB.izquierda.map(q => [...q].reverse().join(''));
 const CIFRA = ['7555557', '2622227', '7117447', '7113117', '5557111', '7447117', '7447557', '7112222', '7557557', '7557117'];
 CIFRA.forEach((f, n) => { DIB['n' + n] = Array.from({ length: 12 }, (_, y) => { const b = +f[Math.min(6, Math.floor(y / 1.7))]; return '..' + [4, 2, 1].map(m => b & m ? 'www' : '...').join('') + '.'; }); });
 const ORDEN = ['', ...Object.keys(DIB)]; export const celdaDe = k => Math.max(0, ORDEN.indexOf(k));
