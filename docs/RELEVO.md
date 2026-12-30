@@ -35,13 +35,15 @@ Versión 1.0.0 en la rama `claude/cool-fermi-6681fn`, sin publicar. El 30‑dic 
 | Mundo híbrido (dibujo, vector, píxel y texto dentro del 3D): `HIBRIDO.md` | Completado; faltan teléfono real y nativos |
 | Más charlas encadenadas (hoy trece) | En proceso |
 | Gestos en los bustos 3D (hoy solo la cara en calma; los gestos están en los retratos) | No completado |
-| Empezar entregas, fugas y alcances sin pantalla de carga, en la misma ciudad | No completado |
+| Empezar entregas, fugas y alcances sin pantalla de carga, en la misma ciudad | Completado (30‑dic) |
+| Lo mismo para las carreras: que arranquen en calles cerradas de la ciudad | No completado |
 | Unir a `main` para que salgan la página y las descargas | Del autor |
 | Abrir el APK en un celular real y medir la velocidad | No completado |
 | Compra y anuncios reales en Android (`LLAVES.md`) | No completado |
 | Traducciones revisadas por nativos | No completado |
 
 ## Lo que cuesta descubrir
+- **Encargos dentro del mundo:** `J.jugar` usa la ciudad abierta si es la misma (`Calle.tarea`) y `terminar` la devuelve (`Calle.vuelve`). Todo lo que un reto empieza de cero va en `alista()`; si agregas un campo que cambie la simulación y lo olvidas ahí, la repetición sale distinta. `revisar` lo comprueba en cuatro niveles.
 - **El elenco sale de `taller/`** (Python con numpy, SciPy, scikit-image, Pillow y Blender como módulo `bpy`). `elenco.py` describe a cada persona; `retratar.py` la esculpe y la ilumina; `pintar.py` saca ilustración, vectorial y píxel a `src/juego/caras.js`; `bustos.py` saca el 3D a `src/mundo/bustos.js`; `esculturas.py` saca los bustos de cerca a `src/mundo/esculturas.js`; `lugares.py` hace las escenas. Esos cuatro archivos no se editan a mano.
 - El orden real es escultura → ilustración, vectorial, píxel y 3D. Así las cuatro versiones son la misma cara.
 - **Los bustos de cerca** (`mundo/retrato3d.js`) son la escultura del retrato simplificada, con color y relieve horneados. `python taller/esculturas.py <carpeta> E` hace uno (un minuto); `--une <carpeta> src/mundo/esculturas.js` los junta. Pide `fast-simplification`. Solo salen en el estilo real: los dibujados y la gente de la calle usan `bustos.js`.

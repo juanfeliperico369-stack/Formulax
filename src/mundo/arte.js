@@ -272,7 +272,7 @@ export class Vista {
   /* `q` es el reto: en la ciudad libre pasa un día entero en ocho minutos; en los encargos sin fin la hora sale del número; en la
      historia manda la hora de cada temporada y solo se corre un poco */
   ambiente(id, q) { this.motas.visible = true;
-    const a = AMBIENTES[id] || AMBIENTES.sanjuan; this.amb = a; this.lugar = AMBIENTES[id] ? id : 'sanjuan'; const base = q?.hora ?? (a.noche > 0.6 ? 22 : 10), s = q?.semillaSinfin; this.ritmo = q?.t === 'libre' ? 24 / 480 : q ? q.ritmo ?? 1 / 150 : 0; this.hora = s ? (s * 7.31) % 24 : base; this.suelo = true; this.agua = null;
+    const a = AMBIENTES[id] || AMBIENTES.sanjuan; this.amb = a; this.lugar = AMBIENTES[id] ? id : 'sanjuan'; const base = q?.hora ?? (a.noche > 0.6 ? 22 : 10), s = q?.semillaSinfin; this.ritmo = q?.t === 'libre' ? 24 / 480 : q ? q.ritmo ?? 1 / 150 : 0; this.hora = s && !q.desde ? (s * 7.31) % 24 : base; this.suelo = true; this.agua = null;
     const t = TONO[this.lugar], u = this.f.uniforms; u.uTono.value.set(t[0], t[1]); u.uTonoS.value.set(...t[2]); u.uTonoL.value.set(...t[3]); U.uHoriz.value = { nuevayork: 1, neon: 1, barcelona: 1, sanjuan: 2, sanjuan_noche: 2, costa: 2, ovalo: 0 }[this.lugar] ?? 0; this.reloj(0); this.luces.estrena({ lluvia: 0.42, bosque: 0.53, medellin: 0.55, neon: 0.58, ovalo: 0.62 }[this.lugar] ?? 0.6); this.corte = 2; return a;
   }
   reloj(dt) {
