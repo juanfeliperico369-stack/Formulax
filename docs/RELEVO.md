@@ -41,6 +41,7 @@ Versión 1.0.0 en la rama `claude/cool-fermi-6681fn`, sin publicar. El 30‑dic 
 | Podio en 3D al terminar carreras, ligas y circuitos de calle | Completado (30‑dic) |
 | Derrape en pareja: circuito propio en las cuatro ciudades, una vuelta persiguiendo y otra adelante | Completado (30‑dic); falta sentir la dificultad con una persona |
 | Creador de carros: plano que se dibuja, fórmulas y tuneo (`CREADOR.md`) | Completado (30‑dic) |
+| Mandos nuevos: volante, pedales, palanca de mano y leva, según el vehículo (`MANDOS.md`) | Completado (30‑dic); falta sentirlos en un teléfono real |
 | Estación en la carretera y encuentro nocturno (salen de `INVESTIGACION.md`) | No completado |
 | Que los capítulos de carrera de la historia también usen esas calles (hoy abren su propia pista) | No completado |
 | Unir a `main` para que salgan la página y las descargas | Del autor |

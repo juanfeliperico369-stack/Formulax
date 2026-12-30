@@ -54,6 +54,7 @@
 | Volver a las referencias con partidas reales y adaptar lo mejor (30‑dic) | Seis ideas dentro del mundo abierto; cuatro más anotadas en `INVESTIGACION.md` | En proceso |
 | Podio en 3D y derrape en pareja (30‑dic) | `podio.js`, sobre la misma pista y con los mismos carros; `pareja.js`, en las cuatro ciudades | Completado |
 | Crear fórmulas para autos, planos, tuneo: un editor y creador completo (30‑dic) | Tres hojas nuevas en la mesa de diseño, tuneo en todos los carros propios, lámina para guardar. `CREADOR.md` | Completado |
+| Diseño de controles más detallado y original, sumamente intuitivo (30‑dic) | Los mandos son las piezas de cada vehículo, con nombre y enseñanza en el momento. `MANDOS.md` | Completado; falta sentirlos en un teléfono real |
 | Todo en un solo HTML | `dist/PuntoDeFuga-TODO.html` | Completado |
 | Compartir la skill | En los repositorios con carpeta de skills | Completado |
 | Pasar a un repositorio privado | Guía en `ARCHIVO-PRIVADO.md` | Del autor: decidir cuándo |
