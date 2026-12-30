@@ -33,6 +33,7 @@ ELENCO = {
 }
 GESTOS = {
  'calma': {},
+ 'amable': dict(sonrisa=.42, cejas=.14, ojos=.9),   # la foto oficial: solo la usa el busto 3D
  'risa': dict(sonrisa=1.0, abre=.16, cejas=.3, ojos=.8),
  'rabia': dict(ceno=1.0, cejas=-.5, ojos=.86, tension=.7, sonrisa=-.35),
  'pena': dict(sonrisa=-.6, cejas=.35, ceno=.5, ojos=.68, miraz=-.35),

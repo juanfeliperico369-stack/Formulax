@@ -2,6 +2,8 @@
 | Pedido del autor | Cómo quedó | Estado |
 |---|---|---|
 | Nada de modos separados: todo junto en la historia libre (30‑dic) | Una sola entrada. La historia, la escudería, los eventos, el garaje, los encargos y los viajes son sitios de la misma ciudad, con ruta, mapa y alguien esperando en la esquina | Completado; faltan sus comentarios |
+| Que las caras no parezcan de terror (30‑dic) | Luz de foto oficial, sonrisa leve, pared clara y sin huecos en la boca | Completado; faltan sus comentarios |
+| Aspecto más profesional, estilo Fórmula 1 (30‑dic) | Torre de posiciones con segundos, semáforo de cinco luces, marcha y revoluciones, botones y menús de escudería. Todo propio: sin marcas ni piezas de transmisiones reales | Completado; faltan sus comentarios |
 | Mejorar los bustos 3D | Hechos de nuevo con la escultura del retrato: piel con poros, arrugas y barba, ojos que siguen a quien mira y pelo hebra por hebra | Completado; faltan sus comentarios |
 | Director de equipo inspirado en los juegos de gerencia | Se sumaron puesta a punto por pista, sede con cinco obras, asuntos con dilema, honra, sanciones, química entre piloto y mecánico y carro de seguridad | Completado |
 | Creador de eventos de automovilismo | «Eventos»: pista, categoría, formato, hora, cielo, premio, aforo, boleto, publicidad y seguridad. Se ve desde la torre o se corre, y se comparte con un código | Completado |
