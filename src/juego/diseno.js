@@ -2,15 +2,15 @@
    igual a los del catálogo. La ingeniería reparte un cupo de puntos entre lo peor y lo mejor de su liga, así ninguno rompe el juego. */
 import { DE, VEHICULOS, PRIMERO, CLASES, COSA } from './catalogo.js';
 import { lim, mez } from '../nucleo/util.js';
-export const FORMAS = { calle: ['compacto', 'sedan', 'cupe', 'musculo', 'camioneta'], clasico: ['clasico', 'descapotado', 'musculo'], moto: ['moto'], lujo: ['super', 'cupe'], stock: ['stock', 'musculo'], formula: ['formula'], avion: ['avion'], resistencia: ['prototipo', 'gt'], rally: ['rali', 'camioneta'], turismo: ['turismo', 'cupe'], kart: ['kart'] };
+export const FORMAS = { calle: ['compacto', 'sedan', 'cupe', 'musculo', 'camioneta', 'familiar', 'todoterreno'], clasico: ['clasico', 'descapotado', 'musculo', 'cuna'], moto: ['moto'], lujo: ['super', 'cupe', 'cuna'], stock: ['stock', 'musculo'], formula: ['formula'], avion: ['avion'], resistencia: ['prototipo', 'gt'], rally: ['rali', 'camioneta'], turismo: ['turismo', 'cupe'], kart: ['kart'], ascenso: ['formula'], electrica: ['formula'], camion: ['camion'], raid: ['raid', 'todoterreno'], arrancon: ['musculo', 'dragster'], lancha: ['lancha'] };
 export const MEDIDAS = ['largo', 'ancho', 'alto', 'trompa', 'cabina', 'rueda'], EJES = ['vmax', 'ace', 'fre', 'agarre'], POR_LIGA = 3, PASOS = 6;
 /* las medidas que se notan en cada silueta */
-export const medidasDe = f => f === 'moto' || f === 'avion' ? ['largo', 'ancho', 'alto', 'rueda'].slice(0, f === 'avion' ? 3 : 4) : f === 'formula' || f === 'kart' ? ['largo', 'ancho', 'trompa', 'rueda'] : MEDIDAS;
+export const medidasDe = f => f === 'lancha' || f === 'dragster' ? ['largo', 'ancho'] : f === 'camion' ? ['largo', 'ancho', 'alto', 'rueda'] : f === 'moto' || f === 'avion' ? ['largo', 'ancho', 'alto', 'rueda'].slice(0, f === 'avion' ? 3 : 4) : f === 'formula' || f === 'kart' ? ['largo', 'ancho', 'trompa', 'rueda'] : MEDIDAS;
 export const cupo = n => 12 + 3 * n, precioCupo = n => 600 + n * 700;
 export const TOPE = Object.fromEntries(CLASES.map(c => [c, Object.fromEntries(EJES.map(k => [k, Math.max(...VEHICULOS.filter(v => v.clase === c && !v.marca).map(v => v[k]))]))]));
 const SUGERIDOS = ['Guayacán', 'Turpial', 'Cucubano', 'Yagrumo', 'Barranquero', 'Chubasco', 'Bejuco', 'Zumbador', 'Ventarrón', 'Lucero'];
 export const gastado = d => EJES.reduce((a, k) => a + d.p[k], 0);
-export function nuevo(clase, n = 0) { return { id: '', clase, nombre: SUGERIDOS[(CLASES.indexOf(clase) * 3 + n) % 10], forma: FORMAS[clase][0], m: Object.fromEntries(MEDIDAS.map(k => [k, 0])), alero: ['formula', 'resistencia', 'turismo'].includes(clase) ? 1 : 0, p: { vmax: 3, ace: 3, fre: 3, agarre: 3 }, c1: 'color.turquesa', c2: 'segundo.crema', pinta: 'pinta.banda', aro: 'aro.estrella', num: 7 }; }
+export function nuevo(clase, n = 0) { return { id: '', clase, nombre: SUGERIDOS[(CLASES.indexOf(clase) * 3 + n) % 10], forma: FORMAS[clase][0], m: Object.fromEntries(MEDIDAS.map(k => [k, 0])), alero: ['formula', 'resistencia', 'turismo', 'ascenso', 'electrica'].includes(clase) ? 1 : 0, p: { vmax: 3, ace: 3, fre: 3, agarre: 3 }, c1: 'color.turquesa', c2: 'segundo.crema', pinta: 'pinta.banda', aro: 'aro.estrella', num: 7 }; }
 /* la forma también corre: afilado y largo da punta; bajo y ancho, agarre; el alerón cambia una cosa por la otra */
 export function fichaDiseno(d) {
   const b = DE[PRIMERO[d.clase]], t = TOPE[d.clase], f = { giro: b.giro, der: b.der }, m = d.m, a = d.alero; for (const k of EJES) f[k] = mez(b[k] * 0.97, t[k] * 1.02, d.p[k] / 10);

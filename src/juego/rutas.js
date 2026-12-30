@@ -3,7 +3,7 @@
 import { T, Forma, MAT } from '../mundo/arte.js';
 import { crearAuto, animarAuto } from '../mundo/autos.js';
 import { AERO, LAGO, SAL, agua, curva, en, geografia } from '../mundo/isla.js';
-import { deClase, BOTES } from './catalogo.js';
+import { deClase } from './catalogo.js';
 import { apunta } from './fisica.js';
 import { colorTiza } from './comun.js';
 import { P } from '../nucleo/guardado.js';
@@ -15,6 +15,7 @@ export const RUTAS = {
   costa: { modo: 'auto', lugar: 'peaje', de: 0, a: 1, paso: 190, premio: 900 },
   sierra: { modo: 'auto', lugar: 'festival', de: 1, a: 2, paso: 170, premio: 900 },
   sal: { modo: 'auto', lugar: 'festival', L: elipse(SAL, 440, 325, 14, t => 1 + 0.13 * Math.sin(t * 3 + 1)), vueltas: 2, paso: 150, premio: 700 },
+  cuarto: { modo: 'auto', clase: 'arrancon', lugar: 'festival', premio: 1100 },
   bahia: { modo: 'lancha', lugar: 'muelle', L: [[345, 735], [700, 800], [1100, 880], [1480, 850], [1700, 960], [1250, 1070], [650, 1010], [120, 970], [-120, 830], [90, 735]], vueltas: 1, paso: 130, premio: 700 },
   laguna: { modo: 'lancha', lugar: 'laguna', L: elipse(LAGO, 225, 145, 10, t => 1 + 0.12 * Math.cos(t * 2 + 0.6)), vueltas: 3, paso: 110, premio: 600 },
   cordillera: { modo: 'avion', lugar: 'aeropuerto', L: [[1700, 340], [2300, 60], [2700, -480], [2480, -1080], [1950, -1300], [1400, -1000], [900, -900], [660, -350], [980, 180]], vueltas: 1, paso: 260, premio: 900 },
@@ -32,7 +33,7 @@ export class Ruta {
   constructor(j, id) {
     const q = this.q = RUTAS[id], K = camino(id), r = azar(id + P.aj.dif), c = j.c; this.id = id; this.j = j; this.p = K.p; this.s0 = K.s0; this.s1 = K.s1; this.modo = q.modo; this.t = 0; this.cuenta = 3.2; this.fin = false; this.G = []; const n = Math.round((K.s1 - K.s0) / q.paso); for (let i = 1; i <= n; i++) { const s = K.s0 + (K.s1 - K.s0) * i / n; this.G.push({ ...en(this.p, s), s }); } this.g = 0; this.prog = K.s0; this.puesto = 5; this.ancho = { auto: q.L ? 26 : 19, lancha: 21, avion: 34 }[q.modo];
     const pon = (s, l) => { const o = en(this.p, s); return { x: o.x + o.tz * l, z: o.z - o.tx * l, y: o.y, h: Math.atan2(o.tx, o.tz) }; }, sep = { auto: 3, lancha: 6, avion: 13 }[q.modo], o = pon(K.s0 + 2, -sep); Object.assign(c, { x: o.x, z: o.z, y: o.y, h: o.h, vx: 0, vz: 0, v: q.modo === 'avion' ? j.f.vmax * 0.75 : 0, lat: 0, dir: 0, derrape: 0, vy: 0 });
-    const V = q.modo === 'auto' ? deClase(j.v.clase === 'moto' ? 'moto' : 'calle').filter(v => !v.mio && v.id !== j.v.id) : q.modo === 'lancha' ? BOTES : deClase('avion').filter(v => !v.mio), col = [0xe0524a, 0x4f8fb0, 0x5fa06a, 0xb58ae0]; this.R = col.map((k, i) => { const v = V[(i + (id.length * 3)) % V.length], m = crearAuto({ ...v, color: k }, { c1: k, c2: 0xf3ead6, pinta: ['banda', 'cola', 'llamas', 'banda'][i] }); if (q.modo !== 'auto') m.userData.sombra.visible = false; j.escena.add(m); const l = (i % 2 ? -1 : 1) * sep; return { m, s: K.s0 + 2 + (1.5 - i) * { auto: 7, lancha: 11, avion: 18 }[q.modo], l, l0: l * r.entre(0.5, 1.15), v: 0, k: [0.88, 0.97, 1.03][P.aj.dif] * (1.03 - i * 0.026) * r.entre(0.99, 1.01), f: r() * 6, col: k, x: 0, z: 0, y: 0, h: 0 }; });
+    const V = q.modo === 'auto' ? deClase(j.v.clase === 'moto' ? 'moto' : 'calle').filter(v => !v.mio && v.id !== j.v.id) : deClase(q.modo).filter(v => !v.mio), col = [0xe0524a, 0x4f8fb0, 0x5fa06a, 0xb58ae0]; this.R = col.map((k, i) => { const v = V[(i + (id.length * 3)) % V.length], m = crearAuto({ ...v, color: k }, { c1: k, c2: 0xf3ead6, pinta: ['banda', 'cola', 'llamas', 'banda'][i] }); if (q.modo !== 'auto') m.userData.sombra.visible = false; j.escena.add(m); const l = (i % 2 ? -1 : 1) * sep; return { m, s: K.s0 + 2 + (1.5 - i) * { auto: 7, lancha: 11, avion: 18 }[q.modo], l, l0: l * r.entre(0.5, 1.15), v: 0, k: [0.88, 0.97, 1.03][P.aj.dif] * (1.03 - i * 0.026) * r.entre(0.99, 1.01), f: r() * 6, col: k, x: 0, z: 0, y: 0, h: 0 }; });
     const g = puerta(q.modo); this.M = [0, 1, 2].map(i => { const m = new T.Mesh(g, MAT.doble); m.scale.setScalar(i ? 0.94 : 1); j.escena.add(m); return m; }); this.coloca(0);
   }
   /* la siguiente puerta: a ella apuntan la flecha, el piloto de un dedo y la altura de la avioneta */

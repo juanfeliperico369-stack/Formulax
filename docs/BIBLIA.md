@@ -127,3 +127,14 @@ Al salir de la ciudad por el oeste o por el sur se entra a una carretera de nuev
 | Aeropuerto | Avioneta, Aros de la cordillera, Ronda de los cabos y vuelos a otras ciudades |
 
 El festival es un invento propio, con espíritu de encuentro en el desierto: no usa nombres, logos ni la figura de ningún evento real.
+
+## Fábricas y ligas
+Las 25 fábricas son inventadas. Cada una tiene el carácter de la industria de su país (el deportivo rojo italiano, el alemán de motor atrás, el musculoso de Estados Unidos, el cupé liviano japonés), pero ninguna usa el nombre, el logo, el modelo ni la decoración de una real.
+
+| Liga | Qué la hace distinta |
+|---|---|
+| Ascenso | Monoplazas livianos y parejos: el paso antes de la máxima |
+| Eléctrica | Acelera como ninguna y recupera tiza al frenar |
+| Camiones | Cinco toneladas, poco freno y contacto |
+| Desierto | Tierra, nieve y arena, con el pelotón junto |
+| Arrancones | 400 metros en el festival: salir con el verde y cambiar en el punto justo |

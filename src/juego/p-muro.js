@@ -55,5 +55,5 @@ export function muro(p, clase) {
     if (hecho) return; if (!pant.isConnected) return fuera(); const corre = marcha && sale && !radio && !pant.inert, k = tele?.k ?? 2.5; if (corre) { acu = Math.min(12, acu + dt * vel * k); while (acu >= 0.5) { acu -= 0.5; M.paso(); if (M.duda) { duda(); break; } if (M.fin || [0, 1].every(q => M.mio(q).llego || M.mio(q).fuera)) { M.termina(); return acaba(); } } }
     if ((voz_ -= dt) < 0 && voz.textContent) voz.textContent = ''; if (tele) { tele.dibuja(corre || !sale ? dt : 0, corre ? vel : 1); nombres(); const a = tele.suyo(), cerca = tele.modo !== 'aerea' && corre; J.son.rodar({ v: cerca ? a.v : 0, vmax: tele.vmax, gas: cerca ? 1 : 0, derrapa: 0 }); } if ((reloj -= dt) <= 0) { reloj = 0.2; pon(); }
   };
-  estrategia(); velB(); if (tele) camB(); pon(); J.enVivo({ cuadro, motor: { moto: 'moto', kart: 'moto', stock: 'ovalo', turismo: 'ovalo', formula: 'pista', resistencia: 'pista' }[clase] || 'calle' }); hoja.querySelector('.fuerte')?.focus({ preventScroll: true });
+  estrategia(); velB(); if (tele) camB(); pon(); J.enVivo({ cuadro, motor: { moto: 'moto', kart: 'moto', stock: 'ovalo', turismo: 'ovalo', formula: 'pista', resistencia: 'pista', ascenso: 'pista', electrica: 'electrico', camion: 'camion' }[clase] || 'calle' }); hoja.querySelector('.fuerte')?.focus({ preventScroll: true });
 }
