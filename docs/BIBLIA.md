@@ -138,3 +138,6 @@ Las 25 fábricas son inventadas. Cada una tiene el carácter de la industria de 
 | Camiones | Cinco toneladas, poco freno y contacto |
 | Desierto | Tierra, nieve y arena, con el pelotón junto |
 | Arrancones | 400 metros en el festival: salir con el verde y cambiar en el punto justo |
+
+## Citas del mundo
+Trece eventos lejanos a los que se vuela desde el aeropuerto. Cada uno recoge una tradición del automovilismo (la subida a la montaña, las quinientas millas, la noche de resistencia, el puerto entre muros, la travesía del desierto) con nombre, trazado y reglas propias. No toman el nombre ni el recorrido de ningún evento real. Con ocho podios invitan a la última, la Vuelta al Mundo.

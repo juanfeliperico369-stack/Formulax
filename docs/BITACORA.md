@@ -19,3 +19,4 @@
 | 30‑dic‑2026 | El muro de la escudería pasa a verse en 3D: clasificación, cuatro compuestos, gasolina, motor, reparación, dilemas por radio, cuatro cámaras y torre de posiciones |
 | 30‑dic‑2026 | La isla abierta: carretera, sierra, lago, salar, Festival Salina, lanchas, avioneta y siete carreras. Comprobado con el piloto de un dedo: todas se terminan; en dificultad normal queda entre primero y tercero sin usar la tiza |
 | 30‑dic‑2026 | 98 vehículos nuevos (136 en total) de 25 fábricas inventadas, cuatro ligas más y arrancones de tres rondas en el festival. Comprobado: las 32 fechas de las ligas nuevas se terminan |
+| 30‑dic‑2026 | Citas del mundo: trece eventos lejanos, uno por especialidad. Rivales medidos con el manejo de un dedo |

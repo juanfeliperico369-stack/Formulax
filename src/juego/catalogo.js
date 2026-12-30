@@ -196,4 +196,4 @@ export const COSAS = [
 ];
 export const COSA = Object.fromEntries(COSAS.map(c => [c.id, c]));
 export const TIPOS = ['color', 'segundo', 'pinta', 'aro', 'tiza', 'ropa', 'pito', 'estilo', 'tablero'];
-export const MARCAS = ['primerax', 'diezx', 'cienx', 'milx', 'limpio', 'podio', 'derrape', 'fuga', 'aire', 'notas', 'mundo', 'equis', 'tesoros', 'infinito', 'final', 'otro', 'molde', 'equipo'];
+export const MARCAS = ['primerax', 'diezx', 'cienx', 'milx', 'limpio', 'podio', 'derrape', 'fuga', 'aire', 'notas', 'mundo', 'equis', 'tesoros', 'infinito', 'final', 'otro', 'molde', 'equipo', 'mundial'];

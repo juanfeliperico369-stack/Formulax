@@ -3,7 +3,8 @@
 |---|---|---|
 | Nada de modos separados: todo junto en la historia libre (30‑dic) | Una sola entrada. La historia, la escudería, los eventos, el garaje, los encargos y los viajes son sitios de la misma ciudad, con ruta, mapa y alguien esperando en la esquina | Completado; faltan sus comentarios |
 | ¿Están todas las ligas del automovilismo, con otro nombre, y sus pistas? (30‑dic) | Primera tanda: karts, rally, turismos y resistencia, con doce carros y catorce pistas propias. Ya son catorce ligas y 28 pistas | Completado; faltan sus comentarios |
-| Segunda tanda: fórmulas de ascenso, fórmula eléctrica, camiones y arrancones | — | No completado |
+| Segunda tanda: fórmulas de ascenso, fórmula eléctrica, camiones, desierto y arrancones | Cuatro ligas más y los arrancones del festival | Completado; faltan sus comentarios |
+| Los eventos de todo el automovilismo, y viajar lejos a correrlos | «Citas del mundo»: trece eventos inventados a los que se vuela desde el aeropuerto. La última se abre con ocho podios | Completado; faltan sus comentarios |
 | Que las caras no parezcan de terror (30‑dic) | Luz de foto oficial, sonrisa leve, pared clara y sin huecos en la boca | Completado; faltan sus comentarios |
 | Aspecto más profesional, estilo Fórmula 1 (30‑dic) | Torre de posiciones con segundos, semáforo de cinco luces, marcha y revoluciones, botones y menús de escudería. Todo propio: sin marcas ni piezas de transmisiones reales | Completado; faltan sus comentarios |
 | Mejorar los bustos 3D | Hechos de nuevo con la escultura del retrato: piel con poros, arrugas y barba, ojos que siguen a quien mira y pelo hebra por hebra | Completado; faltan sus comentarios |
