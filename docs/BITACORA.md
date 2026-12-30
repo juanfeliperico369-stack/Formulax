@@ -16,3 +16,4 @@
 | 30‑dic‑2026 | Fuera los modos: la historia, la escudería, los eventos, el garaje, los encargos y los viajes son sitios de la misma ciudad, con ruta y mapa. Bustos 3D nuevos, sacados de la escultura del retrato |
 | 30‑dic‑2026 | Caras más amables, con luz de foto oficial. Tablero y menús con lenguaje de carreras: torre de posiciones, semáforo de cinco luces, marcha y revoluciones |
 | 30‑dic‑2026 | Cuatro ligas nuevas: karts, rally (tierra, nieve, arena y grava), turismos y resistencia (de la tarde a la madrugada, con boxes). Doce carros y catorce pistas propias. Corregida la luz de todas las carrocerías: las caras estaban al revés y la pintura salía plateada |
+| 30‑dic‑2026 | El muro de la escudería pasa a verse en 3D: clasificación, cuatro compuestos, gasolina, motor, reparación, dilemas por radio, cuatro cámaras y torre de posiciones |

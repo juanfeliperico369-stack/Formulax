@@ -27,6 +27,7 @@
 | Estilo real | Cuatro ciudades y varias pistas, de día y de noche. Los otros cinco estilos siguen vivos |
 | Partidas y ligas de antes | Abren |
 | Karts, rally, turismos y resistencia | El piloto automático corrió las 32 fechas y terminó todas; gana casi siempre, como en las demás ligas. Vistas en pantalla de día, de noche, acostadas y en vertical |
+| Muro en 3D | Visto en seis ligas, en vertical, acostado y escritorio. Dos carreras completas hasta las cuentas, sin errores y con la memoria devuelta. En 125 primeras temporadas mandando igual, se gana la liga el 33 %, frente al 45 % del muro anterior; no usa la clasificación ni el motor, que ayudan |
 | Códigos de eventos de antes | Se leen igual con las ligas nuevas |
 | Archivo | El HTML pesa 5,1 MB; antes de esta ronda, 3,1. El aumento son los diez bustos 3D |
 

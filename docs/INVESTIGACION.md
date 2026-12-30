@@ -14,10 +14,14 @@ Qué se miró, qué se aprendió y qué **no** se tomó. De los juegos de refere
 | HexGL (licencia MIT) | Una carrera 3D seria cabe en el navegador | Confirmó el camino; no se usó su código |
 
 ## Los juegos de gerencia (30‑dic)
-El autor señaló cuatro juegos de la serie Motorsport Manager. Sus fichas de Google Play no se pudieron leer desde aquí: se usaron reseñas y la enciclopedia. Solo se tomaron ideas de mecánica.
+El autor señaló cuatro juegos de la serie Motorsport Manager. Primero se usaron reseñas; después se leyeron sus cuatro fichas de Google Play (25 capturas) y se vieron cuadros de seis partidas en YouTube. Solo se tomaron ideas de mecánica: ninguna captura entró al proyecto.
 
 | Lo que se vio | Qué se hizo aquí |
 |---|---|
+| La carrera se mira en 3D, desde el aire, con torre de posiciones y dos fichas de piloto | El muro en 3D: cuatro cámaras, torre, nombres sobre los carros y órdenes por piloto |
+| Clasificación y parrilla antes de correr; compuestos de llanta | Se escoge con qué se sale y cuánto se arriesga; blanda, media, dura y lluvia |
+| Gasolina, modo de motor y estado del carro | Motor en tres pasos, gasolina de sobra o de falta, y reparar en la parada |
+| Preguntas del piloto por radio | Cuatro dilemas que detienen la carrera hasta responder |
 | Dos pilotos, paradas y estrategia desde el muro | Ya estaba; se sumó el carro de seguridad |
 | Prácticas para encontrar el ajuste del carro | Puesta a punto con pruebas que dicen hacia dónde falta |
 | Sede que se construye y dura años | Cinco obras |

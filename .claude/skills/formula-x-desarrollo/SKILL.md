@@ -15,6 +15,7 @@ Módulos de JavaScript sin marco, three.js r170 incluida y esbuild. Todo sale en
 | `src/juego/carrera.js` | Pista: la X, rivales, rebufo, tiza, `guia()` y `carril()` |
 | `src/juego/repeticion.js` | Repetición: guarda los mandos, vuelve a correr el reto y arma el video |
 | `src/juego/manager.js` · `p-equipo.js` | Modo mánager: los números · sus pantallas |
+| `src/juego/p-muro.js` · `transmision.js` | La carrera del muro: órdenes por radio · la pista en 3D con sus cámaras |
 | `src/juego/promotor.js` · `p-promotor.js` | Creador de eventos: los números y el código `EX…` · sus pantallas |
 | `src/juego/diseno.js` · `p-diseno.js` | Vehículos propios: ficha, código y cupo · la mesa |
 | `src/juego/calle.js` · `vuelo.js` | Ciudad (entrega, fuga, caza, libre) · aire |

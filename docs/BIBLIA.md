@@ -72,7 +72,8 @@ Vistas: tercera persona, cenital, panorámica y cabina.
 |---|---|
 | Antes de la temporada | El patrocinio: seguro y poco, o mucho si se cumple una meta |
 | Entre fechas | Tres jornadas: mejorar motor, frenos o agarre, entrenar, descansar o cobrar por abrir el taller. También se cambia de piloto |
-| En la fecha | Dirigir desde el muro (ritmo, parada, llantas, Pizarra) o correr en el puesto de un piloto |
+| En la fecha | Dirigir desde el muro o correr en el puesto de un piloto |
+| Desde el muro | Se escoge la llanta de salida y el riesgo de la clasificación. Después se mira la carrera en 3D (aérea, helicóptero, televisión o a bordo) y se manda ritmo, motor, Pizarra, parada y reparación. A veces el piloto pregunta por radio y toca decidir |
 | Al terminar | Quedan la caja, los pilotos y la mitad de las mejoras; los rivales también mejoran |
 
 - **Puesta a punto:** ala y suspensión. Cada pista pide un ajuste; una jornada de pruebas dice hacia dónde falta.

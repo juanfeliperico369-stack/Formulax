@@ -26,6 +26,10 @@
 | Repetición de la mejor parte, en video para compartir | Al terminar cada reto. Con el momento de la X en cámara lenta | Completado; en Android falta probarlo en un celular |
 | Veinte técnicas de luz y material, sin perder el arte propio | `ARTE.md`, «La luz» | Completado; falta medir la velocidad en celulares |
 | Modo mánager | «Escudería»: diez ligas, ocho fechas, patrocinio, pilotos, taller y carrera desde el muro o al volante | Completado; faltan sus comentarios |
+| Mánager espectador, como los juegos de referencia | La carrera del muro se ve en 3D y se manda por radio: clasificación, llantas, gasolina, motor, reparar y dilemas | Completado; faltan sus comentarios |
+| Carreteras, desierto, lago y mar fuera de la ciudad, con festival de música electrónica | La isla abierta alrededor de San Juan | En proceso |
+| Lanchas y aviones con sus carreras, y viajar entre ciudades | Con la isla | En proceso |
+| Todos los tipos de auto, marcas y ligas, con nombres propios que recuerden a los reales | Marcas inventadas, más modelos y las ligas que faltan | No completado: va después de la isla |
 | Crear coches para cada liga | «Mesa de diseño»: once clases, tres diseños por clase, con código para compartir | Completado; faltan sus comentarios |
 | Celular acostado | Todos los menús, reorganizados | Completado |
 | Valor educativo | Diez lecciones con la física del juego | Completado |
