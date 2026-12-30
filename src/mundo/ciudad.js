@@ -1,6 +1,6 @@
 /* Punto de Fuga · mundo/ciudad.js — la ciudad por manzanas donde se anda a pie, se maneja libre, se entrega y se huye. Cada ciudad
    tiene su cuadra: baja y de colores en San Juan, larga y alta en Nueva York, de ladrillo en Medellín, con chaflanes en Barcelona. */
-import { T, Forma, MAT, instancias } from './arte.js';
+import { SE_VE, T, Forma, MAT, instancias } from './arte.js';
 import { azar, lim, TAU } from '../nucleo/util.js';
 import { faroles, edificio, arboles, hito } from './decorado.js';
 import { crearAuto, crearPersona, PIELES } from './autos.js';
@@ -13,7 +13,7 @@ export const CIUDADES = {
   barcelona: { amb: 'barcelona', bx: 76, bz: 76, calle: 18, n: 7, barrio: 'ensanche', flora: 'medi', hito: 'torres', chaflan: 1, mar: 1 },
 };
 export function hornear(g) { /* un grupo → una sola geometría */
-  g.updateMatrixWorld(true); const P = [], N = [], C = [], K = [], v = new T.Vector3(), nm = new T.Matrix3(); g.traverse(m => { if (!m.isMesh) return; const a = m.geometry.attributes; nm.getNormalMatrix(m.matrixWorld); for (let i = 0; i < a.position.count; i++) { v.fromBufferAttribute(a.position, i).applyMatrix4(m.matrixWorld); P.push(v.x, v.y, v.z); v.fromBufferAttribute(a.normal, i).applyMatrix3(nm).normalize(); N.push(v.x, v.y, v.z); C.push(a.color.getX(i), a.color.getY(i), a.color.getZ(i)); K.push(a.tipo.getX(i) + (m.userData.marca || 0)); } });
+  g.updateMatrixWorld(true); const P = [], N = [], C = [], K = [], v = new T.Vector3(), nm = new T.Matrix3(); g.traverse(m => { if (!m.isMesh) return; const a = m.geometry.attributes, ix = m.geometry.index; nm.getNormalMatrix(m.matrixWorld); for (let k = 0; k < (ix || a.position).count; k++) { const i = ix ? ix.getX(k) : k; v.fromBufferAttribute(a.position, i).applyMatrix4(m.matrixWorld); P.push(v.x, v.y, v.z); v.fromBufferAttribute(a.normal, i).applyMatrix3(nm).normalize(); N.push(v.x, v.y, v.z); C.push(a.color.getX(i), a.color.getY(i), a.color.getZ(i)); K.push(a.tipo.getX(i) + (m.userData.marca || 0)); } });
   const F = new Forma(); F.p = P; F.n = N; F.c = C; F.t = K; return F.geo();
 }
 export class Ciudad {
@@ -61,16 +61,16 @@ export class Ciudad {
     let n = 0, resto = 7; for (let k = 1; k < P.length && n < 90; k++) { const dx = P[k][0] - P[k - 1][0], dz = P[k][1] - P[k - 1][1], l = Math.hypot(dx, dz); if (l < 0.5) continue; while (resto < l && n < 90) { o.position.set(P[k - 1][0] + dx * resto / l, 0, P[k - 1][1] + dz * resto / l); o.rotation.set(0, Math.atan2(dx, dz), 0); o.scale.setScalar(1); o.updateMatrix(); f.setMatrixAt(n++, o.matrix); resto += 6.5; } resto -= l; } f.count = n; f.instanceMatrix.needsUpdate = true; }
   /* un paso: tráfico y gente. `j` es quien juega: {x,z,v,r} */
   paso(dt, j, sucesos) {
-    const o = this.o, cu = [0, 0, 0, 0], C = this.d.calle;
+    const o = this.o, cu = [0, 0, 0, 0], C = this.d.calle, en = this.modelos[0].matrixWorld.elements, ve = (x, z) => SE_VE.f(x + en[12], en[13], z + en[14], 9), ng = this.mGente.map(() => 0);
     for (const c of this.trafico) {
       const L = c.di ? this.px : this.pz, q = c.i * this.px, w = c.j * this.pz, ca = C * 0.24; let m = c.vm; const x = q + c.di * L * c.t + c.dj * -ca, z = w + c.dj * L * c.t + c.di * ca, dx = j.x - x - c.ox, dz = j.z - z - c.oz, fr = dx * c.di + dz * c.dj, la = Math.abs(dx * c.dj - dz * c.di); if (fr > 0 && fr < 13 && la < 2.6) m = 0; for (const e of this.trafico) if (e !== c) { const a = e.x - c.x, b = e.z - c.z, u = a * c.di + b * c.dj; if (u > 0.5 && u < 9 && Math.abs(a * c.dj - b * c.di) < 1.8) { m = 0; break; } } if (c.t > 0.85) m = Math.min(m, 7);
       c.atasco = m === 0 && c.v < 0.5 ? (c.atasco || 0) + dt : 0; if (c.atasco > 6) { m = 5; } c.v += lim(m - c.v, -16 * dt, 6 * dt); c.t += c.v * dt / L; if (c.t >= 1) { c.t = 0; c.i += c.di; c.j += c.dj; this.elige(c); }
       c.ox *= 1 - 0.7 * dt; c.oz *= 1 - 0.7 * dt; const h = Math.atan2(c.di, c.dj); let dh = h - c.h; while (dh > Math.PI) dh -= TAU; while (dh < -Math.PI) dh += TAU; c.h += dh * Math.min(1, dt * 5); c.x += (x + c.ox - c.x) * Math.min(1, dt * 7); c.z += (z + c.oz - c.z) * Math.min(1, dt * 7); if (Math.hypot(x - c.x, z - c.z) > 30) { c.x = x; c.z = z; c.h = h; }
       if (j.auto) { const a = j.x - c.x, b = j.z - c.z, d = Math.hypot(a, b); if (d < 2.7 && d > 0.01) sucesos.push({ t: 'carro', c, nx: a / d, nz: b / d, hunde: 2.7 - d }); }
-      const k = cu[c.m]++; if (k < 16) { o.position.set(c.x, 0, c.z); o.rotation.set(0, c.h, 0); o.scale.setScalar(1); o.updateMatrix(); const M = this.modelos[c.m]; M.setMatrixAt(k, o.matrix); this.col.setRGB((c.c >> 16 & 255) / 255, (c.c >> 8 & 255) / 255, (c.c & 255) / 255); M.setColorAt(k, this.col); }
+      if (!ve(c.x, c.z)) continue; const k = cu[c.m]++; if (k < 16) { o.position.set(c.x, 0, c.z); o.rotation.set(0, c.h, 0); o.scale.setScalar(1); o.updateMatrix(); const M = this.modelos[c.m]; M.setMatrixAt(k, o.matrix); this.col.setRGB((c.c >> 16 & 255) / 255, (c.c >> 8 & 255) / 255, (c.c & 255) / 255); M.setColorAt(k, this.col); }
     }
     this.modelos.forEach((M, k) => { M.count = Math.min(16, cu[k]); M.instanceMatrix.needsUpdate = true; if (M.instanceColor) M.instanceColor.needsUpdate = true; });
     this.gente.forEach((p, k) => { const L = p.eje ? this.d.bx : this.d.bz; p.t += p.v * dt / L; if (p.t > 1) { p.t = 1; p.v = -Math.abs(p.v); } if (p.t < 0) { p.t = 0; p.v = Math.abs(p.v); } const cx = (p.k + 0.5) * this.px, cz = (p.l + 0.5) * this.pz, bx = p.eje ? cx + (p.t - 0.5) * L : cx + p.lado * (this.d.bx / 2 - 1.6), bz = p.eje ? cz + p.lado * (this.d.bz / 2 - 1.6) : cz + (p.t - 0.5) * L; p.x = bx + p.dx; p.z = bz + p.dz; const a = p.x - j.x, b = p.z - j.z, d = Math.hypot(a, b); if (j.auto && d < 4.6 && Math.abs(j.v) > 5 && p.salto <= 0) { p.salto = 1; p.ux = a / (d || 1); p.uz = b / (d || 1); sucesos.push({ t: 'susto' }); } if (p.salto > 0) { p.salto -= dt * 1.5; p.dx += p.ux * dt * 7; p.dz += p.uz * dt * 7; } else { p.dx *= 1 - dt; p.dz *= 1 - dt; }
-      o.position.set(p.x, 0.16 + Math.max(0, Math.sin(lim(p.salto, 0, 1) * Math.PI)) * 1.4 , p.z); o.rotation.set(0, p.eje ? (p.v > 0 ? 1.57 : -1.57) : p.v > 0 ? 0 : 3.14, p.salto > 0 ? 0.5 : 0); o.scale.setScalar(1); o.updateMatrix(); this.mGente[k % 6].setMatrixAt(k / 6 | 0, o.matrix); }); for (const m of this.mGente) m.instanceMatrix.needsUpdate = true;
+      if (!ve(p.x, p.z)) return; o.position.set(p.x, 0.16 + Math.max(0, Math.sin(lim(p.salto, 0, 1) * Math.PI)) * 1.4 , p.z); o.rotation.set(0, p.eje ? (p.v > 0 ? 1.57 : -1.57) : p.v > 0 ? 0 : 3.14, p.salto > 0 ? 0.5 : 0); o.scale.setScalar(1); o.updateMatrix(); this.mGente[k % 6].setMatrixAt(ng[k % 6]++, o.matrix); }); this.mGente.forEach((m, k) => { m.count = ng[k]; m.instanceMatrix.needsUpdate = true; });
   }
 }

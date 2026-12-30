@@ -54,3 +54,5 @@ Las pruebas largas, solo cuando el autor las pida.
 
 ## Al cerrar
 Estados en `docs/PLAN-VIVO.md`, una línea en `docs/BITACORA.md`, `docs/RELEVO.md` al día. Rama y PR; nunca directo a `main` ni `push --force`.
+
+**El rendimiento:** `docs/OPTIMIZACION.md`. Lo repetido y quieto se pone con `plantadas()`, no con `instancias()`. Lo que se mueve en grupo pregunta `SE_VE.f` antes de dibujarse. Las geometrías llevan índice. Lo quieto entra solo a la caché de sombras.

@@ -1,5 +1,5 @@
 /* Punto de Fuga · mundo/decorado.js — edificios por ciudad, árboles y los hitos inventados de cada lugar. */
-import { T, Forma, MAT, instancias, instanciasDos } from './arte.js';
+import { T, Forma, MAT, instanciasDos, plantadas } from './arte.js';
 import { azar } from '../nucleo/util.js';
 const hexa = h => [(h >> 16 & 255) / 255, (h >> 8 & 255) / 255, (h & 255) / 255];
 
@@ -38,9 +38,9 @@ for (const k in FLORA) FLORA[k].doble = 1;
 for (const k of ['copa', 'flamboyan', 'cipres']) FLORA[k].frondoso = 1;
 const arbol = (k, lejos) => { const F = new Forma(); sencillo = lejos; FLORA[k](F); sencillo = false; return F.geo(); };
 /* faroles: el poste, el brazo y la luz */
-export function faroles(L) { const F = new Forma(); F.cilindro(0, 0, 0, 0.13, 6.2, 0x2f3238, 8, 0.07); F.caja(0, 6.1, 0.8, 0.09, 0.09, 1.7, 0x2f3238); F.caja(0, 6.0, 1.55, 0.3, 0.12, 0.62, 0x2f3238); F.caja(0, 5.95, 1.55, 0.24, 0.06, 0.5, 0xffd9a0, 11); return instancias(F.geo(), L); }
+export function faroles(L) { const F = new Forma(); F.cilindro(0, 0, 0, 0.13, 6.2, 0x2f3238, 8, 0.07); F.caja(0, 6.1, 0.8, 0.09, 0.09, 1.7, 0x2f3238); F.caja(0, 6.0, 1.55, 0.3, 0.12, 0.62, 0x2f3238); F.caja(0, 5.95, 1.55, 0.24, 0.06, 0.5, 0xffd9a0, 11); const I = plantadas(F.geo(), L); I.userData.luces = L; return I; }
 const MEZCLA = { tropico: ['palma', 'flamboyan', 'copa'], copa: ['copa', 'copa', 'pino'], bosque: ['pino', 'copa', 'pino'], nieve: ['pinonieve'], seca: ['cactus', 'penasco', 'seco', 'seco'], medi: ['cipres', 'copa', 'palma'], ciudad: ['copa'], farol: ['copa'] };
-export function arboles(L, flora, r) { const tipos = MEZCLA[flora] || MEZCLA.copa, gr = tipos.map(() => []); L.forEach(q => gr[Math.floor(r() * tipos.length)].push({ ...q, c: r() < 0.5 ? 0xffffff : 0xe4ecd8 })); return tipos.flatMap((t, i) => !gr[i].length ? [] : FLORA[t].frondoso ? instanciasDos(arbol(t), arbol(t, true), gr[i], MAT.doble) : [instancias(arbol(t), gr[i], FLORA[t].doble ? MAT.doble : MAT.todo)]); }
+export function arboles(L, flora, r) { const tipos = MEZCLA[flora] || MEZCLA.copa, gr = tipos.map(() => []); L.forEach(q => gr[Math.floor(r() * tipos.length)].push({ ...q, c: r() < 0.5 ? 0xffffff : 0xe4ecd8 })); return tipos.flatMap((t, i) => !gr[i].length ? [] : FLORA[t].frondoso ? instanciasDos(arbol(t), arbol(t, true), gr[i], MAT.doble) : [plantadas(arbol(t), gr[i], FLORA[t].doble ? MAT.doble : MAT.todo)]); }
 
 /* hitos: evocan el lugar sin copiar ningún edificio registrado */
 const HITOS = {
@@ -53,4 +53,4 @@ const HITOS = {
 };
 export function hito(id) { const h = HITOS[id]; if (!h) return null; const F = new Forma(); h[1](F); return { malla: F.malla(), radio: h[0] }; }
 /* matas de pasto junto a la pista: tres hojas por mata, mecidas por el viento */
-export function matas(L) { const F = new Forma(); for (let i = 0; i < 4; i++) { const a = i * 1.7, c = Math.cos(a), s = Math.sin(a), b = 0.09; F.tri([c * 0.1 - s * b, 0, s * 0.1 + c * b], [c * 0.1 + s * b, 0, s * 0.1 - c * b], [c * 0.42, 0.5 + 0.12 * i, s * 0.42], 0xffffff, 8); } return instancias(F.geo(), L, MAT.doble); }
+export function matas(L) { const F = new Forma(); for (let i = 0; i < 4; i++) { const a = i * 1.7, c = Math.cos(a), s = Math.sin(a), b = 0.09; F.tri([c * 0.1 - s * b, 0, s * 0.1 + c * b], [c * 0.1 + s * b, 0, s * 0.1 - c * b], [c * 0.42, 0.5 + 0.12 * i, s * 0.42], 0xffffff, 8); } return plantadas(F.geo(), L, MAT.doble); }

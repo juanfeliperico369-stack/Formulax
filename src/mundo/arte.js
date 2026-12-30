@@ -27,7 +27,7 @@ export const U = {
   uSol: { value: new T.Vector3(0.5, 0.8, 0.3).normalize() }, uSombra: { value: new T.Color(0x6b4a8a) }, uBruma: { value: new T.Color(0xffffff) },
   uLejos: { value: 420 }, uNoche: { value: 0 }, uFoco: { value: new T.Vector3() }, uRumbo: { value: new T.Vector2(0, 1) }, uTiempo: { value: 0 }, uTrama: { value: 1 }, uReal: { value: 0 },
   uA: { value: new T.Color() }, uB: { value: new T.Color() }, uLuzC: { value: new T.Color(1, 0.95, 0.85) }, uBano: { value: new T.Color(1, 1, 1) }, uFuerza: { value: 1 }, uHoriz: { value: 0 }, uMojado: { value: 0 }, uHDR: { value: 0 },
-  uPBR: { value: null }, uEnv: { value: null }, uNubes: { value: null }, uMapaS: { value: null }, uMS: { value: new T.Matrix4() }, uPaso: { value: 0.06 }, uEspejo: { value: null }, uME: { value: new T.Matrix4() }, uEspQ: { value: 0 }, uEspY: { value: 0 },
+  uFarol: { value: null }, uFarolR: { value: new T.Vector4(0, 0, 0, 0) }, uFarolY: { value: new T.Vector2() }, uPBR: { value: null }, uEnv: { value: null }, uNubes: { value: null }, uMapaS: { value: null }, uMS: { value: new T.Matrix4() }, uPaso: { value: 0.06 }, uEspejo: { value: null }, uME: { value: new T.Matrix4() }, uEspQ: { value: 0 }, uEspY: { value: 0 },
 };
 const VERT = `
 attribute vec3 color; attribute float tipo; uniform float uTiempo; varying vec3 vC; varying vec3 vN; varying vec3 vW; varying float vT; varying float vD; varying vec3 vO;
@@ -53,7 +53,7 @@ void main(){ vec3 q=position; float t=tipo>8.5?tipo-9.:tipo; vec4 p=vec4(q,1.); 
    (dejan pasar luz) · 9 a 17: lo mismo, sin teñirse por instancia · 18 sombra de contacto */
 const FRAG = `
 precision highp float; varying vec3 vC; varying vec3 vN; varying vec3 vW; varying float vT; varying float vD; varying vec3 vO;
-uniform vec3 uSol,uSombra,uBruma,uFoco,uLuzC,uBano; uniform vec2 uRumbo; uniform float uReal,uLejos,uNoche,uTiempo,uTrama,uFuerza,uMojado,uHDR,uEspQ,uEspY,uPaso; uniform vec3 uTinte; uniform highp sampler2DArray uPBR; uniform sampler2D uEnv,uEspejo; uniform mat4 uMS,uME;
+uniform vec3 uSol,uSombra,uBruma,uFoco,uLuzC,uBano; uniform vec2 uRumbo; uniform float uReal,uLejos,uNoche,uTiempo,uTrama,uFuerza,uMojado,uHDR,uEspQ,uEspY,uPaso; uniform vec3 uTinte; uniform highp sampler2DArray uPBR; uniform sampler2D uEnv,uEspejo,uFarol; uniform vec4 uFarolR; uniform vec2 uFarolY; uniform mat4 uMS,uME;
 #if NIVEL>0
 uniform highp sampler2DShadow uMapaS;
 #endif
@@ -99,7 +99,7 @@ void main(){ vec3 c=vC*uTinte; vec3 n=normalize(vN);
  vec3 rell=textureLod(uEnv,aPano(normalize(nd+vec3(0.,.25,0.))),5.).rgb; rell/=max(max(rell.r,max(rell.g,rell.b)),.05); vec3 osc=c*mix(fria*mix(vec3(1.),rell*1.12,.45),vec3(1.),.22); float suave_=t>2.5&&t<5.5?mix(.55,.8,pen):.92;
  float peso=som+(1.-som)*media*punto*.55*uTrama; vec3 col=mix(c*mix(vec3(1.03),uLuzC*1.06,.3*uFuerza),osc,clamp(peso,0.,1.)*(1.-brilla)*suave_); float claro=1.-som;
  if(uReal>.5){ /* luz continua: sol, cielo por arriba, rebote del suelo por abajo */
-  float pozo=0.; if(uNoche>.2){ vec2 z=abs(fract(vW.xz/26.)-.5)*2.; pozo=uNoche*exp(-max(0.,vW.y-3.)*.22)*(.35+.65*exp(-dot(z,z)*2.2)); }
+  float pozo=0.; if(uNoche>.2&&uFarolR.z>0.){ vec4 f=texture2D(uFarol,(vW.xz-uFarolR.xy)*uFarolR.zw); pozo=uNoche*(.2+1.1*f.r*exp(-max(0.,abs(vW.y-uFarolY.x-f.g*uFarolY.y)-3.)*.3)); } else if(uNoche>.2){ vec2 z=abs(fract(vW.xz/26.)-.5)*2.; pozo=uNoche*exp(-max(0.,vW.y-3.)*.22)*(.35+.65*exp(-dot(z,z)*2.2)); }
   float dif=clamp(viva?ln:dot(nd,uSol),0.,1.)*(1.-pen); vec3 ci=textureLod(uEnv,aPano(normalize(nd+vec3(0.,.35,0.))),6.).rgb; vec3 reb=mix(uBruma,uSombra,.5)*.34; vec3 am=mix(reb,ci,.5+.5*nd.y)*(.86+.1*uNoche)+uSombra*.12; if(uReal>.5) am=mix(vec3(dot(am,vec3(.3,.6,.1))),am,via||marca?.3:.6); col=c*(am+mix(vec3(1.),uLuzC,.55)*dif*(.86*uFuerza+.06)); col+=c*(vec3(1.,.7,.4)*pozo*(.55+.45*abs(n.y))+vec3(.1,.13,.2)*uNoche); col=mix(col,c,brilla); claro=smoothstep(0.,.35,dif); som=1.-claro; }
  /* dispersión subsuperficial: la luz atraviesa hojas, piel y tela cuando el sol está detrás */
  if(viva){ float tr=pow(max(dot(-V,uSol),0.),2.)*(1.-pen)*uFuerza; tr=mix(floor(tr*3.+punto*.6*uTrama+.25)/3.,tr*.7,uReal); col=mix(col,c*c*vec3(1.9,1.7,1.)+c*.42,clamp(tr,0.,1.)*.8*(1.-.6*uNoche)); }
@@ -132,6 +132,18 @@ export const MAT = { todo: material(), gente: material({ gente: true }), doble: 
 
 const CALCOS = [MAT.calco, MAT.calco2, MAT.sombra];
 
+/* de triángulos sueltos a vértices compartidos: el dibujo es el mismo, la tarjeta calcula menos esquinas y guarda 28 bytes por cada una en vez de 40 */
+function compacta({ p, n, c, t }) {
+  const N = t.length, g = new T.BufferGeometry(), P = new Float32Array(N * 3), B = new Uint32Array(P.buffer), Q = new Int16Array(N * 4), C = new Uint8Array(N * 4), D = new Uint32Array(C.buffer), K = new Float32Array(N), I = new Uint32Array(N); let vivo = false; for (let i = 0; i < c.length; i++) if (c[i] > 1) { vivo = true; break; }
+  let tam = 16; while (tam < N * 2) tam *= 2; const H = new Int32Array(tam).fill(-1), q = v => Math.round(Math.max(-1, Math.min(1, v)) * 32767); let m = 0;
+  for (let i = 0; i < N; i++) {
+    const a = i * 3, x = m * 3, y = m * 4; P[x] = p[a] + 0; P[x + 1] = p[a + 1] + 0; P[x + 2] = p[a + 2] + 0; Q[y] = q(n[a]); Q[y + 1] = q(n[a + 1]); Q[y + 2] = q(n[a + 2]); C[y] = c[a] * 255 + 0.5; C[y + 1] = c[a + 1] * 255 + 0.5; C[y + 2] = c[a + 2] * 255 + 0.5; K[m] = t[i];
+    let h = Math.imul(B[x], 73856093) ^ Math.imul(B[x + 1], 19349663) ^ Math.imul(B[x + 2], 83492791) ^ Math.imul(Q[y] * 31 + Q[y + 1] * 17 + Q[y + 2], 40503) ^ D[m]; h = (Math.imul(h ^ h >>> 15, 0x2c1b3c6d) >>> 7) & tam - 1; let k;
+    while ((k = H[h]) >= 0) { const u = k * 3, w = k * 4; if (!vivo && B[u] === B[x] && B[u + 1] === B[x + 1] && B[u + 2] === B[x + 2] && Q[w] === Q[y] && Q[w + 1] === Q[y + 1] && Q[w + 2] === Q[y + 2] && D[k] === D[m] && K[k] === K[m]) break; h = h + 1 & tam - 1; }
+    if (k >= 0) I[i] = k; else { H[h] = m; I[i] = m++; }
+  }
+  g.setAttribute('position', new T.BufferAttribute(P.slice(0, m * 3), 3)); g.setAttribute('normal', new T.BufferAttribute(Q.slice(0, m * 4), 4, true)); g.setAttribute('color', vivo ? new T.BufferAttribute(new Float32Array(c), 3) : new T.BufferAttribute(C.slice(0, m * 4), 4, true)); g.setAttribute('tipo', new T.BufferAttribute(K.slice(0, m), 1)); g.setIndex(new T.BufferAttribute(m > 65535 ? I : new Uint16Array(I), 1)); g.computeBoundingSphere(); return g;
+}
 /* ── geometría por acumulación: cajas, prismas y tiras, con color y tipo por vértice ── */
 export class Forma {
   constructor() { this.p = []; this.n = []; this.c = []; this.t = []; }
@@ -156,24 +168,33 @@ export class Forma {
     for (let i = 0; i < lados; i++) { const a = i / lados * 6.28319, b = (i + 1) / lados * 6.28319; this.quad(P(b, 0, r), P(a, 0, r), P(a, h, r2), P(b, h, r2), col, tipo); if (r2 > 0.01) this.tri(P(b, h, r2), P(a, h, r2), P(0, h, 0), col, tipo); this.tri(P(a, 0, r), P(b, 0, r), P(0, 0, 0), col, tipo); } return this;
   }
   bola(x, y, z, r, col, ach = 1, tipo = 0, N = 14, M = 9) { const D = (i, j) => { const a = i / N * 6.28319, b = j / M * Math.PI - Math.PI / 2; return [Math.cos(a) * Math.cos(b), Math.sin(b), Math.sin(a) * Math.cos(b)]; }, P = n => [x + n[0] * r, y + n[1] * r * ach, z + n[2] * r]; for (let j = 0; j < M; j++) for (let i = 0; i < N; i++) { const Q = [D(i + 1, j), D(i, j), D(i, j + 1), D(i + 1, j + 1)]; this.pano(...Q.map(P), col, tipo, Q); } return this; }
-  geo() { const g = new T.BufferGeometry(), f = (a, k) => new T.BufferAttribute(new Float32Array(a), k); g.setAttribute('position', f(this.p, 3)); g.setAttribute('normal', f(this.n, 3)); g.setAttribute('color', f(this.c, 3)); g.setAttribute('tipo', f(this.t, 1)); g.computeBoundingSphere(); return g; }
+  geo() { return compacta(this); }
   malla(m = MAT.todo) { const q = new T.Mesh(this.geo(), m); if (CALCOS.includes(m)) q.layers.set(1); return q; }
 }
+/* lo repetido y quieto: cada vez que la cámara avanza seis metros o gira ocho grados se dejan solo las copias que se ven o que dan sombra */
+export function plantadas(geo, lista, m = MAT.todo) {
+  const I = instancias(geo, lista, m), M = I.instanceMatrix.array.slice(), C = I.instanceColor.array.slice(), n = lista.length; if (!n) return I; geo.boundingSphere || geo.computeBoundingSphere(); const b = geo.boundingSphere, rad = b.center.length() + b.radius, E = lista.map(q => rad * Math.max(q.sx ?? q.s ?? 1, q.sy ?? q.s ?? 1, q.sz ?? q.s ?? 1)); I.userData.fijo = true;
+  I.userData.reparte = (o, nivel, ve) => { let k = 0; for (let i = 0; i < n; i++) { if (!ve(M[i * 16 + 12] + o[12], M[i * 16 + 13] + o[13], M[i * 16 + 14] + o[14], E[i])) continue; copia(I, k++, M, C, i); } sube(I, k); };
+  I.userData.reparte.de = I; REPARTOS.add(I.userData.reparte); return I;
+}
+const copia = (I, k, M, C, i) => { const a = I.instanceMatrix.array, c = I.instanceColor.array; for (let j = 0; j < 16; j++) a[k * 16 + j] = M[i * 16 + j]; for (let j = 0; j < 3; j++) c[k * 3 + j] = C[i * 3 + j]; };
+const sube = (I, k) => { I.count = k; for (const [b, t] of [[I.instanceMatrix, 16], [I.instanceColor, 3]]) { b.clearUpdateRanges(); if (k) { b.addUpdateRange(0, k * t); b.needsUpdate = true; } } };
 export function instancias(geo, lista, m = MAT.todo) {
   const I = new T.InstancedMesh(geo, m, Math.max(1, lista.length)), o = new T.Object3D(), c = new T.Color(); I.count = lista.length;
   lista.forEach((q, i) => { o.position.set(q.x, q.y || 0, q.z); o.rotation.set(0, q.g || 0, 0); o.scale.set(q.sx ?? q.s ?? 1, q.sy ?? q.s ?? 1, q.sz ?? q.s ?? 1); o.updateMatrix(); I.setMatrixAt(i, o.matrix); const k = hex(q.c ?? 0xffffff); I.setColorAt(i, c.setRGB(k[0], k[1], k[2])); });
   I.frustumCulled = false; if (CALCOS.includes(m)) I.layers.set(1); return I;
 }
 /* el mismo árbol en dos mallas: completo cerca y sencillo lejos. Se vuelve a repartir cada seis metros, nunca en cada cuadro */
+export const SE_VE = { f: () => true }; /* ¿se ve o da sombra?: lo pregunta lo que se mueve antes de pedir dibujo */
 const REPARTOS = new Set(), LEJOS = [30, 48, 75];
 export function instanciasDos(cerca, lejos, lista, m) {
-  const A = instancias(cerca, lista, m), B = instancias(lejos, lista, m), M = A.instanceMatrix.array.slice(), C = A.instanceColor.array.slice(); let x = 1e9, z = 1e9, n = -1;
-  A.userData.reparte = (e, nivel) => {
-    if (nivel === n && (e[12] - x) ** 2 + (e[14] - z) ** 2 < 36) return; x = e[12]; z = e[14]; n = nivel; const d = LEJOS[nivel] ** 2; let a = 0, b = 0;
-    for (let i = 0; i < lista.length; i++) { const c = (M[i * 16 + 12] - x) ** 2 + (M[i * 16 + 14] - z) ** 2 < d, I = c ? A : B, k = c ? a++ : b++; for (let j = 0; j < 16; j++) I.instanceMatrix.array[k * 16 + j] = M[i * 16 + j]; for (let j = 0; j < 3; j++) I.instanceColor.array[k * 3 + j] = C[i * 3 + j]; }
-    for (const [I, k] of [[A, a], [B, b]]) { I.count = k; I.visible = k > 0; I.instanceMatrix.needsUpdate = I.instanceColor.needsUpdate = true; }
+  const A = instancias(cerca, lista, m), B = instancias(lejos, lista, m), M = A.instanceMatrix.array.slice(), C = A.instanceColor.array.slice(), rad = Math.max(...[cerca, lejos].map(g => (g.boundingSphere || g.computeBoundingSphere(), g.boundingSphere.center.length() + g.boundingSphere.radius))), E = lista.map(q => rad * Math.max(q.sx ?? q.s ?? 1, q.sy ?? q.s ?? 1, q.sz ?? q.s ?? 1)); A.userData.fijo = B.userData.fijo = true;
+  A.userData.reparte = (o, nivel, ve, ex, ez) => {
+    const d = LEJOS[nivel] ** 2; let a = 0, b = 0;
+    for (let i = 0; i < lista.length; i++) { const x = M[i * 16 + 12] + o[12], z = M[i * 16 + 14] + o[14]; if (!ve(x, M[i * 16 + 13] + o[13], z, E[i])) continue; if ((x - ex) ** 2 + (z - ez) ** 2 < d) copia(A, a++, M, C, i); else copia(B, b++, M, C, i); }
+    sube(A, a); sube(B, b); A.visible = a > 0; B.visible = b > 0;
   };
-  REPARTOS.add(A.userData.reparte); return [A, B];
+  A.userData.reparte.de = A; REPARTOS.add(A.userData.reparte); return [A, B];
 }
 
 /* ── el cielo ── */
@@ -255,11 +276,26 @@ export class Vista {
     const g = this.motas.material.uniforms; g.uTipo.value = ll ? 1 : m.noche > 0.5 ? 2 : 0; const k = 1 + U.uHDR.value; ll ? g.uCol.value.setRGB(0.86, 0.92, 0.96) : m.noche > 0.5 ? this.lugar === 'neon' ? g.uCol.value.setRGB(0.4 * k, 1 * k, 0.95 * k) : g.uCol.value.setRGB(1 * k, 0.86 * k, 0.4 * k) : g.uCol.value.setRGB(1, 0.97, 0.86); this.motas.geometry.instanceCount = ll ? (this.nivel ? 420 : 200) : this.nivel ? 130 : 60;
   }
   pinta(dt) {
-    if (!this.escena) return; const u = this.f.uniforms, E = this.escena, C = this.cam, L = this.luces; u.uT.value += dt; U.uTiempo.value += dt; u.uEstilo.value = this.estilo; u.uCerca.value = C.near; u.uLejosC.value = C.far; U.uTrama.value = this.estilo === 0 ? 1 : 0; U.uReal.value = this.estilo === 5 ? 1 : 0; if (this.cielo.parent !== E) E.add(this.cielo, this.motas);
-    this.reloj(dt); L.cielo(dt); C.updateMatrixWorld(); for (const f of REPARTOS) f(C.matrixWorld.elements, this.nivel); const m = this.motas.material.uniforms; m.uT.value += dt; m.uCentro.value.set(0, 0, -11).applyMatrix4(C.matrixWorld);
-    if (this.nivel > 0) L.sombrea(E, C); if (this.nivel > 1) { const via = this.suelo && U.uMojado.value > 0.2, y = via ? U.uFoco.value.y : this.agua; if (y != null) L.refleja(E, C, y, via ? 4 : 5); else U.uEspQ.value = 0; }
+    if (!this.escena) { SE_VE.f = () => true; return; } const u = this.f.uniforms, E = this.escena, C = this.cam, L = this.luces; u.uT.value += dt; U.uTiempo.value += dt; u.uEstilo.value = this.estilo; u.uCerca.value = C.near; u.uLejosC.value = C.far; U.uTrama.value = this.estilo === 0 ? 1 : 0; U.uReal.value = this.estilo === 5 ? 1 : 0; if (this.cielo.parent !== E) E.add(this.cielo, this.motas);
+    this.reloj(dt); L.cielo(dt); C.updateMatrixWorld(); E.matrixWorldAutoUpdate = false; E.updateMatrixWorld(); /* una sola vez por cuadro, no una por pasada */ if (E !== this.previa) { this.previa = E; this.alumbra(E); this.rec = null; L.olvida(); } if (this.nivel > 0) L.centra(C); this.recorta(E, C); const m = this.motas.material.uniforms; m.uT.value += dt; m.uCentro.value.set(0, 0, -11).applyMatrix4(C.matrixWorld);
+    if (this.nivel > 0) L.sombrea(E); if (this.nivel > 1) { const via = this.suelo && U.uMojado.value > 0.2, y = via ? U.uFoco.value.y : this.agua; if (y != null) L.refleja(E, C, y, via ? 4 : 5); else U.uEspQ.value = 0; }
     this.vp.multiplyMatrices(C.projectionMatrix, C.matrixWorldInverse); u.uIVP.value.copy(this.vp).invert(); if (this.corte > 0) { this.vpa.copy(this.vp); this.corte--; } u.uBarrido.value = this.borron && dt > 0 ? Math.min(1, 0.0085 / dt) : 0;
     this.r.setRenderTarget(this.rt); this.r.render(E, C); if (this.nivel > 0) L.despues(this.rt, C, this.niebla); this.r.setRenderTarget(null); this.r.render(this.eq, this.co); this.vpa.copy(this.vp);
+  }
+  /* qué copias se quedan: las del cuadro (con margen para lo que falta por girar y avanzar) y las que alcanzan el mapa de sombras */
+  recorta(E, C) {
+    const e = C.matrixWorld.elements, R = this.rec, L = this.luces, S = this.nivel > 0 ? L.zona : null, d = [-e[8], -e[9], -e[10]]; if (R && R.n === this.nivel && R.s === (S?.n ?? 0) && R.k === REPARTOS.size && Math.abs(R.f - C.fov) < 2 && R.a === C.aspect && (e[12] - R.x) ** 2 + (e[13] - R.y) ** 2 + (e[14] - R.z) ** 2 < 36 && d[0] * R.d[0] + d[1] * R.d[1] + d[2] * R.d[2] > 0.9903) return;
+    this.rec = { n: this.nivel, s: S?.n ?? 0, k: REPARTOS.size, f: C.fov, a: C.aspect, x: e[12], y: e[13], z: e[14], d }; const F = (this.fr ||= new T.Frustum()).setFromProjectionMatrix((this.mr ||= new T.Matrix4()).multiplyMatrices(C.projectionMatrix, C.matrixWorldInverse)), P = F.planes.slice(0, 4), sx = S?.x, sz = S?.z, sr = S?.r;
+    const ve = (x, y, z, r) => { if (this.todo) return true; if (S && (x - sx) ** 2 + (z - sz) ** 2 < (sr + r) ** 2) return true; const m = r + 7 + 0.17 * Math.hypot(x - e[12], y - e[13], z - e[14]); for (const p of P) { const n = p.normal; if (n.x * x + n.y * y + n.z * z + p.constant < -m) return false; } return true; };
+    SE_VE.f = ve; for (const f of REPARTOS) f(f.de.matrixWorld.elements, this.nivel, ve, e[12], e[14]);
+  }
+  /* la luz de los postes se calcula una vez por mundo y queda en un mapa visto desde arriba: cada punto lee la suya y no le pregunta a cada farol */
+  alumbra(E) {
+    const l = [], v = new T.Vector3(); E.traverse(o => { for (const q of o.userData.luces || []) { v.set(q.x + Math.sin(q.g || 0) * 1.55, q.y || 0, q.z + Math.cos(q.g || 0) * 1.55).applyMatrix4(o.matrixWorld); l.push([v.x, v.y, v.z]); } }); U.uFarol.value?.dispose(); U.uFarol.value = null; U.uFarolR.value.set(0, 0, 0, 0); if (!l.length) return;
+    let a = 1e9, b = 1e9, c = -1e9, d = -1e9, y0 = 1e9, y1 = -1e9; for (const [x, y, z] of l) { a = Math.min(a, x); c = Math.max(c, x); b = Math.min(b, z); d = Math.max(d, z); y0 = Math.min(y0, y); y1 = Math.max(y1, y); } a -= 32; b -= 32; c += 32; d += 32; y1 = Math.max(y1, y0 + 1);
+    const W = Math.min(1024, Math.ceil((c - a) / 1.5)), H = Math.min(1024, Math.ceil((d - b) / 1.5)), px = (c - a) / W, pz = (d - b) / H, R = new Float32Array(W * H), M = new Float32Array(W * H), D = new Uint8Array(W * H * 4);
+    for (const [x, y, z] of l) { const r = 26, i0 = Math.max(0, (x - r - a) / px | 0), i1 = Math.min(W - 1, (x + r - a) / px | 0), j0 = Math.max(0, (z - r - b) / pz | 0), j1 = Math.min(H - 1, (z + r - b) / pz | 0); for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const q = ((a + (i + 0.5) * px - x) ** 2 + (b + (j + 0.5) * pz - z) ** 2) / 81, w = Math.exp(-q) * Math.max(0, 1 - q / 8.35), k = j * W + i; R[k] += w; if (w > M[k]) { M[k] = w; D[k * 4 + 1] = (y - y0) / (y1 - y0) * 255; } } }
+    for (let k = 0; k < W * H; k++) { D[k * 4] = 255 * (1 - Math.exp(-R[k] * 1.4)); D[k * 4 + 3] = 255; } const t = new T.DataTexture(D, W, H); t.minFilter = t.magFilter = T.LinearFilter; t.needsUpdate = true; U.uFarol.value = t; U.uFarolR.value.set(a, b, 1 / (c - a), 1 / (d - b)); U.uFarolY.value.set(y0, y1 - y0);
   }
   /* la nitidez baja sola si el aparato no alcanza; la velocidad del juego nunca depende de esto */
   regular(dt) { if (!this.auto || document.hidden) return; this.acum += dt; this.n++; if (this.acum < 1.6) return; const m = this.acum / this.n; this.acum = this.n = 0; const e = this.escala; if (m > 1 / 38 && e < 0.8 && this.nivel > 0) { this.grafica(this.nivel - 1); this.escala = 1; this.baja?.(this.nivel); } else if (m > 1 / 38 && e > 0.45) this.escala = Math.max(0.45, e * 0.84); else if (m < 1 / 57 && e < 1) this.escala = Math.min(1, e * 1.06); if (Math.abs(e - this.escala) > 0.01) this.medir(); this.fps = Math.round(1 / m); }

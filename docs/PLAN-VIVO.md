@@ -47,6 +47,7 @@
 | Todos los documentos | Esta carpeta | Completado |
 | Prompt de relevo y de auditoría | `RELEVO.md`, `PROMPT-AUDITORIA.md` | Completado |
 | Carros más reales y menos caricatura, inspirados en planos reales | `carroceria.js` y `especiales.js`. Incluye lanchas, hidroplanos, avionetas y biplanos | Completado |
+| Optimización de fps según el video del autor, y la lista para otros proyectos | `docs/OPTIMIZACION.md`. Falta medir en un celular real | Completado |
 | Todo en un solo HTML | `dist/PuntoDeFuga-TODO.html` | Completado |
 | Compartir la skill | En los repositorios con carpeta de skills | Completado |
 | Pasar a un repositorio privado | Guía en `ARCHIVO-PRIVADO.md` | Del autor: decidir cuándo |
