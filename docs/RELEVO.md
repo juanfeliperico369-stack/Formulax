@@ -33,7 +33,7 @@ Versión 1.0.0 en la rama `claude/cool-fermi-6681fn`, sin publicar. El 30‑dic 
 | Corregir lo que diga el autor al jugar | Del autor |
 | Decir si las caras y el mundo realista van por donde quiere | Del autor |
 | Decidir el nombre | Del autor |
-| Las ligas y pistas que faltan: resistencia, rally, turismos, karts, fórmulas de ascenso, eléctrica, camiones y arrancones | No completado |
+| Las ligas y pistas que faltan: fórmulas de ascenso, eléctrica, camiones y arrancones | No completado |
 | Gestos en los bustos 3D (hoy solo la cara en calma; los gestos están en los retratos) | No completado |
 | Empezar entregas, fugas y alcances sin pantalla de carga, en la misma ciudad | No completado |
 | Unir a `main` para que salgan la página y las descargas | Del autor |
@@ -47,6 +47,10 @@ Versión 1.0.0 en la rama `claude/cool-fermi-6681fn`, sin publicar. El 30‑dic 
 - **Los bustos de cerca** (`mundo/retrato3d.js`) son la escultura del retrato simplificada, con color y relieve horneados. `python taller/esculturas.py <carpeta> E` hace uno (un minuto); `--une <carpeta> src/mundo/esculturas.js` los junta. Pide `fast-simplification`. Solo salen en el estilo real: los dibujados y la gente de la calle usan `bustos.js`.
 - **El tablero de carrera** está en `tablero.js` (`torre`, `luces`, `rev`, `marcha`) y al final de `estilo.css`. Solo se ve en el estilo real; los dibujados conservan el suyo.
 - Los bustos usan el gesto `amable` de `elenco.py`. El autor no quiere caras que asusten: míralas de frente y de lado antes de entregar.
+- **Para añadir una liga:** clase al final de `CLASES` y `LIGAS` (los códigos guardan la posición), `PRIMERO` y carros en `catalogo.js`; silueta en `SIL` (`autos.js`) y en `FORMAS` (`diseno.js`); `PIDE`, `CAL` y `VUELTASDE` en `manager.js`; `GUSTO`, `CUPO` y `PELIGRO` en `promotor.js`; `CARTEL` en `p-equipo.js`; `c_…` y `f_…` en los nueve idiomas.
+- **Para añadir una pista:** `TRAZADOS` (`pista.js`), `SITIO` (`niveles.js`: lugar, suelo, agarre), nombre al final de `PISTAS` y su ala en `ALA`. `npm run revisar` avisa si se toca a sí misma.
+- **Los códigos de evento** empiezan por EX (las seis ligas y quince pistas de antes) o por EY (las de ahora). Si crecen otra vez las listas, hace falta una letra nueva para no dañar los EY.
+- **Rally:** `q.tramo` separa la salida y cada rival lleva su ventaja en `sal`; el puesto se cuenta sin ella. **Resistencia:** la hora corre sola (`q.hora`, `q.ritmo`) y hay boxes.
 - **No hay modos: hay una ciudad.** `J.mundo()` abre o retoma la calle; `terminar(true)` la guarda en `sus` y `olvida()` la suelta antes de cargar un nivel. Los sitios están en `ponLugares()` de `calle.js` y lo que abre cada uno, en `entra()` de `pantallas.js`. Toda pantalla nueva vuelve con `casa()`.
 - `ciudadDe(n)` en `niveles.js` dice en qué ciudad empieza cada capítulo.
 - La interfaz sobria cuelga de `<html data-arte="real">`. Los otros estilos conservan la suya: si cambias una regla, mira los dos.

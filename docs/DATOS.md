@@ -106,7 +106,7 @@
 | 99 | La clasificación | Carrera | Elías | ultima | Monoplazas |
 | 100 | La última carrera | Carrera | Elías | ultima | Monoplazas |
 
-## Los 26 vehículos
+## Los 38 vehículos
 Todos son inventados.
 
 | Nombre | Clase | Velocidad | Aceleración | Freno | Agarre | Chavos |
@@ -134,6 +134,18 @@ Todos son inventados.
 | Axioma | Monoplazas | 292 km/h | 24 | 40 | 33 | 21000 |
 | Hipótesis | Monoplazas | 302 km/h | 26 | 43 | 35 | 34000 |
 | X | Monoplazas | 317 km/h | 28 | 46 | 37 | 0 |
+| Grillo | Karts | 101 km/h | 9 | 16 | 19 | 0 |
+| Avispa | Karts | 112 km/h | 10.5 | 18 | 20.5 | 2800 |
+| Candela | Karts | 122 km/h | 12 | 20 | 22 | 7200 |
+| Arrabal | Rally | 187 km/h | 15 | 24 | 23 | 0 |
+| Páramo | Rally | 198 km/h | 16.5 | 25.5 | 24.5 | 9000 |
+| Ventisca | Rally | 209 km/h | 18 | 27 | 26 | 18000 |
+| Esquina | Turismos | 223 km/h | 14.5 | 27 | 25 | 0 |
+| Guapo | Turismos | 234 km/h | 15.5 | 28.5 | 26 | 12000 |
+| Centuria | Turismos | 245 km/h | 16.5 | 30 | 27.5 | 20000 |
+| Vigía | Resistencia | 274 km/h | 18 | 33 | 29 | 0 |
+| Desvelo | Resistencia | 295 km/h | 21 | 37 | 31.5 | 24000 |
+| Madrugada | Resistencia | 310 km/h | 23 | 40 | 33.5 | 36000 |
 | Gaviota | Aviones | 166 km/h | 10 | 20 | 20 | 0 |
 | Alcatraz | Aviones | 187 km/h | 12 | 22 | 22 | 8000 |
 | Cometa | Aviones | 209 km/h | 14 | 24 | 25 | 18000 |

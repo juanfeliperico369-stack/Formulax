@@ -2,7 +2,8 @@
 | Pedido del autor | Cómo quedó | Estado |
 |---|---|---|
 | Nada de modos separados: todo junto en la historia libre (30‑dic) | Una sola entrada. La historia, la escudería, los eventos, el garaje, los encargos y los viajes son sitios de la misma ciudad, con ruta, mapa y alguien esperando en la esquina | Completado; faltan sus comentarios |
-| ¿Están todas las ligas del automovilismo, con otro nombre, y sus pistas? (30‑dic) | No todas: hay seis. Faltan resistencia, rally, turismos, karts, fórmulas de ascenso, fórmula eléctrica, camiones y arrancones, con sus carros y pistas | No completado |
+| ¿Están todas las ligas del automovilismo, con otro nombre, y sus pistas? (30‑dic) | Primera tanda: karts, rally, turismos y resistencia, con doce carros y catorce pistas propias. Ya son diez ligas y 28 pistas | Completado; faltan sus comentarios |
+| Segunda tanda: fórmulas de ascenso, fórmula eléctrica, camiones y arrancones | — | No completado |
 | Que las caras no parezcan de terror (30‑dic) | Luz de foto oficial, sonrisa leve, pared clara y sin huecos en la boca | Completado; faltan sus comentarios |
 | Aspecto más profesional, estilo Fórmula 1 (30‑dic) | Torre de posiciones con segundos, semáforo de cinco luces, marcha y revoluciones, botones y menús de escudería. Todo propio: sin marcas ni piezas de transmisiones reales | Completado; faltan sus comentarios |
 | Mejorar los bustos 3D | Hechos de nuevo con la escultura del retrato: piel con poros, arrugas y barba, ojos que siguen a quien mira y pelo hebra por hebra | Completado; faltan sus comentarios |
@@ -15,7 +16,7 @@
 | Juego completo desde cero, nunca demo | 100 niveles, dos finales, sin fin y ciudad libre | Completado; faltan sus comentarios |
 | 3D con estilo 2D y píxel, novela gráfica | Estilo real y cinco estilos dibujados | Completado |
 | Panorámica, cenital, general y tercera | Tercera, cenital, panorámica y cabina | Completado |
-| Carros, motos y aviones | 26 vehículos en siete clases | Completado |
+| Carros, motos y aviones | 38 vehículos en once clases | Completado |
 | Óvalo, monoplazas, calle | Temporadas 6, 8, 9 y el resto | Completado |
 | Mundo abierto con personaje a pie | Cuatro ciudades: bajarse, caminar, cambiar de carro, encargos | Completado; sin interiores |
 | Historia del corredor retirado y su alumno | Diez temporadas de cómic | Completado |
@@ -24,8 +25,8 @@
 | Encargo de la semana: el mismo reto para todos, sin servidor | En Sin fin. Mismo carro sin mejoras, cambia el lunes y se copia la marca | Completado |
 | Repetición de la mejor parte, en video para compartir | Al terminar cada reto. Con el momento de la X en cámara lenta | Completado; en Android falta probarlo en un celular |
 | Veinte técnicas de luz y material, sin perder el arte propio | `ARTE.md`, «La luz» | Completado; falta medir la velocidad en celulares |
-| Modo mánager | «Escudería»: seis ligas, ocho fechas, patrocinio, pilotos, taller y carrera desde el muro o al volante | Completado; faltan sus comentarios |
-| Crear coches para cada liga | «Mesa de diseño»: siete clases, tres diseños por clase, con código para compartir | Completado; faltan sus comentarios |
+| Modo mánager | «Escudería»: diez ligas, ocho fechas, patrocinio, pilotos, taller y carrera desde el muro o al volante | Completado; faltan sus comentarios |
+| Crear coches para cada liga | «Mesa de diseño»: once clases, tres diseños por clase, con código para compartir | Completado; faltan sus comentarios |
 | Celular acostado | Todos los menús, reorganizados | Completado |
 | Valor educativo | Diez lecciones con la física del juego | Completado |
 | Cosméticos atados a la historia, ganables | 90, todos se ganan | Completado |

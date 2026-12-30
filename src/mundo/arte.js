@@ -18,6 +18,8 @@ export const AMBIENTES = {
   costa: { a: 0x2b6cb8, b: 0xffc6a0, bruma: 0xf6c3a6, suelo: 0xcfb089, suelo2: 0x5b8f6a, via: 0x57525c, linea: 0xffffff, sol: [0.8, 0.45, 0.2], sombra: 0x54418a, noche: 0, casas: [0xfbe3c0, 0xf4b48c, 0xe98a74, 0xf7d9d0, 0xd9c7a7], alto: [12, 40] },
   bosque: { a: 0x7aa6b8, b: 0xf3e3b0, bruma: 0xcdd0a8, suelo: 0x7f9a4a, suelo2: 0x4a6b3a, via: 0x50505a, linea: 0xffffff, sol: [-0.6, 0.6, 0.2], sombra: 0x37486a, noche: 0, casas: [0xe5ddc8, 0xb5443a, 0xd8b878], alto: [6, 10] },
   neon: { a: 0x0b0a24, b: 0x7a1f7d, bruma: 0x3a1a5a, suelo: 0x2a2550, suelo2: 0x20304f, via: 0x1c1a33, linea: 0x5df2e6, sol: [0.2, 0.7, 0.6], sombra: 0x0a0826, noche: 1, casas: [0x40306f, 0x2f4a7f, 0x6a2f6f, 0x34345a, 0x255a6a], alto: [16, 70] },
+  nieve: { pelado: 1, a: 0x7fb0d8, b: 0xeaf2f8, bruma: 0xdfe9f2, suelo: 0xeef3f8, suelo2: 0xcfdbe8, via: 0x6a7078, linea: 0xf4c534, sol: [-0.6, 0.5, 0.3], sombra: 0x5a74a8, noche: 0, casas: [0xb5443a, 0x8a5a3a, 0xd8c8a8], alto: [6, 10] },
+  desierto: { pelado: 1, a: 0x3f86c4, b: 0xffe0b0, bruma: 0xf2cf9c, suelo: 0xd9a868, suelo2: 0xc08a50, via: 0x5a5254, linea: 0xfff6e0, sol: [0.5, 0.7, -0.4], sombra: 0x6a4a78, noche: 0, casas: [0xe8d0a8, 0xd9b088, 0xc99070], alto: [5, 9] },
   lluvia: { a: 0x4a5a6c, b: 0xb8c0c0, bruma: 0x98a4a8, suelo: 0x5f7a5c, suelo2: 0x46604e, via: 0x3b3f48, linea: 0xf0f4f4, sol: [0.2, 0.9, 0.1], sombra: 0x2c3850, noche: 0.35, casas: [0x8c9098, 0xa06a5a, 0x6f7f8a], alto: [6, 12] },
 };
 
@@ -137,7 +139,9 @@ export class Forma {
     const k = typeof col === 'number' ? hex(col) : col; for (const q of [a, b, c]) { this.p.push(q[0], q[1], q[2]); this.n.push(x, y, z); this.c.push(k[0], k[1], k[2]); this.t.push(tipo); } return this;
   }
   /* un paño con la normal de cada esquina: para superficies redondas */
-  pano(a, b, c, d, col, tipo, N) { const k = typeof col === 'number' ? hex(col) : col; for (const i of [0, 1, 2, 0, 2, 3]) { const q = [a, b, c, d][i], n = N[i]; this.p.push(q[0], q[1], q[2]); this.n.push(n[0], n[1], n[2]); this.c.push(k[0], k[1], k[2]); this.t.push(tipo); } return this; }
+  pano(a, b, c, d, col, tipo, N) { const k = typeof col === 'number' ? hex(col) : col; /* la cara mira hacia donde apunta su normal: si no, el dibujo a dos caras la voltea y la luz entra por dentro */
+    const u = [c[0] - a[0], c[1] - a[1], c[2] - a[2]], v = [d[0] - b[0], d[1] - b[1], d[2] - b[2]], m = [0, 1, 2].map(j => N[0][j] + N[1][j] + N[2][j] + N[3][j]), rev = (u[1] * v[2] - u[2] * v[1]) * m[0] + (u[2] * v[0] - u[0] * v[2]) * m[1] + (u[0] * v[1] - u[1] * v[0]) * m[2] < 0;
+    for (const i of rev ? [0, 2, 1, 0, 3, 2] : [0, 1, 2, 0, 2, 3]) { const q = [a, b, c, d][i], n = N[i]; this.p.push(q[0], q[1], q[2]); this.n.push(n[0], n[1], n[2]); this.c.push(k[0], k[1], k[2]); this.t.push(tipo); } return this; }
   quad(a, b, c, d, col, tipo) { this.tri(a, b, c, col, tipo); return this.tri(a, c, d, col, tipo); }
   /* perfil: puntos [z,y] de atrás a adelante, con el ancho en cada uno → carrocerías */
   caja(x, y, z, w, h, d, col, tipo = 0, giro = 0) { return this.tronco(x, y, z, w, d, w, d, h, col, tipo, giro); }
@@ -231,7 +235,7 @@ export class Vista {
   /* `q` es el reto: en la ciudad libre pasa un día entero en ocho minutos; en los encargos sin fin la hora sale del número; en la
      historia manda la hora de cada temporada y solo se corre un poco */
   ambiente(id, q) { this.motas.visible = true;
-    const a = AMBIENTES[id] || AMBIENTES.sanjuan; this.amb = a; this.lugar = AMBIENTES[id] ? id : 'sanjuan'; const base = a.noche > 0.6 ? 22 : 10, s = q?.semillaSinfin; this.ritmo = q?.t === 'libre' ? 24 / 480 : q ? 1 / 150 : 0; this.hora = s ? (s * 7.31) % 24 : base; this.suelo = true; this.agua = null;
+    const a = AMBIENTES[id] || AMBIENTES.sanjuan; this.amb = a; this.lugar = AMBIENTES[id] ? id : 'sanjuan'; const base = q?.hora ?? (a.noche > 0.6 ? 22 : 10), s = q?.semillaSinfin; this.ritmo = q?.t === 'libre' ? 24 / 480 : q ? q.ritmo ?? 1 / 150 : 0; this.hora = s ? (s * 7.31) % 24 : base; this.suelo = true; this.agua = null;
     const t = TONO[this.lugar], u = this.f.uniforms; u.uTono.value.set(t[0], t[1]); u.uTonoS.value.set(...t[2]); u.uTonoL.value.set(...t[3]); U.uHoriz.value = { nuevayork: 1, neon: 1, barcelona: 1, sanjuan: 2, sanjuan_noche: 2, costa: 2, ovalo: 0 }[this.lugar] ?? 0; this.reloj(0); this.luces.estrena({ lluvia: 0.42, bosque: 0.53, medellin: 0.55, neon: 0.58, ovalo: 0.62 }[this.lugar] ?? 0.6); this.corte = 2; return a;
   }
   reloj(dt) {

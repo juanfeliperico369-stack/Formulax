@@ -26,9 +26,11 @@
 | Creador de eventos | Uno celebrado de punta a punta y repetido al volante. Los códigos de todas las pistas y categorías van y vuelven iguales. Sesenta eventos seguidos, con dos maneras de jugar |
 | Estilo real | Cuatro ciudades y varias pistas, de día y de noche. Los otros cinco estilos siguen vivos |
 | Partidas y ligas de antes | Abren |
+| Karts, rally, turismos y resistencia | El piloto automático corrió las 32 fechas y terminó todas; gana casi siempre, como en las demás ligas. Vistas en pantalla de día, de noche, acostadas y en vertical |
+| Códigos de eventos de antes | Se leen igual con las ligas nuevas |
 | Archivo | El HTML pesa 5,1 MB; antes de esta ronda, 3,1. El aumento son los diez bustos 3D |
 
-Los cien niveles no se volvieron a simular: la física y los rivales de pista no cambiaron en esta ronda.
+Los cien niveles no se volvieron a simular: ni la física ni los rivales de la historia cambiaron en esta ronda.
 
 ## Lo que no se ha comprobado
 - El estilo real en un celular: es más exigente que los dibujados y no se ha medido.

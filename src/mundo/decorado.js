@@ -27,12 +27,16 @@ const FLORA = {
   flamboyan(F) { F.cilindro(0, 0, 0, 0.35, 3, 0x6a4a3c, 6, 0.25); follaje(F, 0, 4.2, 0, 3.1, 0.42, 0x4f7a3a, 90); follaje(F, 0.3, 4.7, 0.2, 2.9, 0.36, 0xc8412c, 110); },
   copa(F) { F.cilindro(0, 0, 0, 0.3, 2.4, 0x6a4a3c, 6, 0.22); follaje(F, 0, 4, 0, 2.1, 0.9, 0x4c7f3e, 120); follaje(F, 0.9, 5.2, 0.5, 1.4, 0.85, 0x6a9a4a, 70); follaje(F, -1, 4.7, -0.6, 1.3, 0.8, 0x557f3c, 60); },
   pino(F) { F.cilindro(0, 0, 0, 0.3, 1.6, 0x5a4038, 6); F.cilindro(0, 1.4, 0, 1.3, 5.6, 0x24452e, 7, 0.02, 8); for (let i = 0; i < 9; i++) { const y = 1.5 + i * 0.62, R = 2.1 * (1 - i / 9.6); for (let k = 0; k < 9; k++) { const a = k / 9 * 6.283 + i * 0.7, c = Math.cos(a), s = Math.sin(a), n = [c * 0.7, 0.7, s * 0.7], Q = (u, v, h) => [c * u - s * v, y + h, s * u + c * v]; F.pano(Q(0.1, 0, 0.5), Q(R * 0.62, R * 0.2, 0.12), Q(R, 0, -0.28), Q(R * 0.62, -R * 0.2, 0.12), k % 2 ? 0x3a6a45 : 0x477a50, 8, [n, n, n, n]); } } },
+  pinonieve(F) { F.cilindro(0, 0, 0, 0.3, 1.6, 0x5a4038, 6); for (let i = 0; i < 4; i++) { const y = 1.2 + i * 1.45, R = 2.1 - i * 0.45; F.cilindro(0, y, 0, R, 2.1, 0x2c5040, 9, R * 0.22, 0); F.cilindro(0, y + 0.55, 0, R * 0.82, 1.62, 0xf2f7fc, 9, R * 0.12, 0); } },
+  cactus(F) { F.cilindro(0, 0, 0, 0.42, 4.2, 0x5f8a4c, 9, 0.36); F.bola(0, 4.2, 0, 0.37, 0x6a9a55, 1); for (const [s, y, h] of [[1, 1.7, 1.7], [-1, 2.3, 1.2]]) { F.cilindro(s * 0.35, y, 0, 0.24, 0.95, 0x5f8a4c, 7, 0.24, 0, 'x'); F.cilindro(s * 1.05, y - 0.1, 0, 0.26, h, 0x6a9a55, 8, 0.22); F.bola(s * 1.05, y - 0.1 + h, 0, 0.23, 0x7aa862, 1); } },
+  penasco(F) { F.tronco(0, -0.6, 0, 3.4, 2.8, 1.6, 1.5, 2.6, 0xb9804e, 3, 0, 0.3, 0.2); F.tronco(1.5, -0.6, 0.7, 1.9, 2, 0.9, 1, 1.7, 0xa5703f, 3, 0, 0.2, -0.1); F.tronco(-1.4, -0.6, -0.7, 1.7, 1.5, 0.8, 0.8, 1.3, 0xc68f5c, 3); },
+  seco(F) { for (let i = 0; i < 9; i++) { const a = i / 9 * 6.283, s = Math.sin(a), c = Math.cos(a); F.tronco(c * 0.12, 0, s * 0.12, 0.09, 0.09, 0.03, 0.03, 0.8 + (i % 3) * 0.25, i % 2 ? 0x9a8248 : 0x7f7a44, 0, 0, c * 0.5, s * 0.5); } },
   cipres(F) { F.cilindro(0, 0, 0, 0.25, 1, 0x5a4038, 6); follaje(F, 0, 2.6, 0, 1.0, 1.9, 0x3a6242, 70); follaje(F, 0, 5.4, 0, 0.8, 3.0, 0x44704a, 70); },
 };
 for (const k in FLORA) FLORA[k].doble = 1;
 /* faroles: el poste, el brazo y la luz */
 export function faroles(L) { const F = new Forma(); F.cilindro(0, 0, 0, 0.13, 6.2, 0x2f3238, 8, 0.07); F.caja(0, 6.1, 0.8, 0.09, 0.09, 1.7, 0x2f3238); F.caja(0, 6.0, 1.55, 0.3, 0.12, 0.62, 0x2f3238); F.caja(0, 5.95, 1.55, 0.24, 0.06, 0.5, 0xffd9a0, 11); return instancias(F.geo(), L); }
-const MEZCLA = { tropico: ['palma', 'flamboyan', 'copa'], copa: ['copa', 'copa', 'pino'], bosque: ['pino', 'copa', 'pino'], medi: ['cipres', 'copa', 'palma'], ciudad: ['copa'], farol: ['copa'] };
+const MEZCLA = { tropico: ['palma', 'flamboyan', 'copa'], copa: ['copa', 'copa', 'pino'], bosque: ['pino', 'copa', 'pino'], nieve: ['pinonieve'], seca: ['cactus', 'penasco', 'seco', 'seco'], medi: ['cipres', 'copa', 'palma'], ciudad: ['copa'], farol: ['copa'] };
 export function arboles(L, flora, r) { const tipos = MEZCLA[flora] || MEZCLA.copa, gr = tipos.map(() => []); L.forEach(q => gr[Math.floor(r() * tipos.length)].push({ ...q, c: r() < 0.5 ? 0xffffff : 0xe4ecd8 })); return tipos.map((t, i) => { if (!gr[i].length) return null; const F = new Forma(); FLORA[t](F); return instancias(F.geo(), gr[i], FLORA[t].doble ? MAT.doble : MAT.todo); }).filter(Boolean); }
 
 /* hitos: evocan el lugar sin copiar ningún edificio registrado */

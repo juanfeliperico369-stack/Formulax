@@ -38,6 +38,21 @@ No hay modos. Se abre el juego y se está en la calle, en una de cuatro ciudades
 | Eventos | Todas las pistas | Se organiza una carrera: que se llene, que no pierda plata y que nadie salga herido |
 | Mesa de diseño | Las siete | Se crea un vehículo propio y se usa en todo el juego |
 
+### Las diez ligas
+| Liga | Cómo se siente | Se abre con prestigio |
+|---|---|---|
+| Calle, Motos | El barrio | 0 |
+| Karts | Pistas de medio minuto, codo a codo | 0 |
+| Clásicos | Peso y paciencia | 4 |
+| Rally | Un tramo largo de tierra, nieve, arena o grava. Se sale con distancia y cuenta el tiempo | 6 |
+| Óvalo | Rebufo | 10 |
+| Turismos | Circuitos apretados, mucho contacto | 12 |
+| Lujo | Velocidad sin perdón | 18 |
+| Resistencia | De la tarde a la madrugada, con llantas y boxes | 24 |
+| Monoplazas | Lo más rápido | 28 |
+
+Las pistas toman el carácter de lugares reales (el puerto, el templo de velocidad, el bosque, el desierto de noche), nunca su trazado ni su nombre.
+
 Vistas: tercera persona, cenital, panorámica y cabina.
 
 ## Reglas

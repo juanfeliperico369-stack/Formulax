@@ -26,14 +26,26 @@ export const VEHICULOS = [
   V('axioma', 'formula', 'formula', 0xc8403a, 81, 24, 40, 33, 2.0, 0.25, 21000, { nombre: 'Axioma', pinta: 'trompa' }),
   V('hipotesis', 'formula', 'formula', 0x3f6fc0, 84, 26, 43, 35, 2.0, 0.25, 34000, { nombre: 'Hipótesis', pinta: 'rayo' }),
   V('equis', 'formula', 'formula', 0x15131c, 88, 28, 46, 37, 2.05, 0.3, 0, { nombre: 'X', pinta: 'pizarron', marca: 'final' }),
+  V('grillo', 'kart', 'kart', 0x7ab54a, 28, 9, 16, 19, 2.5, 0.35, 0, { nombre: 'Grillo' }),
+  V('avispa', 'kart', 'kart', 0xf4c534, 31, 10.5, 18, 20.5, 2.5, 0.35, 2800, { nombre: 'Avispa', pinta: 'tablero' }),
+  V('candela', 'kart', 'kart', 0xe0524a, 34, 12, 20, 22, 2.55, 0.4, 7200, { nombre: 'Candela', pinta: 'llamas' }),
+  V('arrabal', 'rally', 'rali', 0x3f8fb0, 52, 15, 24, 23, 1.95, 0.95, 0, { nombre: 'Arrabal', pinta: 'cola' }),
+  V('paramo', 'rally', 'camioneta', 0xc9813c, 55, 16.5, 25.5, 24.5, 1.85, 0.9, 9000, { nombre: 'Páramo', pinta: 'banda' }),
+  V('ventisca', 'rally', 'rali', 0xf3ead6, 58, 18, 27, 26, 2.0, 1, 18000, { nombre: 'Ventisca', pinta: 'rayo', alero: 1 }),
+  V('esquina', 'turismo', 'turismo', 0x2f8f6a, 62, 14.5, 27, 25, 1.7, 0.5, 0, { nombre: 'Esquina', pinta: 'trompa', alero: 1 }),
+  V('guapo', 'turismo', 'turismo', 0xc8403a, 65, 15.5, 28.5, 26, 1.7, 0.55, 12000, { nombre: 'Guapo', pinta: 'mitad', alero: 2 }),
+  V('centuria', 'turismo', 'turismo', 0x5a3f8a, 68, 16.5, 30, 27.5, 1.75, 0.5, 20000, { nombre: 'Centuria', pinta: 'doble', alero: 2 }),
+  V('vigia', 'resistencia', 'gt', 0xe98a3c, 76, 18, 33, 29, 1.75, 0.35, 0, { nombre: 'Vigía', pinta: 'banda', alero: 2 }),
+  V('desvelo', 'resistencia', 'prototipo', 0x3f6fc0, 82, 21, 37, 31.5, 1.85, 0.3, 24000, { nombre: 'Desvelo', pinta: 'trompa', alero: 1 }),
+  V('madrugada', 'resistencia', 'prototipo', 0x2a2436, 86, 23, 40, 33.5, 1.9, 0.3, 36000, { nombre: 'Madrugada', pinta: 'rayo', alero: 2 }),
   V('gaviota', 'avion', 'avion', 0xf3ead6, 46, 10, 20, 20, 1.6, 0, 0, { nombre: 'Gaviota', pinta: 'banda' }),
   V('alcatraz', 'avion', 'avion', 0xe0524a, 52, 12, 22, 22, 1.7, 0, 8000, { nombre: 'Alcatraz', pinta: 'cola' }),
   V('cometa', 'avion', 'avion', 0x5a3f8a, 58, 14, 24, 25, 1.85, 0, 18000, { nombre: 'Cometa', pinta: 'llamas' }),
 ];
 export const deClase = c => Object.values(DE).filter(v => v.clase === c); /* los de fábrica y los propios */
-export const CLASES = ['calle', 'clasico', 'moto', 'lujo', 'stock', 'formula', 'avion'];
+export const CLASES = ['calle', 'clasico', 'moto', 'lujo', 'stock', 'formula', 'avion', 'resistencia', 'rally', 'turismo', 'kart']; /* se añade siempre al final: los códigos de diseño guardan la posición */
 export const DE = Object.fromEntries(VEHICULOS.map(v => [v.id, v]));
-export const PRIMERO = { calle: 'coqui', clasico: 'abuelo', moto: 'chicharra', lujo: 'garbi', stock: 'toro', formula: 'teorema', avion: 'gaviota' };
+export const PRIMERO = { calle: 'coqui', clasico: 'abuelo', moto: 'chicharra', lujo: 'garbi', stock: 'toro', formula: 'teorema', avion: 'gaviota', resistencia: 'vigia', rally: 'arrabal', turismo: 'esquina', kart: 'grillo' };
 /* las tres mejoras del taller; cada una tiene cinco pasos */
 export const MEJORAS = { motor: { vmax: 0.014, ace: 0.03 }, frenos: { fre: 0.045 }, llantas: { agarre: 0.024 } };
 export const precioMejora = (v, paso) => Math.round((400 + v.vmax * 14 + v.precio * 0.05) * (1 + paso * 0.7) / 50) * 50;
