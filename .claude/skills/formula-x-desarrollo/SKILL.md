@@ -26,7 +26,7 @@ Módulos de JavaScript sin marco, three.js r170 incluida y esbuild. Todo sale en
 | `J.mundo()` en `principal.js` · `ponLugares()` en `calle.js` · `mapa()` y `entra()` en `pantallas.js` | El mundo único: no hay modos, todo es un sitio de la ciudad. Las pantallas vuelven con `casa()` |
 | `src/juego/pantallas.js` · `tablero.js` | Menús · lo que se ve al correr |
 | `src/juego/catalogo.js` · `negocio.js` | Vehículos y cosméticos · anuncios y compra |
-| `src/mundo/` | Material único (`arte.js`), luz y pasadas (`luz.js`), pistas, decorado, ciudad y autos |
+| `src/mundo/` | Material único (`arte.js`), luz y pasadas (`luz.js`), pistas, decorado, ciudad y autos (`autos.js` medidas, `carroceria.js` carros cerrados, `especiales.js` monoplaza, moto, kart, camión, dragster) |
 | `src/idiomas/` | Nueve idiomas con la misma forma; manda `es.js` |
 | `src/nucleo/guardado.js` | La partida (`formulax.v1`) y `sanear()` |
 

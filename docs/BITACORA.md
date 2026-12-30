@@ -22,3 +22,4 @@
 | 30‑dic‑2026 | Citas del mundo: trece eventos lejanos, uno por especialidad. Rivales medidos con el manejo de un dedo |
 | 30‑dic‑2026 | Más liviano: los árboles se dibujan completos cerca y sencillos lejos. En calidad alta la escena más cargada baja de 1,85 a 0,65 millones de triángulos por cuadro. El derrape ya no suma culebreando en las rectas, y con un dedo suma más |
 | 30‑dic‑2026 | El juego pasa de Fórmula X a Punto de Fuga por decisión del autor. Las partidas guardadas siguen sirviendo |
+| 30‑dic‑2026 | Todos los carros rehechos con medidas de verdad (largo, ancho, alto, batalla y diámetro de rueda por categoría): lata continua con el hueco de la rueda recortado, uniones de puertas, faros con vaso y bombillo, rines con fondo y freno, alerones con perfil. Monoplaza, motos, kart, camión y dragster también, con quien los maneja. La escena no pesa más: de lejos se dibuja una versión sencilla |

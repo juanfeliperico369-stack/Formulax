@@ -82,6 +82,7 @@ void main(){ vec3 c=vC*uTinte; vec3 n=normalize(vN);
  vec4 d=texture(uPBR,vec3(q*esc+(agua?vec2(uTiempo*.017,uTiempo*.011):vec2(0.)),capa)); if(agua) d=mix(d,texture(uPBR,vec3(q*esc*1.7-uTiempo*.013,capa)),.5);
  float dc=1.-smoothstep(18.,95.,vD); fz*=agua?1.-smoothstep(60.,300.,vD):dc; vec3 nd=normalize(n+(tx*(d.x*2.-1.)+ty*(d.y*2.-1.))*fz); float rug=pintura?.2:vidrio?.06:d.z;
  if(!pintura&&!vidrio&&!agua) c*=1.+(mix(floor(d.w*3.99)/3.,d.w,uReal)-.55)*(via||marca?mix(.1,.03,uReal):suelo?.17:mix(.13,.05,uReal))*dc;
+ if(uReal>.5&&pintura){ float g=dot(c,vec3(.3,.6,.1)); c=mix(vec3(g),c,.86)*.84; c*=1.+(h2(floor(vO.xy*420.)+floor(vO.z*420.))-.5)*.16*(1.-smoothstep(3.,11.,vD)); }
  if(uReal>.5&&!pintura&&!vidrio&&!(t>1.5&&t<2.5)){ float g=dot(c,vec3(.3,.6,.1)); c=mix(vec3(g),c,via?.12:marca?.75:t>.5&&t<1.5?.5:.62)*(via?1.12:.96); if(via) c*=.86+.22*vn(vW.xz*.7)*vn(vW.xz*vec2(.09,.13))+.05*vn(vW.xz*31.); }
  float luz=dot(n,uSol);
  if(t>.5&&t<1.5&&abs(n.y)<.5){ vec2 g=uReal>.5?vec2(2.5,3.1):vec2(3.4,3.1); vec2 k=floor(q/g),f=fract(q/g); float m=step(.24,f.x)*step(f.x,.76)*step(.26,f.y)*step(f.y,.8);
@@ -106,9 +107,9 @@ void main(){ vec3 c=vC*uTinte; vec3 n=normalize(vN);
  float fre=pow(1.-max(dot(nd,V),0.),4.); float bl=pow(max(dot(nd,normalize(uSol+V)),0.),mix(420.,14.,sqrt(rug)));
  float charco=0.; if(uMojado>.01&&(via||marca||suelo)&&n.y>.7){ charco=smoothstep(.5,.6,vn(vW.xz*.13+3.)*.7+vn(vW.xz*.5)*.3)*uMojado; float hum=uMojado*(suelo?.15:.45); rug=mix(rug,.05,max(charco,hum)); c*=1.-.22*uMojado; col*=1.-.25*max(charco,hum*.6); nd=normalize(mix(nd,n,charco)); }
  float esp=pintura||vidrio?.5+.5*fre:agua?.42+.58*fre:max(charco*.62,uMojado*.2*(via||marca?1.:0.))*(.45+.55*sqrt(fre)); if(t>.5&&t<1.5&&!vidrio) esp=0.; if(brilla>.5) esp=0.;
- if(esp>.01){ vec3 r=reflect(-V,nd); if(!agua&&!pintura) r.y=abs(r.y); vec3 e=textureLod(uEnv,aPano(r),rug*5.+.6).rgb; if(pintura) e*=.35+.65*smoothstep(-.25,.15,r.y);
+ if(esp>.01){ vec3 r=reflect(-V,nd); if(!agua&&!pintura) r.y=abs(r.y); vec3 e=textureLod(uEnv,aPano(r),rug*5.+.6).rgb; if(vidrio) e=mix(e,vec3(dot(e,vec3(.3,.6,.1))),.45*uReal); if(pintura) e*=.35+.65*smoothstep(-.25,.15,r.y);
   if(uEspQ>.5&&(agua==(uEspQ>4.5))&&(agua||via||marca||suelo)&&abs(vW.y-uEspY)<1.2){ vec4 m=uME*vec4(vW.x,uEspY,vW.z,1.); vec2 u=m.xy/m.w+(d.xy-.5)*(agua?.06:.035*(1.-charco*.8)); vec3 z=texture2D(uEspejo,clamp(u,.002,.998)).rgb; e=mix(e,z,1.-smoothstep(.5,1.2,abs(vW.y-uEspY))); }
-  float k=pintura?mix(.1+.55*fre,.07+.6*fre,uReal):vidrio?.34+.5*fre:esp; col=mix(col,escal(min(e,vec3(3.)),.5+punto*.5*uTrama),clamp(k,0.,.92)*(pintura?cerca:1.)); }
+  float k=pintura?mix(.1+.55*fre,.07+.6*fre,uReal):vidrio?mix(.34,.2,uReal)+.5*fre:esp; col=mix(col,escal(min(e,vec3(3.)),.5+punto*.5*uTrama),clamp(k,0.,.92)*(pintura?cerca:1.)); }
  if(!marca||uMojado>.1) col+=uLuzC*mix(step(.5,bl),bl*1.5,uReal)*(1.-pen)*(1.-som)*uFuerza*(1.-rug)*(pintura||vidrio?.85:agua?1.1:.2+charco)*(1.+uHDR*.5)*(1.-brilla);
  /* cáusticas en el agua, en la orilla y en los charcos */
  if(agua||(uMojado>.3&&charco>.3)||(suelo&&uEspQ>4.5&&vW.y<uEspY+1.6)){ float k=causticas(vW.xz*(agua?1.:2.4))*(1.-smoothstep(25.,130.,vD))*claro*uFuerza; col+=uLuzC*k*(agua?.3:.16*(1.-uReal)); }
