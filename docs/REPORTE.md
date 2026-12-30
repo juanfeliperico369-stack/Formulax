@@ -48,7 +48,7 @@ Los cien niveles, los vehículos y los precios, uno por uno, están en `DATOS.md
 | Conexiones entre archivos, nueve idiomas y cuatro ediciones | Sin errores |
 | Circuitos de calle de las cuatro ciudades, corridos por el mismo piloto | Todos se terminan |
 | Derrape en pareja con ese piloto | Gana en fácil, queda parejo en medio y pierde en difícil |
-| Mandos en siete tamaños e idiomas, con toques simulados | Sin errores y ningún mando encima de otro |
+| Mandos en cuatro tamaños de pantalla y siete idiomas, con toques simulados | Sin errores y ningún mando encima de otro |
 
 **Lo que nadie ha comprobado todavía:**
 - **El juego en un celular real.** No se sabe a cuántos cuadros por segundo corre, si los pulgares quedan cómodos ni cómo suena. Es el riesgo más grande.
