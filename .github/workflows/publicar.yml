@@ -38,6 +38,8 @@ jobs:
         shell: bash
         run: |
           node herramientas/construir.mjs "$RUNNER_TEMP/web"
+          test -s "$RUNNER_TEMP/web/index.html"
+          test -s "$RUNNER_TEMP/web/jugar/index.html"
           if [[ "$GITHUB_REF" != refs/heads/main ]]; then echo "::notice::Ensayo: la web se armó y no se publica."; exit 0; fi
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if git ls-remote --exit-code --heads origin gh-pages >/dev/null; then
@@ -46,7 +48,8 @@ jobs:
             git worktree add --detach "$RUNNER_TEMP/pages" && cd "$RUNNER_TEMP/pages" && git checkout --orphan gh-pages && git rm -rqf .
           fi
           find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
-          cp -a "$RUNNER_TEMP/web/." . && git add -A
+          cp -a "$RUNNER_TEMP/web/." .
+          git add -A
           if git diff --cached --quiet; then echo "La web ya está al día."; exit 0; fi
           git commit -qm "Publicar Punto de Fuga (${GITHUB_SHA::7})" && git push origin gh-pages
   apk:

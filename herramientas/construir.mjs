@@ -23,6 +23,6 @@ export async function web(sal) {
   for (const [f, h] of Object.entries(await paginas(version))) { mkdirSync(dirname(join(sal, f)), { recursive: true }); writeFileSync(join(sal, f), h); } cpSync(join(raiz, 'pagina/img'), join(sal, 'img'), { recursive: true }); cpSync(join(raiz, 'pagina/icono-512.png'), join(sal, 'img/icono-512.png')); writeFileSync(join(sal, '.nojekyll'), '');
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const a = process.argv.slice(2), i = a.indexOf('--edicion'), ed = i < 0 ? 'web' : a[i + 1], sal = resolve(a.find((x, k) => !x.startsWith('--') && k !== i + 1) || join(raiz, 'publicar'));
+  const a = process.argv.slice(2), i = a.indexOf('--edicion'), ed = i < 0 ? 'web' : a[i + 1], sal = resolve(a.find((x, k) => !x.startsWith('--') && (i < 0 || k !== i + 1)) || join(raiz, 'publicar'));
   if (ed === 'web') { await web(sal); console.log(`✓ Punto de Fuga ${version}: página oficial y juego en ${sal}`); } else { const html = await construir(ed); mkdirSync(sal, { recursive: true }); writeFileSync(join(sal, 'index.html'), html); console.log(`✓ Punto de Fuga ${version} (${ed}) en ${sal}: ${(html.length / 1024).toFixed(0)} KB`); }
 }
