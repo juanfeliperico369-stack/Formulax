@@ -1,6 +1,7 @@
 name: Punto de Fuga · publicar la web, el APK y el escritorio
 # En main, con la revisión en verde:
 # - LA WEB va a la rama gh-pages (página oficial, y el juego en jugar/). Nunca se fuerza.
+#   También se entrega a GitHub Pages en modo «GitHub Actions» (trabajo «pagina»).
 # - LAS DESCARGAS van a una versión de GitHub: PuntoDeFuga.apk, PuntoDeFuga-Windows.zip, PuntoDeFuga-macOS.zip, PuntoDeFuga-Linux.zip y
 #   PuntoDeFuga.html. Una vez por versión: para sacar otra se sube el número en package.json.
 # La firma del APK sale de los secretos FX_KS_B64, FX_KS_PASS y FX_KS_ALIAS. Sin ellos usa una firma de prueba guardada en la caché.
@@ -52,6 +53,20 @@ jobs:
           git add -A
           if git diff --cached --quiet; then echo "La web ya está al día."; exit 0; fi
           git commit -qm "Publicar Punto de Fuga (${GITHUB_SHA::7})" && git push origin gh-pages
+      - name: Guardar la página para GitHub Pages
+        if: github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
+        with: { path: "${{ runner.temp }}/web" }
+  pagina:
+    needs: web
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: { pages: write, id-token: write }
+    environment: { name: github-pages, url: "${{ steps.d.outputs.page_url }}" }
+    steps:
+      - id: d
+        uses: actions/deploy-pages@v4
   apk:
     needs: web
     if: needs.web.outputs.nueva == 'si'
@@ -124,7 +139,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/download-artifact@v4
-        with: { path: todo, merge-multiple: true }
+        with: { path: todo, merge-multiple: true, pattern: "[!g]*" }
       - name: Publicar la versión
         env: { GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}", V: "v${{ needs.web.outputs.version }}" }
         shell: bash
