@@ -1,0 +1,8 @@
+{
+  "name": "punto-de-fuga",
+  "productName": "Punto de Fuga",
+  "private": true,
+  "version": "1.0.0",
+  "main": "main.cjs",
+  "devDependencies": { "@electron/packager": "20.0.0", "electron": "45.8.2" }
+}

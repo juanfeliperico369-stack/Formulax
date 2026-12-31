@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="pizarra">#23454a</color>
+    <style name="Tema" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/pizarra</item>
+        <item name="android:colorPrimaryDark">#17121f</item>
+        <item name="android:navigationBarColor">#17121f</item>
+    </style>
+</resources>

@@ -1,0 +1,131 @@
+name: Punto de Fuga · publicar la web, el APK y el escritorio
+# En main, con la revisión en verde:
+# - LA WEB va a la rama gh-pages (página oficial, y el juego en jugar/). Nunca se fuerza.
+# - LAS DESCARGAS van a una versión de GitHub: PuntoDeFuga.apk, PuntoDeFuga-Windows.zip, PuntoDeFuga-macOS.zip, PuntoDeFuga-Linux.zip y
+#   PuntoDeFuga.html. Una vez por versión: para sacar otra se sube el número en package.json.
+# La firma del APK sale de los secretos FX_KS_B64, FX_KS_PASS y FX_KS_ALIAS. Sin ellos usa una firma de prueba guardada en la caché.
+# Desde otra rama es un ensayo: arma todo, lo deja como artefactos y no publica nada.
+on:
+  push:
+    branches: [main, 'claude/**']
+    paths-ignore: ['docs/**', '**.md', '.claude/**', '.agents/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: publicar-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+      nueva: ${{ steps.v.outputs.nueva }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci && npm run -s revisar
+      - name: ¿Esta versión ya está publicada?
+        id: v
+        env: { GH_TOKEN: "${{ github.token }}" }
+        shell: bash
+        run: |
+          v="$(node -p "require('./package.json').version")"; echo "version=$v" >> "$GITHUB_OUTPUT"
+          if gh api "repos/${GITHUB_REPOSITORY}/releases/tags/v$v" >/dev/null 2>&1; then echo "nueva=no" >> "$GITHUB_OUTPUT"; echo "::notice::La versión $v ya está publicada."; else echo "nueva=si" >> "$GITHUB_OUTPUT"; fi
+      - name: Armar y subir a gh-pages
+        shell: bash
+        run: |
+          node herramientas/construir.mjs "$RUNNER_TEMP/web"
+          if [[ "$GITHUB_REF" != refs/heads/main ]]; then echo "::notice::Ensayo: la web se armó y no se publica."; exit 0; fi
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin gh-pages >/dev/null; then
+            git fetch --depth 1 origin gh-pages && git worktree add "$RUNNER_TEMP/pages" FETCH_HEAD && cd "$RUNNER_TEMP/pages" && git checkout -B gh-pages
+          else
+            git worktree add --detach "$RUNNER_TEMP/pages" && cd "$RUNNER_TEMP/pages" && git checkout --orphan gh-pages && git rm -rqf .
+          fi
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -a "$RUNNER_TEMP/web/." . && git add -A
+          if git diff --cached --quiet; then echo "La web ya está al día."; exit 0; fi
+          git commit -qm "Publicar Punto de Fuga (${GITHUB_SHA::7})" && git push origin gh-pages
+  apk:
+    needs: web
+    if: needs.web.outputs.nueva == 'si'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      FX_KS_B64: ${{ github.ref == 'refs/heads/main' && secrets.FX_KS_B64 || '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21' }
+      - uses: actions/cache@v4
+        with: { path: ~/.formulax, key: formulax-firma-de-prueba-v1 }
+      - name: Armar el APK y el archivo único
+        shell: bash
+        env:
+          FX_KS_PASS: ${{ github.ref == 'refs/heads/main' && secrets.FX_KS_PASS || '' }}
+          FX_KS_ALIAS: ${{ secrets.FX_KS_ALIAS }}
+        run: |
+          npm ci
+          (yes || true) 2>/dev/null | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0" >/dev/null
+          export ANDROID_BT="$ANDROID_HOME/build-tools/35.0.0" ANDROID_JAR="$ANDROID_HOME/platforms/android-35/android.jar"
+          if [[ -n "$FX_KS_B64" ]]; then echo "$FX_KS_B64" | base64 -d > "$RUNNER_TEMP/ks.p12"; export FX_KS="$RUNNER_TEMP/ks.p12"; else unset FX_KS_PASS; echo "::warning::APK con firma de prueba: faltan los secretos de la firma."; fi
+          herramientas/apk.sh salida
+          node herramientas/construir.mjs "$RUNNER_TEMP/solo" --edicion descarga && cp "$RUNNER_TEMP/solo/index.html" salida/PuntoDeFuga.html
+      - uses: actions/upload-artifact@v4
+        with: { name: android-y-html, path: salida/ }
+  escritorio:
+    needs: web
+    if: needs.web.outputs.nueva == 'si'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { so: ubuntu-latest, plataforma: linux, arq: x64, nombre: Linux }
+          - { so: windows-latest, plataforma: win32, arq: x64, nombre: Windows }
+          - { so: macos-latest, plataforma: darwin, arq: universal, nombre: macOS }
+    runs-on: ${{ matrix.so }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Armar
+        shell: bash
+        run: |
+          npm ci && node herramientas/construir.mjs escritorio/juego --edicion descarga && cp pagina/icono-512.png escritorio/
+          cd escritorio && npm ci && mkdir -p ../salida
+          npx electron-packager . "PuntoDeFuga" --platform=${{ matrix.plataforma }} --arch=${{ matrix.arq }} --out=armado --asar --overwrite --app-bundle-id=com.infinitetree.formulax --app-category-type=public.app-category.racing-games
+      - name: Abrirlo una vez (Linux)
+        if: matrix.plataforma == 'linux'
+        run: xvfb-run -a escritorio/armado/PuntoDeFuga-linux-x64/PuntoDeFuga --no-sandbox --use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader --prueba
+      - name: Comprimir (macOS, con firma local)
+        if: matrix.plataforma == 'darwin'
+        run: cd escritorio/armado/PuntoDeFuga-darwin-universal && codesign --force --deep --sign - PuntoDeFuga.app && ditto -c -k --keepParent PuntoDeFuga.app ../../../salida/PuntoDeFuga-macOS.zip
+      - name: Comprimir (Linux)
+        if: matrix.plataforma == 'linux'
+        run: cd escritorio/armado && zip -qry ../../salida/PuntoDeFuga-Linux.zip PuntoDeFuga-linux-x64
+      - name: Comprimir (Windows)
+        if: matrix.plataforma == 'win32'
+        run: 7z a -tzip -bso0 salida/PuntoDeFuga-Windows.zip ./escritorio/armado/PuntoDeFuga-win32-x64
+      - uses: actions/upload-artifact@v4
+        with: { name: "${{ matrix.nombre }}", path: salida/ }
+  publicar:
+    needs: [web, apk, escritorio]
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && needs.apk.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: todo, merge-multiple: true }
+      - name: Publicar la versión
+        env: { GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}", V: "v${{ needs.web.outputs.version }}" }
+        shell: bash
+        run: |
+          (cd todo && sha256sum * > SHA256SUMS.txt)
+          if gh release view "$V" >/dev/null 2>&1; then gh release upload "$V" todo/* --clobber; exit 0; fi
+          gh release create "$V" todo/* --target "$GITHUB_SHA" --latest --title "Punto de Fuga $V" --notes "Android: instala PuntoDeFuga.apk. Computador: descomprime el de tu sistema y abre PuntoDeFuga (sin firma de tienda, el sistema puede pedir confirmación). PuntoDeFuga.html es el juego en un solo archivo. En la web: https://juanfeliperico369-stack.github.io/Formulax/"
