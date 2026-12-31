@@ -44,7 +44,7 @@ Versión 1.0.0 en la rama `claude/cool-fermi-6681fn`, sin publicar. El 30‑dic 
 | Mandos nuevos: volante, pedales, palanca de mano y leva, según el vehículo (`MANDOS.md`) | Completado (30‑dic); falta sentirlos en un teléfono real |
 | Estación en la carretera y encuentro nocturno (salen de `INVESTIGACION.md`) | No completado |
 | Que los capítulos de carrera de la historia también usen esas calles (hoy abren su propia pista) | No completado |
-| Unir a `main` para que salgan la página y las descargas | Del autor |
+| Página y descargas públicas (31‑dic). Para sacar otra versión se sube el número en `package.json` | Completado |
 | Abrir el APK en un celular real y medir la velocidad | No completado |
 | Compra y anuncios reales en Android (`LLAVES.md`) | No completado |
 | Traducciones revisadas por nativos | No completado |
