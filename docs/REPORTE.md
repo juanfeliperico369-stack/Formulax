@@ -1,5 +1,5 @@
 # Punto de Fuga · reporte completo
-30 de diciembre de 2026 · versión 1.0.0 · One Zero · Infinite Tree
+1 de enero de 2027 · versión 1.0.0 · One Zero · Infinite Tree
 
 ## En pocas palabras
 **El juego está completo y se puede jugar de principio a fin. Se publicó el 31 de diciembre de 2026.** Lo que falta no es más desarrollo: es probarlo en celulares reales, que personas nativas lean las traducciones y revisar el nombre con un abogado.
@@ -44,7 +44,7 @@ Los cien niveles, los vehículos y los precios, uno por uno, están en `DATOS.md
 ## Cómo está de salud
 | Revisión | Resultado |
 |---|---|
-| Los cien niveles, corridos hoy por un piloto automático de un dedo | Pasa los cien: 86 con la nota más alta, 8 con la segunda, 4 con la tercera y 2 con la mínima |
+| Los cien niveles, corridos el 30‑dic por un piloto automático de un dedo | Pasa los cien: 86 con la nota más alta, 8 con la segunda, 4 con la tercera y 2 con la mínima |
 | Conexiones entre archivos, nueve idiomas y cuatro ediciones | Sin errores |
 | Circuitos de calle de las cuatro ciudades, corridos por el mismo piloto | Todos se terminan |
 | Derrape en pareja con ese piloto | Gana en fácil, queda parejo en medio y pierde en difícil |
