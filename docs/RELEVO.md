@@ -1,5 +1,5 @@
 # Punto de Fuga · relevo
-> La entrega de la IA de apoyo (29‑dic) quedó recibida e integrada: `ENTREGA-IA-CENTRAL.md` es historia. Manda este archivo.
+> La entrega de la IA de apoyo (29‑dic) quedó recibida e integrada: `ENTREGA-IA-CENTRAL.md` es historia. **La última entrega, para verificar todo, es `ENTREGA-IA-CENTRAL-2027-01-01.md`.** Para continuar manda este archivo.
 
 ## Prompt maestro
 Cópialo completo en la IA que siga.
