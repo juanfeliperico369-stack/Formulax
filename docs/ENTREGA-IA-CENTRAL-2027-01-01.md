@@ -5,8 +5,8 @@ Reemplaza a `ENTREGA-IA-CENTRAL.md` (29‑dic), que es historia.
 
 - **Repositorio:** `juanfeliperico369-stack/Formulax`
 - **Rama:** `claude/cool-fermi-6681fn`
-- **Código:** el de la rama y el de `main` (`19dc0a6`) son iguales. La rama solo va adelante en documentos, incluido este. **Están sin unir a `main`.**
-- **Versión:** 1.0.0, publicada el 31‑dic‑2026 con permiso del autor (PR 1, 2 y 3).
+- **Todo está en `main`,** incluido este documento. El último cambio de código es `f2c85c1`.
+- **Versión:** 1.0.0, publicada el 31‑dic‑2026 con permiso del autor (PR 1, 2 y 3; los documentos, en el siguiente).
 
 ## 1. Lo que está publicado
 | Qué | Dónde |
@@ -71,7 +71,6 @@ Las cifras de negocio son una hipótesis: casi todos los supuestos son propios.
 ## 6. Lo que falta
 | Qué | Quién | Estado |
 |---|---|---|
-| Unir a `main` los documentos de esta rama | IA central, con permiso del autor | No completado |
 | Probar en celulares reales y corregir | Autor e IA central | No completado |
 | Compra y anuncios reales en la app | IA central, cuando haya cuentas | En proceso |
 | Capítulos de carrera de la historia en calles cerradas | IA central | No completado |
