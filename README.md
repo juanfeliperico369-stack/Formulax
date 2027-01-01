@@ -7,7 +7,7 @@ Un profesor de matemáticas que dejó de correr. El alumno que robó un carro. C
 - **Sin internet, sin cuentas y sin recoger datos.** En nueve idiomas.
 
 ## Jugar
-La página y las descargas salen cuando la rama se una a `main`. Mientras tanto: `npm ci && npm run construir` y abre `publicar/jugar/index.html` desde un servidor local.
+**En la web:** https://juanfeliperico369-stack.github.io/Formulax/ · **descargas:** en la versión más reciente de GitHub. Para armarlo aquí: `npm ci && npm run construir` y abre `publicar/jugar/index.html` desde un servidor local.
 
 ## Leer
 | Quiero… | Abro |

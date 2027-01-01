@@ -4,7 +4,7 @@ Mientras contestas, se siguió con lo decidido en la última columna.
 | # | Pregunta | Mientras tanto |
 |---|---|---|
 | 1 | **Contestada (30‑dic):** se llama Punto de Fuga | Cambiado en todo el juego |
-| 2 | ¿Uno a `main` para que salgan la página y las descargas? | Todo en la rama |
+| 2 | **Contestada (30‑dic):** sí, se une a `main` | Página y descargas públicas |
 | 3 | ¿A qué dirección llegan las donaciones? | El botón está apagado |
 | 4 | ¿Qué red de anuncios? Recogerá datos, aunque el juego no | Anuncios propios |
 | 5 | ¿US$ 4,99 también en Steam? | Sí, como propuesta |

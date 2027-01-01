@@ -41,7 +41,7 @@
 | Donación | Botón listo | Del autor: falta la dirección |
 | Sin internet; los datos son de la persona | Sí; se exporta y se borra | Completado |
 | Español y traducciones | Nueve idiomas | En proceso: falta que las lean nativos |
-| Web, Android, Windows, Mac, Linux | Flujo de publicación | En proceso: sale al unir a `main` |
+| Web, Android, Windows, Mac, Linux | Flujo de publicación | Completado: publicado el 31‑dic |
 | iPhone | La web se instala en la pantalla de inicio | No completado: pide cuenta de Apple y una Mac |
 | Página oficial | En nueve idiomas | Completado; sin publicar |
 | Todos los documentos | Esta carpeta | Completado |

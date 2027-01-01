@@ -34,3 +34,5 @@
 | 30‑dic‑2026 | Mandos nuevos: siete volantes según el vehículo, pedales, palanca de mano, X con su carga y una sola leva en los arrancones. Se enseñan solos y dicen su nombre |
 | 30‑dic‑2026 | Reporte completo. Los cien niveles simulados de nuevo: se pasan todos. En vertical, la torre de posiciones espera a que pasen el aviso y el semáforo |
 | 30‑dic‑2026 | Salida a `main`. La web no subía: `construir.mjs` ignoraba la carpeta si no llevaba `--edicion`, y el paso se daba por bueno. Corregido, y ahora falla si falta la página |
+| 31‑dic‑2026 | Publicado: página en nueve idiomas y descargas 1.0.0. GitHub Pages está en modo «GitHub Actions»: la página la entrega el trabajo `pagina`, no la rama `gh-pages` |
+| 1‑ene‑2027 | Cierre de esta sección por pedido del autor: entrega en `ENTREGA-IA-CENTRAL-2027-01-01.md` |
